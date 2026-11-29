@@ -1,4 +1,15 @@
-int main()
-{
-    return 0;
+#include "harness/TestRunner.h"
+
+#include "algo/tests.h"
+
+#include <cstring>
+
+int main(int argc, char** argv) {
+    TestRunner runner;
+    runUnionFindSortTests(runner);
+    if (argc > 1 && std::strcmp(argv[1], "--prove-fail") == 0) {
+        runner.checkInt("demo", "prove-fail", "intentional", 1, 2);
+    }
+    runner.writeReport("tests/TEST_REPORT.md");
+    return runner.summary();
 }
