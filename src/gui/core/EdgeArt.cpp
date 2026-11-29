@@ -127,13 +127,13 @@ void EdgeArt::appendEdge(sf::VertexArray& va, float x1, float y1,
     const float sy1 = y1 + ny * shift;
     const float sx2 = x2 + nx * shift;
     const float sy2 = y2 + ny * shift;
-    if (directed) {
-        arrow(va, sx2, sy2, ux, uy, nx, ny, color, trim);
-    }
     const float ax = sx1 + ux * trim;
     const float ay = sy1 + uy * trim;
     const float bx = sx2 - ux * trim;
     const float by = sy2 - uy * trim;
+    if (directed) {
+        arrow(va, bx, by, ux, uy, nx, ny, color, trim);
+    }
     float span = len - 2.0f * trim;
     if (span < 0.0f) {
         span = 0.0f;
@@ -141,7 +141,7 @@ void EdgeArt::appendEdge(sf::VertexArray& va, float x1, float y1,
     const int spacing = gap(state);
     const int count = static_cast<int>(std::floor(span / static_cast<float>(spacing)));
     if (count <= 0) {
-        if (directed && trim + span / 2.0f > len - static_cast<float>(Theme::ARROWHEAD)) {
+        if (directed && span / 2.0f > span - static_cast<float>(Theme::ARROWHEAD)) {
             return;
         }
         mark(va, (ax + bx) / 2.0f, (ay + by) / 2.0f, state, color);
@@ -151,7 +151,7 @@ void EdgeArt::appendEdge(sf::VertexArray& va, float x1, float y1,
     const float start = leftover / 2.0f + static_cast<float>(spacing) / 2.0f;
     for (int i = 0; i < count; ++i) {
         const float along = start + static_cast<float>(i * spacing);
-        if (directed && trim + along > len - static_cast<float>(Theme::ARROWHEAD)) {
+        if (directed && along > span - static_cast<float>(Theme::ARROWHEAD)) {
             continue;
         }
         mark(va, ax + ux * along, ay + uy * along, state, color);
@@ -166,7 +166,7 @@ sf::Vector2f EdgeArt::midpoint(float x1, float y1, float x2, float y2,
     if (len <= 0.0f) {
         return sf::Vector2f(x1, y1);
     }
-    const float shift = static_cast<float>(offsetSteps * Theme::PARALLEL_OFFSET);
+    const float shift = static_cast<float>(offsetSteps * 16);
     return sf::Vector2f((x1 + x2) / 2.0f - dy / len * shift,
                         (y1 + y2) / 2.0f + dx / len * shift);
 }

@@ -14,13 +14,14 @@ struct Demo
     static constexpr const char* LABELS[6] = {
         "UNUSED", "CURRENT", "CANDIDATE", "VISITED", "ACCEPTED", "REJECTED"
     };
-    static constexpr float COS[8] = {
-        1.0f, 0.8660254f, 0.7071068f, 0.5f, 0.0f, -0.7071068f, -1.0f, 0.0f
+    static constexpr float COS[6] = {
+        1.0f, 0.7071068f, 0.0f, -0.7071068f, -1.0f, 0.0f
     };
-    static constexpr float SIN[8] = {
-        0.0f, 0.5f, 0.7071068f, 0.8660254f, 1.0f, 0.7071068f, 0.0f, -1.0f
+    static constexpr float SIN[6] = {
+        0.0f, 0.7071068f, 1.0f, 0.7071068f, 0.0f, -1.0f
     };
-    static constexpr int ANGLES = 8;
+    static constexpr int ANGLES = 6;
+    static constexpr float FAN_LENGTH = 200.0f;
     static constexpr float TRIM = 40.0f;
     static constexpr float HALF = Theme::SPRITE_SIZE / 2.0f;
     static constexpr int SCALE = 4;
@@ -104,11 +105,11 @@ int main() {
 
         Demo::labelText(window, font, "FAN", 600, 470);
         const float fx = 880.0f;
-        const float fy = 540.0f;
+        const float fy = 480.0f;
         Demo::vertexAt(window, Theme::ACCEPTED, fx, fy);
         for (int i = 0; i < Demo::ANGLES; ++i) {
-            const float ex = fx + Demo::COS[i] * 150.0f;
-            const float ey = fy + Demo::SIN[i] * 150.0f;
+            const float ex = fx + Demo::COS[i] * Demo::FAN_LENGTH;
+            const float ey = fy + Demo::SIN[i] * Demo::FAN_LENGTH;
             sf::VertexArray edge(sf::PrimitiveType::Triangles);
             EdgeArt::appendEdge(edge, fx, fy, ex, ey, Theme::ACCEPTED,
                                 true, 0, Demo::TRIM);
