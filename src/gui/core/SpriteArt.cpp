@@ -49,6 +49,13 @@ const char* const* SpriteArt::frameRows(int frame) {
 const char* const* SpriteArt::chomperRows(int frame, int dir, ChomperBuf& buf) {
     const char* const* old = frameRows(frame);
     const int n = Theme::SPRITE_GRID;
+    char base[12][13];
+    for (int r = 0; r < n; ++r) {
+        for (int c = 0; c < n; ++c) {
+            const char ch = old[r][c];
+            base[r][c] = (r == 2 && ch == 'K') ? 'B' : ch;
+        }
+    }
     for (int r = 0; r < n; ++r) {
         for (int c = 0; c < n; ++c) {
             int oldRow = r;
@@ -62,10 +69,24 @@ const char* const* SpriteArt::chomperRows(int frame, int dir, ChomperBuf& buf) {
                 oldRow = c;
                 oldCol = n - 1 - r;
             }
-            buf.cells[r][c] = old[oldRow][oldCol];
+            buf.cells[r][c] = base[oldRow][oldCol];
         }
         buf.cells[r][n] = '\0';
         buf.rows[r] = buf.cells[r];
+    }
+    int eyeRow = 2;
+    int eyeCol = 6;
+    if (dir == LEFT) {
+        eyeCol = 5;
+    } else if (dir == DOWN) {
+        eyeRow = 6;
+        eyeCol = 9;
+    } else if (dir == UP) {
+        eyeRow = 6;
+        eyeCol = 2;
+    }
+    if (buf.cells[eyeRow][eyeCol] == 'B') {
+        buf.cells[eyeRow][eyeCol] = 'K';
     }
     return buf.rows;
 }
