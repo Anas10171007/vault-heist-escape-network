@@ -1,0 +1,51 @@
+# Theme contract (D5): Pixel Maze
+
+All colours, sizes and fonts live only in the Theme struct. Screens and renderer never hard-code them.
+
+## Palette
+| Role | Hex |
+|---|---|
+| Background | #050B2E |
+| Panel fill | #0B1550 |
+| Maze outline | #2A5BFF |
+| Text | #E8ECFF |
+| Dim text | #8FA0D8 |
+| Edge dot (unused) | #C9A227 |
+| Weight tag fill | #050B2E |
+
+## Vertex states (brief 6.3). Colour is never the only cue.
+| State | Colour | Sprite | Tag |
+|---|---|---|---|
+| Unvisited | #7C86A8 | spook, asleep (flat-line eyes) | none |
+| Current | #FFD400 | chomper, mouth open, thick outline | C |
+| Frontier | #2EC8FF | spook, wide eyes | F |
+| Visited | #2A9D8F | spook, half-closed eyes | V |
+| Accepted | #3DDC84 | spook, happy eyes | + |
+| Rejected | #FF4D5E | spook, X eyes | X |
+Vertex id is drawn in a small tag below the sprite, never on the pixel art.
+
+## Edge states
+| State | Look |
+|---|---|
+| Unused | small dots, 4 px, spacing 16 px, #C9A227 |
+| Current | large bright dots, 8 px, spacing 16 px, #FFD400 |
+| Candidate | medium dots, 6 px, spacing 32 px (dot, gap), #2EC8FF |
+| Accepted | large dots, 8 px, spacing 16 px, #3DDC84, plus a + tag |
+| Rejected | x marks, 8 px, spacing 20 px, #FF4D5E |
+Weight: small tag (panel colour, blue outline) at the edge midpoint. Directed edge: stepped block arrowhead, 12 px. Parallel or antiparallel edges: two dot rows offset 10 px either side.
+
+## Sprites
+Original art drawn by our own code (no real game characters, no ripped assets, no real names anywhere). Each sprite is a 12x12 grid of characters plus a palette, stored as static constexpr data inside a struct (no globals, no enums). Scale 4 gives 48 px. Bevel: each block gets a 1 px lighter top-left edge and a 1 px darker bottom-right edge. Drawn as one batched vertex array.
+Chomper: 4 mouth frames x 4 directions. Spook: 6 expressions (one per state).
+
+## Typography: Silkscreen (SIL OFL), assets/fonts/Silkscreen-Regular.ttf and Silkscreen-Bold.ttf
+Sizes (px, multiples of 8 only): tags 8, panel body 16, headings 24, screen titles 32, menu title 48. Lowercase renders as small capitals. Only basic Latin letters, digits and + - : / . , ( ) > are allowed. No Unicode symbols (no arrows, ticks, stars). Flow text is written "2>5: 3/7".
+
+## Layout
+Window 1280x720. Fixed graph coordinates from the level files. No zoom, no pan.
+
+## Menu scene (built last, after logic freeze)
+A chomper eats a row of dots across the background while spooks chase it, looping on a timer. If time is short, it becomes a static menu with one chomper and one spook.
+
+## Change rule
+After sign-off this file changes only by Anas's explicit decision, never as part of a bug fix.
