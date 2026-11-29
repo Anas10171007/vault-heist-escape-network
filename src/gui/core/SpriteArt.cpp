@@ -1,5 +1,19 @@
 #include "gui/core/SpriteArt.h"
 
+struct ChomperArtFix
+{
+    static constexpr const char* const frame2[12] = {
+        "...BBBBBB...", "..BBBBBBBB..", ".BBBBBKBBBB.", "BBBBBBBBB...",
+        "BBBBBBB.....", "BBBBB.......", "BBBBB.......", "BBBBBBB.....",
+        "BBBBBBBBB...", ".BBBBBBBBBB.", "..BBBBBBBB..", "...BBBBBB..."
+    };
+    static constexpr const char* const frame3[12] = {
+        "...BBBBBB...", "..BBBBBBBB..", ".BBBBBK.....", "BBBBBBB.....",
+        "BBBBBB......", "BBBB........", "BBBB........", "BBBBBB......",
+        "BBBBBBB.....", ".BBBBBBBB...", "..BBBBBBBB..", "...BBBBBB..."
+    };
+};
+
 const char* const* SpriteArt::spookRows(int state) {
     if (state == 0) {
         return spookAsleep;
@@ -27,9 +41,9 @@ const char* const* SpriteArt::frameRows(int frame) {
         return chomper1;
     }
     if (frame == 2) {
-        return chomper2;
+        return ChomperArtFix::frame2;
     }
-    return chomper3;
+    return ChomperArtFix::frame3;
 }
 
 const char* const* SpriteArt::chomperRows(int frame, int dir, ChomperBuf& buf) {
