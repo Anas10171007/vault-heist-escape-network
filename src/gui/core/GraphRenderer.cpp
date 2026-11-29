@@ -116,6 +116,63 @@ void GraphRenderer::draw(sf::RenderTarget& target, const sf::Font& font,
     }
     target.draw(sprites);
 
+    sf::VertexArray boxes(sf::PrimitiveType::Triangles);
+    auto addBox = [](sf::VertexArray& va, int left, int top, int right, int bottom) {
+        const sf::Color fill = Theme::color(Theme::PANEL_FILL);
+        const float l = static_cast<float>(left);
+        const float t = static_cast<float>(top);
+        const float r = static_cast<float>(right);
+        const float b = static_cast<float>(bottom);
+        va.append(sf::Vertex{{l, t}, fill});
+        va.append(sf::Vertex{{r, t}, fill});
+        va.append(sf::Vertex{{l, b}, fill});
+        va.append(sf::Vertex{{r, t}, fill});
+        va.append(sf::Vertex{{r, b}, fill});
+        va.append(sf::Vertex{{l, b}, fill});
+    };
+
+    for (int i = 0; i < graph.vertexCount; ++i) {
+        char digits[16];
+        idText(digits, graph.vid[i]);
+        sf::Text label(font, digits, Theme::MIN_READ_SIZE);
+        const sf::FloatRect bounds = label.getLocalBounds();
+        const int tx = static_cast<int>(std::round(graph.vx[i] - bounds.size.x / 2.0f
+                                                   - bounds.position.x));
+        const int ty = static_cast<int>(std::round(graph.vy[i] + half + 4.0f));
+        const int left = static_cast<int>(std::round(static_cast<float>(tx)
+                                                     + bounds.position.x)) - 4;
+        const int top = static_cast<int>(std::round(static_cast<float>(ty)
+                                                    + bounds.position.y)) - 4;
+        const int right = static_cast<int>(std::round(static_cast<float>(tx)
+                                                      + bounds.position.x
+                                                      + bounds.size.x)) + 4;
+        const int bottom = static_cast<int>(std::round(static_cast<float>(ty)
+                                                       + bounds.position.y
+                                                       + bounds.size.y)) + 4;
+        addBox(boxes, left, top, right, bottom);
+
+        const char* tag = Theme::stateTag(graph.vstate[i]);
+        if (tag[0] != '\0') {
+            sf::Text stateTag(font, tag, Theme::MIN_READ_SIZE);
+            const sf::FloatRect tagBounds = stateTag.getLocalBounds();
+            const int sx = static_cast<int>(std::round(graph.vx[i] + half));
+            const int sy = static_cast<int>(std::round(graph.vy[i] - half
+                                                       - static_cast<float>(Theme::MIN_READ_SIZE)));
+            const int tagLeft = static_cast<int>(std::round(static_cast<float>(sx)
+                                                           + tagBounds.position.x)) - 4;
+            const int tagTop = static_cast<int>(std::round(static_cast<float>(sy)
+                                                          + tagBounds.position.y)) - 4;
+            const int tagRight = static_cast<int>(std::round(static_cast<float>(sx)
+                                                            + tagBounds.position.x
+                                                            + tagBounds.size.x)) + 4;
+            const int tagBottom = static_cast<int>(std::round(static_cast<float>(sy)
+                                                             + tagBounds.position.y
+                                                             + tagBounds.size.y)) + 4;
+            addBox(boxes, tagLeft, tagTop, tagRight, tagBottom);
+        }
+    }
+    target.draw(boxes);
+
     for (int i = 0; i < graph.vertexCount; ++i) {
         char digits[16];
         idText(digits, graph.vid[i]);
