@@ -48,6 +48,9 @@ target_link_libraries(escape PRIVATE escapecore escapegui)
 add_executable(themedemo demos/themedemo.cpp)
 target_link_libraries(themedemo PRIVATE escapegui escapecore)
 
+add_executable(spritedemo demos/spritedemo.cpp)
+target_link_libraries(spritedemo PRIVATE escapegui escapecore)
+
 file(GLOB_RECURSE TEST_SOURCES CONFIGURE_DEPENDS tests/*.cpp)
 add_executable(tests ${TEST_SOURCES})
 target_link_libraries(tests PRIVATE escapecore)
