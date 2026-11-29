@@ -19,6 +19,10 @@ if(CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
     add_compile_options(-Wall -Wextra)
 endif()
 
+if(MINGW)
+    add_link_options(-static)
+endif()
+
 set(CMAKE_RUNTIME_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/bin)
 
 file(GLOB_RECURSE ALL_SOURCES CONFIGURE_DEPENDS src/*.cpp)
@@ -33,9 +37,16 @@ add_library(escapecore STATIC ${CORE_SOURCES})
 target_include_directories(escapecore PUBLIC src)
 
 file(GLOB_RECURSE GUI_SOURCES CONFIGURE_DEPENDS src/gui/*.cpp)
-add_executable(escape src/main.cpp ${GUI_SOURCES})
+add_library(escapegui STATIC ${GUI_SOURCES})
+target_include_directories(escapegui PUBLIC src)
+target_link_libraries(escapegui PUBLIC SFML::Graphics)
+
+add_executable(escape src/main.cpp)
 target_include_directories(escape PRIVATE src)
-target_link_libraries(escape PRIVATE escapecore SFML::Graphics)
+target_link_libraries(escape PRIVATE escapecore escapegui)
+
+add_executable(themedemo demos/themedemo.cpp)
+target_link_libraries(themedemo PRIVATE escapegui escapecore)
 
 file(GLOB_RECURSE TEST_SOURCES CONFIGURE_DEPENDS tests/*.cpp)
 add_executable(tests ${TEST_SOURCES})
