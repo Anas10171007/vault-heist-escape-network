@@ -54,6 +54,9 @@ target_link_libraries(spritedemo PRIVATE escapegui escapecore)
 add_executable(spritegallery demos/spritegallery.cpp)
 target_link_libraries(spritegallery PRIVATE escapegui escapecore)
 
+add_executable(edgedemo demos/edgedemo.cpp)
+target_link_libraries(edgedemo PRIVATE escapegui escapecore)
+
 file(GLOB_RECURSE TEST_SOURCES CONFIGURE_DEPENDS tests/*.cpp)
 add_executable(tests ${TEST_SOURCES})
 target_link_libraries(tests PRIVATE escapecore)
