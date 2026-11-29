@@ -36,10 +36,10 @@ Weight: small tag (panel colour, blue outline) at the edge midpoint. Directed ed
 
 ## Sprites
 Original art drawn by our own code (no real game characters, no ripped assets, no real names anywhere). Each sprite is a 12x12 grid of characters plus a palette, stored as static constexpr data inside a struct (no globals, no enums). Scale 4 gives 48 px. Bevel: each block gets a 1 px lighter top-left edge and a 1 px darker bottom-right edge. Drawn as one batched vertex array.
-Chomper: 4 mouth frames x 4 directions. Spook: 6 expressions (one per state).
+The spook has 5 expressions (states 0, 2, 3, 4, 5) and state 1 (Current) is the chomper. Chomper: 4 mouth frames x 4 directions. Chomper directions are made by rotating or mirroring the right-facing grid.
 
 ## Typography: Silkscreen (SIL OFL), assets/fonts/Silkscreen-Regular.ttf and Silkscreen-Bold.ttf
-Sizes (px, multiples of 8 only): tags 8, panel body 16, headings 24, screen titles 32, menu title 48. Lowercase renders as small capitals. Only basic Latin letters, digits and + - : / . , ( ) > are allowed. No Unicode symbols (no arrows, ticks, stars). Flow text is written "2>5: 3/7".
+Sizes (px, multiples of 8 only): tags 8, panel body 16, headings 24, screen titles 32, menu title 48. Minimum readable size is 16 (edge weights, vertex ids, panel text); size 8 is decorative only. Lowercase renders as small capitals. Only basic Latin letters, digits and + - : / . , ( ) > are allowed. No Unicode symbols (no arrows, ticks, stars). Flow text is written "2>5: 3/7".
 
 ## Layout
 Window 1280x720. Fixed graph coordinates from the level files. No zoom, no pan.

@@ -58,6 +58,7 @@ struct Theme
 
     // Typography
     static constexpr int FONT_TAG          = 8;
+    static constexpr int MIN_READ_SIZE     = 16;
     static constexpr int FONT_PANEL_BODY   = 16;
     static constexpr int FONT_HEADING      = 24;
     static constexpr int FONT_SCREEN_TITLE = 32;
