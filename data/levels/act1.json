@@ -1,0 +1,36 @@
+{
+  "levels": [
+    {
+      "act": 1,
+      "level": 1,
+      "title": "Map the City",
+      "mission": "Read the city as lists, a matrix and an edge list.",
+      "scoreMode": "selection",
+      "mistakeBudget": 3,
+      "mistakePenalty": 1,
+      "stages": [
+        {
+          "prompt": "How many streets touch district C",
+          "source": 0,
+          "graph": {
+            "vertices": [
+              {"label": "A", "x": 300, "y": 200},
+              {"label": "B", "x": 500, "y": 150},
+              {"label": "C", "x": 500, "y": 300},
+              {"label": "D", "x": 700, "y": 300},
+              {"label": "E", "x": 700, "y": 450}
+            ],
+            "edges": [
+              {"from": 0, "to": 1, "weight": 1},
+              {"from": 0, "to": 2, "weight": 2},
+              {"from": 1, "to": 2, "weight": 3},
+              {"from": 2, "to": 3, "weight": 4},
+              {"from": 3, "to": 4, "weight": 5}
+            ]
+          },
+          "expected": {"value": 3, "text": "3", "list": [0, 1, 3]}
+        }
+      ]
+    }
+  ]
+}

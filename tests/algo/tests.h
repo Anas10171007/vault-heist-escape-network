@@ -4,3 +4,4 @@ struct TestRunner;
 
 void runUnionFindSortTests(TestRunner& runner);
 void runCoreTests(TestRunner& runner);
+void runJsonLevelTests(TestRunner& runner);

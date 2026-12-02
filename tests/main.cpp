@@ -8,6 +8,7 @@ int main(int argc, char** argv) {
     TestRunner runner;
     runUnionFindSortTests(runner);
     runCoreTests(runner);
+    runJsonLevelTests(runner);
     if (argc > 1 && std::strcmp(argv[1], "--prove-fail") == 0) {
         runner.checkInt("demo", "prove-fail", "intentional", 1, 2);
     }
