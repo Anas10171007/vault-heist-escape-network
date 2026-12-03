@@ -34,6 +34,13 @@ bool RenderGraph::addEdge(int from, int to, int weight, int state,
     return true;
 }
 
+void RenderGraph::setLabel(int index, const std::string& label) {
+    if (index < 0 || index >= MAX_V) {
+        return;
+    }
+    vlabel[index] = label;
+}
+
 void GraphRenderer::idText(char* out, int value) {
     char digits[16];
     int count = 0;
@@ -134,7 +141,11 @@ void GraphRenderer::draw(sf::RenderTarget& target, const sf::Font& font,
     for (int i = 0; i < graph.vertexCount; ++i) {
         char digits[16];
         idText(digits, graph.vid[i]);
-        sf::Text label(font, digits, Theme::MIN_READ_SIZE);
+        const char* text = digits;
+        if (!graph.vlabel[i].empty()) {
+            text = graph.vlabel[i].c_str();
+        }
+        sf::Text label(font, text, Theme::MIN_READ_SIZE);
         const sf::FloatRect bounds = label.getLocalBounds();
         const int tx = static_cast<int>(std::round(graph.vx[i] - bounds.size.x / 2.0f
                                                    - bounds.position.x));
@@ -176,7 +187,11 @@ void GraphRenderer::draw(sf::RenderTarget& target, const sf::Font& font,
     for (int i = 0; i < graph.vertexCount; ++i) {
         char digits[16];
         idText(digits, graph.vid[i]);
-        sf::Text label(font, digits, Theme::MIN_READ_SIZE);
+        const char* text = digits;
+        if (!graph.vlabel[i].empty()) {
+            text = graph.vlabel[i].c_str();
+        }
+        sf::Text label(font, text, Theme::MIN_READ_SIZE);
         label.setFillColor(Theme::color(Theme::TEXT));
         const sf::FloatRect bounds = label.getLocalBounds();
         const int tx = static_cast<int>(std::round(graph.vx[i] - bounds.size.x / 2.0f

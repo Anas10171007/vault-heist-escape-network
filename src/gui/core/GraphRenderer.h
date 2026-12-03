@@ -4,6 +4,8 @@
 #include <SFML/Graphics/RenderTarget.hpp>
 #include <SFML/Graphics/Text.hpp>
 
+#include <string>
+
 #include "gui/core/Theme.h"
 
 struct RenderGraph
@@ -16,6 +18,7 @@ struct RenderGraph
     float vy[MAX_V];
     int vstate[MAX_V];
     int vid[MAX_V];
+    std::string vlabel[MAX_V];
 
     int edgeCount;
     int efrom[MAX_E];
@@ -26,7 +29,7 @@ struct RenderGraph
     int eoffset[MAX_E];
     bool eshowWeight[MAX_E];
 
-    RenderGraph() : vertexCount(0), vx{}, vy{}, vstate{}, vid{},
+    RenderGraph() : vertexCount(0), vx{}, vy{}, vstate{}, vid{}, vlabel{},
                     edgeCount(0), efrom{}, eto{}, eweight{}, estate{},
                     edirected{}, eoffset{}, eshowWeight{} {
     }
@@ -34,11 +37,15 @@ struct RenderGraph
     void clear() {
         vertexCount = 0;
         edgeCount = 0;
+        for (int i = 0; i < MAX_V; ++i) {
+            vlabel[i].clear();
+        }
     }
 
     bool addVertex(float x, float y, int state, int id);
     bool addEdge(int from, int to, int weight, int state,
                  bool directed, int offset, bool showWeight);
+    void setLabel(int index, const std::string& label);
 };
 
 struct GraphRenderer
