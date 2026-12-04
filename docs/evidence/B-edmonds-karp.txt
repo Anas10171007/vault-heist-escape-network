@@ -1,0 +1,63 @@
+1 INITIAL GRAPH AND PARAMETERS
+VERTICES
+v0 label=A x=80 y=120
+v1 label=B x=170 y=190
+v2 label=C x=260 y=120
+v3 label=D x=350 y=190
+EDGES
+e0 from=0 to=1 weight=0 capacity=3 directed=true
+e1 from=0 to=2 weight=0 capacity=2 directed=true
+e2 from=1 to=2 weight=0 capacity=1 directed=true
+e3 from=1 to=3 weight=0 capacity=2 directed=true
+e4 from=2 to=3 weight=0 capacity=3 directed=true
+run=edmondsKarp
+source=0
+sink=3
+
+2 INTERMEDIATE STATES
+steps=14
+step 0 kind=INIT a=0 b=0 c=3 d=0
+step 1 kind=FLOW_UPDATE a=0 b=2 c=2 d=0
+step 2 kind=FLOW_UPDATE a=3 b=2 c=2 d=0
+step 3 kind=AUGMENT a=2 b=2 c=2 d=3
+residual after augment 1
+residual e0 forward=1 reverse=2
+residual e1 forward=2 reverse=0
+residual e2 forward=1 reverse=0
+residual e3 forward=0 reverse=2
+residual e4 forward=3 reverse=0
+step 4 kind=FLOW_UPDATE a=1 b=2 c=2 d=0
+step 5 kind=FLOW_UPDATE a=4 b=2 c=2 d=0
+step 6 kind=AUGMENT a=2 b=2 c=4 d=3
+residual after augment 2
+residual e0 forward=1 reverse=2
+residual e1 forward=0 reverse=2
+residual e2 forward=1 reverse=0
+residual e3 forward=0 reverse=2
+residual e4 forward=1 reverse=2
+step 7 kind=FLOW_UPDATE a=0 b=3 c=1 d=0
+step 8 kind=FLOW_UPDATE a=2 b=1 c=1 d=0
+step 9 kind=FLOW_UPDATE a=4 b=3 c=1 d=0
+step 10 kind=AUGMENT a=3 b=1 c=5 d=3
+residual after augment 3
+residual e0 forward=0 reverse=3
+residual e1 forward=0 reverse=2
+residual e2 forward=0 reverse=1
+residual e3 forward=0 reverse=2
+residual e4 forward=0 reverse=3
+step 11 kind=CUT a=0 b=3 c=0 d=0
+step 12 kind=CUT a=1 b=2 c=0 d=0
+step 13 kind=DONE a=5 b=2 c=0 d=0
+
+3 FINAL OUTPUT
+error=0
+maxFlow=5
+flow=3,2,1,2,3
+cutEdges=0,1
+cutCount=2
+reachable=true,false,false,false
+
+4 CORRECTNESS VERIFICATION
+check=checkFlow
+verdict=true
+message=ok

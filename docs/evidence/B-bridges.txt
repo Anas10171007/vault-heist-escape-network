@@ -1,0 +1,47 @@
+1 INITIAL GRAPH AND PARAMETERS
+VERTICES
+v0 label=A x=80 y=120
+v1 label=B x=160 y=190
+v2 label=C x=240 y=120
+v3 label=D x=320 y=190
+v4 label=E x=400 y=120
+EDGES
+e0 from=0 to=1 weight=1 capacity=0 directed=false
+e1 from=1 to=2 weight=1 capacity=0 directed=false
+e2 from=2 to=0 weight=1 capacity=0 directed=false
+e3 from=2 to=3 weight=1 capacity=0 directed=false
+e4 from=3 to=4 weight=1 capacity=0 directed=false
+run=bridges
+
+2 INTERMEDIATE STATES
+steps=16
+step 0 kind=INIT a=0 b=0 c=0 d=0
+step 1 kind=DISCOVER a=0 b=-1 c=0 d=0
+step 2 kind=LOW_UPDATE a=0 b=0 c=0 d=0
+step 3 kind=DISCOVER a=1 b=0 c=1 d=0
+step 4 kind=LOW_UPDATE a=1 b=1 c=1 d=0
+step 5 kind=DISCOVER a=2 b=1 c=2 d=0
+step 6 kind=LOW_UPDATE a=2 b=2 c=2 d=0
+step 7 kind=LOW_UPDATE a=2 b=0 c=0 d=0
+step 8 kind=DISCOVER a=3 b=2 c=3 d=0
+step 9 kind=LOW_UPDATE a=3 b=3 c=3 d=0
+step 10 kind=DISCOVER a=4 b=3 c=4 d=0
+step 11 kind=LOW_UPDATE a=4 b=4 c=4 d=0
+step 12 kind=LOW_UPDATE a=1 b=0 c=2 d=0
+step 13 kind=EDGE_ACCEPT a=3 b=1 c=0 d=0
+step 14 kind=EDGE_ACCEPT a=4 b=1 c=0 d=0
+step 15 kind=DONE a=2 b=2 c=0 d=0
+
+3 FINAL OUTPUT
+error=0
+bridges=3,4
+bridgeCount=2
+articulation=2,3
+articulationCount=2
+disc=0,1,2,3,4
+low=0,0,0,3,4
+
+4 CORRECTNESS VERIFICATION
+check=checkBridges
+verdict=true
+message=ok

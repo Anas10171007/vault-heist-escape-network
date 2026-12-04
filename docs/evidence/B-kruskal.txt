@@ -1,0 +1,43 @@
+1 INITIAL GRAPH AND PARAMETERS
+VERTICES
+v0 label=A x=80 y=120
+v1 label=B x=160 y=190
+v2 label=C x=240 y=120
+v3 label=D x=320 y=190
+v4 label=E x=400 y=120
+EDGES
+e0 from=0 to=1 weight=4 capacity=0 directed=false
+e1 from=0 to=2 weight=1 capacity=0 directed=false
+e2 from=1 to=2 weight=2 capacity=0 directed=false
+e3 from=1 to=3 weight=5 capacity=0 directed=false
+e4 from=2 to=3 weight=8 capacity=0 directed=false
+e5 from=3 to=4 weight=3 capacity=0 directed=false
+run=kruskal
+
+2 INTERMEDIATE STATES
+steps=12
+step 0 kind=INIT a=0 b=0 c=0 d=0
+step 1 kind=EDGE_ACCEPT a=1 b=1 c=1 d=4
+step 2 kind=UNION a=0 b=2 c=4 d=0
+step 3 kind=EDGE_ACCEPT a=2 b=2 c=2 d=3
+step 4 kind=UNION a=1 b=2 c=3 d=0
+step 5 kind=EDGE_ACCEPT a=5 b=3 c=3 d=2
+step 6 kind=UNION a=3 b=4 c=2 d=0
+step 7 kind=EDGE_REJECT a=0 b=4 c=0 d=0
+step 8 kind=EDGE_ACCEPT a=3 b=5 c=4 d=1
+step 9 kind=UNION a=1 b=3 c=1 d=0
+step 10 kind=EDGE_REJECT a=4 b=8 c=0 d=0
+step 11 kind=DONE a=4 b=11 c=1 d=0
+
+3 FINAL OUTPUT
+error=0
+edges=1,2,5,3
+edgeCount=4
+totalWeight=11
+connected=true
+components=1
+
+4 CORRECTNESS VERIFICATION
+check=checkMst
+verdict=true
+message=ok

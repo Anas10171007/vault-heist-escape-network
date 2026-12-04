@@ -10,6 +10,7 @@ int main(int argc, char** argv) {
     runCoreTests(runner);
     runJsonLevelTests(runner);
     runAlgoATests(runner);
+    runAlgoBTests(runner);
     runDijkstraMissionTests(runner);
     if (argc > 1 && std::strcmp(argv[1], "--prove-fail") == 0) {
         runner.checkInt("demo", "prove-fail", "intentional", 1, 2);
