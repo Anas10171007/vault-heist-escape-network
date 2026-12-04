@@ -1,0 +1,45 @@
+1 INITIAL GRAPH AND PARAMETERS
+VERTICES
+v0 label=A x=80 y=120
+v1 label=B x=160 y=200
+v2 label=C x=240 y=120
+v3 label=D x=320 y=200
+v4 label=E x=400 y=120
+v5 label=F x=480 y=200
+EDGES
+e0 from=0 to=1 weight=1 directed=false
+e1 from=0 to=2 weight=1 directed=false
+e2 from=1 to=3 weight=1 directed=false
+e3 from=2 to=3 weight=1 directed=false
+e4 from=3 to=4 weight=1 directed=false
+source=0
+
+2 INTERMEDIATE STATES
+steps=15
+step 0 kind=VISIT a=0 b=0 c=0 d=0
+step 1 kind=PUSH a=0 b=0 c=0 d=0
+step 2 kind=VISIT a=1 b=0 c=0 d=0
+step 3 kind=PUSH a=1 b=0 c=0 d=0
+step 4 kind=VISIT a=3 b=0 c=0 d=0
+step 5 kind=PUSH a=3 b=0 c=0 d=0
+step 6 kind=VISIT a=2 b=0 c=0 d=0
+step 7 kind=PUSH a=2 b=0 c=0 d=0
+step 8 kind=POP a=2 b=0 c=0 d=0
+step 9 kind=VISIT a=4 b=0 c=0 d=0
+step 10 kind=PUSH a=4 b=0 c=0 d=0
+step 11 kind=POP a=4 b=0 c=0 d=0
+step 12 kind=POP a=3 b=0 c=0 d=0
+step 13 kind=POP a=1 b=0 c=0 d=0
+step 14 kind=POP a=0 b=0 c=0 d=0
+
+3 FINAL OUTPUT
+error=0
+order=0,1,3,2,4
+dist=0,1,3,2,3,-1
+parent=-1,0,3,1,3,-1
+parentEdge=-1,0,3,2,4,-1
+
+4 CORRECTNESS VERIFICATION
+check=checkTraversal
+verdict=true
+message=ok

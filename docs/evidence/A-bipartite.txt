@@ -1,0 +1,36 @@
+1 INITIAL GRAPH AND PARAMETERS
+VERTICES
+v0 label=A x=80 y=100
+v1 label=B x=160 y=180
+v2 label=C x=240 y=100
+v3 label=D x=320 y=180
+v4 label=E x=400 y=100
+EDGES
+e0 from=0 to=1 weight=1 directed=false
+e1 from=1 to=2 weight=1 directed=false
+e2 from=2 to=3 weight=1 directed=false
+e3 from=3 to=4 weight=1 directed=false
+e4 from=4 to=0 weight=1 directed=false
+start=0
+
+2 INTERMEDIATE STATES
+steps=6
+step 0 kind=COLOR a=0 b=0 c=0 d=0
+step 1 kind=COLOR a=1 b=1 c=0 d=0
+step 2 kind=COLOR a=4 b=1 c=0 d=0
+step 3 kind=COLOR a=2 b=0 c=0 d=0
+step 4 kind=COLOR a=3 b=0 c=0 d=0
+step 5 kind=CONFLICT a=2 b=3 c=2 d=0
+
+3 FINAL OUTPUT
+error=0
+isBipartite=false
+color=0,1,0,0,1
+conflictEdge=2
+oddCycle=3,4,0,1,2
+oddCycleLen=5
+
+4 CORRECTNESS VERIFICATION
+check=checkBipartite
+verdict=true
+message=ok

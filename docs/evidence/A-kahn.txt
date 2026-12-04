@@ -1,0 +1,50 @@
+1 INITIAL GRAPH AND PARAMETERS
+VERTICES
+v0 label=A x=80 y=100
+v1 label=B x=150 y=170
+v2 label=C x=220 y=240
+v3 label=D x=290 y=100
+v4 label=E x=360 y=170
+v5 label=F x=430 y=240
+EDGES
+e0 from=5 to=2 weight=1 directed=true
+e1 from=5 to=0 weight=1 directed=true
+e2 from=4 to=0 weight=1 directed=true
+e3 from=4 to=1 weight=1 directed=true
+e4 from=2 to=3 weight=1 directed=true
+e5 from=3 to=1 weight=1 directed=true
+start=none
+
+2 INTERMEDIATE STATES
+steps=18
+step 0 kind=ENQUEUE a=4 b=0 c=0 d=0
+step 1 kind=ENQUEUE a=5 b=0 c=0 d=0
+step 2 kind=DEQUEUE a=4 b=0 c=0 d=0
+step 3 kind=RELAX a=2 b=0 c=1 d=0
+step 4 kind=RELAX a=3 b=1 c=1 d=0
+step 5 kind=DEQUEUE a=5 b=0 c=0 d=0
+step 6 kind=RELAX a=0 b=2 c=0 d=0
+step 7 kind=ENQUEUE a=2 b=0 c=0 d=0
+step 8 kind=RELAX a=1 b=0 c=0 d=0
+step 9 kind=ENQUEUE a=0 b=0 c=0 d=0
+step 10 kind=DEQUEUE a=2 b=0 c=0 d=0
+step 11 kind=RELAX a=4 b=3 c=0 d=0
+step 12 kind=ENQUEUE a=3 b=0 c=0 d=0
+step 13 kind=DEQUEUE a=0 b=0 c=0 d=0
+step 14 kind=DEQUEUE a=3 b=0 c=0 d=0
+step 15 kind=RELAX a=5 b=1 c=0 d=0
+step 16 kind=ENQUEUE a=1 b=0 c=0 d=0
+step 17 kind=DEQUEUE a=1 b=0 c=0 d=0
+
+3 FINAL OUTPUT
+error=0
+order=4,5,2,0,3,1
+orderCount=6
+hasCycle=false
+leftover=
+leftoverCount=0
+
+4 CORRECTNESS VERIFICATION
+check=checkTopo
+verdict=true
+message=ok

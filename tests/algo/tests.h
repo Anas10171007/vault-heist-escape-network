@@ -6,3 +6,4 @@ void runUnionFindSortTests(TestRunner& runner);
 void runCoreTests(TestRunner& runner);
 void runJsonLevelTests(TestRunner& runner);
 void runAlgoATests(TestRunner& runner);
+void runDijkstraMissionTests(TestRunner& runner);

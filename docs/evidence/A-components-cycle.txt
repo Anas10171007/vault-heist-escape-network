@@ -1,0 +1,55 @@
+1 INITIAL GRAPH AND PARAMETERS
+VERTICES
+v0 label=A x=80 y=100
+v1 label=B x=150 y=160
+v2 label=C x=220 y=220
+v3 label=D x=290 y=100
+v4 label=E x=360 y=160
+v5 label=F x=430 y=220
+v6 label=G x=500 y=100
+EDGES
+e0 from=0 to=1 weight=1 directed=false
+e1 from=1 to=2 weight=1 directed=false
+e2 from=2 to=0 weight=1 directed=false
+e3 from=3 to=4 weight=1 directed=false
+run=connectedComponents and hasCycleUndirected
+
+2 INTERMEDIATE STATES
+COMPONENTS TRACE
+steps=14
+step 0 kind=DISCOVER a=0 b=0 c=0 d=0
+step 1 kind=VISIT a=0 b=0 c=0 d=0
+step 2 kind=DISCOVER a=1 b=0 c=0 d=0
+step 3 kind=DISCOVER a=2 b=0 c=0 d=0
+step 4 kind=VISIT a=1 b=0 c=0 d=0
+step 5 kind=VISIT a=2 b=0 c=0 d=0
+step 6 kind=DISCOVER a=3 b=1 c=0 d=0
+step 7 kind=VISIT a=3 b=1 c=0 d=0
+step 8 kind=DISCOVER a=4 b=1 c=0 d=0
+step 9 kind=VISIT a=4 b=1 c=0 d=0
+step 10 kind=DISCOVER a=5 b=2 c=0 d=0
+step 11 kind=VISIT a=5 b=2 c=0 d=0
+step 12 kind=DISCOVER a=6 b=3 c=0 d=0
+step 13 kind=VISIT a=6 b=3 c=0 d=0
+CYCLE TRACE
+steps=4
+step 0 kind=VISIT a=0 b=0 c=0 d=0
+step 1 kind=VISIT a=1 b=0 c=0 d=0
+step 2 kind=VISIT a=2 b=0 c=0 d=0
+step 3 kind=CONFLICT a=2 b=2 c=0 d=0
+
+3 FINAL OUTPUT
+components.error=0
+components.count=4
+components.comp=0,0,0,1,1,2,3
+cycle.error=0
+cycle.hasCycle=true
+cycle.witnessEdge=2
+
+4 CORRECTNESS VERIFICATION
+check=checkComponents
+verdict=true
+message=ok
+check=checkCycle
+verdict=true
+message=ok

@@ -1,0 +1,37 @@
+1 INITIAL GRAPH AND PARAMETERS
+VERTICES
+v0 label=A x=80 y=120
+v1 label=B x=170 y=190
+v2 label=C x=260 y=120
+v3 label=D x=350 y=190
+EDGES
+e0 from=0 to=1 weight=6 directed=true
+e1 from=0 to=2 weight=7 directed=true
+e2 from=1 to=2 weight=-4 directed=true
+e3 from=2 to=3 weight=3 directed=true
+source=0
+
+2 INTERMEDIATE STATES
+steps=7
+step 0 kind=INIT a=0 b=0 c=0 d=0
+step 1 kind=INIT a=1 b=0 c=0 d=0
+step 2 kind=RELAX a=0 b=1 c=6 d=1
+step 3 kind=RELAX a=1 b=2 c=7 d=1
+step 4 kind=RELAX a=2 b=2 c=2 d=1
+step 5 kind=RELAX a=3 b=3 c=5 d=1
+step 6 kind=INIT a=2 b=0 c=0 d=0
+
+3 FINAL OUTPUT
+error=0
+dist=0,6,2,5
+parent=-1,0,1,2
+parentEdge=-1,0,2,3
+settleOrder=
+settleCount=0
+hasNegativeCycle=false
+cycleVertex=-1
+
+4 CORRECTNESS VERIFICATION
+check=checkShortestPath
+verdict=true
+message=ok
