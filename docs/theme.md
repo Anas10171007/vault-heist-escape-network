@@ -49,3 +49,11 @@ A chomper eats a row of dots across the background while spooks chase it, loopin
 
 ## Change rule
 After sign-off this file changes only by Anas's explicit decision, never as part of a bug fix.
+
+## Look v2 (Phase 2)
+
+New Theme constants: PANEL2_FILL #14102E, CANVAS_FILL #070818, CANVAS_GRID #161335, ACCENT_MAGENTA #FF5CC8, ACCENT_TEAL #2A9D8F, ACCENT_ORANGE #FF9A3D, ACCENT_PURPLE #8F6BFF, ACCENT_GOLD #FFD400, SKY_TOP #050B2E, SKY_BOTTOM #2A1060, RAINBOW0 #FF4D5E, RAINBOW1 #FF9A3D, RAINBOW2 #FFD400, RAINBOW3 #3DDC84, RAINBOW4 #2EC8FF, RAINBOW5 #5B6CFF, RAINBOW6 #B66BFF, CLOUD_SHADOW #1A1040, FLOOR_BACK #1A1040, FLOOR_MID #24166A, FLOOR_FRONT #2F1F8F. Alpha constants: DIM_ALPHA 150, STRIP_ALPHA 200, RAINBOW_ALPHA 70.
+
+BackgroundScene layers, back to front: 12-band sky gradient; 7-band stepped rainbow arch at alpha 70; three parallax cloud layers with shadow copies; three rows of bevelled floor blocks with front-row pellets; a 4x chomper and three spooks on the floor, with eaten pellets removed; a final Theme background overlay at alpha 150 when dim is 1.
+
+Rule: the scene is full brightness on menus (dim 0) and dimmed on level screens (dim 1). LevelScreen draws it first, then the UI.

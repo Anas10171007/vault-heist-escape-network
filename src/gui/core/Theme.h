@@ -28,6 +28,34 @@ struct Theme
     static constexpr int EDGE_ACCEPTED  = 0x3DDC84;
     static constexpr int EDGE_REJECTED  = 0xFF4D5E;
 
+    static constexpr int PANEL2_FILL    = 0x14102E;
+    static constexpr int CANVAS_FILL    = 0x070818;
+    static constexpr int CANVAS_GRID    = 0x161335;
+    static constexpr int ACCENT_MAGENTA = 0xFF5CC8;
+    static constexpr int ACCENT_TEAL    = 0x2A9D8F;
+    static constexpr int ACCENT_ORANGE  = 0xFF9A3D;
+    static constexpr int ACCENT_PURPLE  = 0x8F6BFF;
+    static constexpr int ACCENT_GOLD    = 0xFFD400;
+    static constexpr int SKY_TOP        = 0x050B2E;
+    static constexpr int SKY_BOTTOM     = 0x2A1060;
+
+    static constexpr int RAINBOW0 = 0xFF4D5E;
+    static constexpr int RAINBOW1 = 0xFF9A3D;
+    static constexpr int RAINBOW2 = 0xFFD400;
+    static constexpr int RAINBOW3 = 0x3DDC84;
+    static constexpr int RAINBOW4 = 0x2EC8FF;
+    static constexpr int RAINBOW5 = 0x5B6CFF;
+    static constexpr int RAINBOW6 = 0xB66BFF;
+
+    static constexpr int CLOUD_SHADOW = 0x1A1040;
+    static constexpr int FLOOR_BACK   = 0x1A1040;
+    static constexpr int FLOOR_MID    = 0x24166A;
+    static constexpr int FLOOR_FRONT  = 0x2F1F8F;
+
+    static constexpr int DIM_ALPHA     = 150;
+    static constexpr int STRIP_ALPHA   = 200;
+    static constexpr int RAINBOW_ALPHA = 70;
+
     // State ids (static constexpr int, no enums)
     static constexpr int NORMAL   = 0;
     static constexpr int CURRENT  = 1;

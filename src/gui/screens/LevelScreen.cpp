@@ -1,6 +1,7 @@
 #include "gui/screens/LevelScreen.h"
 
 #include "game/AnimationController.h"
+#include "gui/core/BackgroundScene.h"
 #include "gui/core/GraphRenderer.h"
 #include "gui/core/PixelSprite.h"
 #include "gui/core/SpriteArt.h"
@@ -11,6 +12,7 @@
 #include <SFML/Graphics/VertexArray.hpp>
 #include <SFML/System/Vector2.hpp>
 
+#include <cstdint>
 #include <cstdio>
 #include <string>
 
@@ -92,6 +94,17 @@ static void drawFilledRect(sf::RenderWindow& window, int x, int y, int w, int h,
     window.draw(shape);
 }
 
+static void drawFilledRectAlpha(sf::RenderWindow& window, int x, int y,
+                                int w, int h, int color, int alpha) {
+    sf::RectangleShape shape(sf::Vector2f(static_cast<float>(w),
+                                          static_cast<float>(h)));
+    sf::Color fill = Theme::color(color);
+    fill.a = static_cast<std::uint8_t>(alpha);
+    shape.setFillColor(fill);
+    shape.setPosition(sf::Vector2f(static_cast<float>(x), static_cast<float>(y)));
+    window.draw(shape);
+}
+
 static void drawBorder(sf::RenderWindow& window, int x, int y, int w, int h,
                        int color) {
     drawFilledRect(window, x, y, w, 2, color);
@@ -169,9 +182,9 @@ static void drawMeter(sf::RenderWindow& window, int x, int y, int w, int h,
 static void drawButton(sf::RenderWindow& window, const sf::Font& font,
                        const Button& button, bool hover) {
     drawFilledRect(window, button.x, button.y, button.w, button.h,
-                   Theme::PANEL_FILL);
+                   Theme::PANEL2_FILL);
     if (button.enabled) {
-        const int outline = hover ? Theme::TEXT : Theme::MAZE_OUTLINE;
+        const int outline = hover ? Theme::TEXT : Theme::ACCENT_GOLD;
         drawBorder(window, button.x, button.y, button.w, button.h, outline);
     } else {
         drawDashedBorder(window, button.x, button.y, button.w, button.h,
@@ -440,6 +453,10 @@ void LevelScreen::update(float dt, GameState& state) {
 void LevelScreen::draw(sf::RenderWindow& window, const GameState& state) {
     (void)state;
     refreshView();
+    window.clear(Theme::color(Theme::BACKGROUND));
+    const float elapsed = animationClock.getElapsedTime().asSeconds();
+    BackgroundScene::draw(window, elapsed, Theme::WINDOW_WIDTH,
+                          Theme::WINDOW_HEIGHT, 1);
     drawTop(window, *view);
     drawCanvas(window, *view);
     drawPanel(window, *view);
@@ -468,14 +485,16 @@ void LevelScreen::refreshView() {
 }
 
 void LevelScreen::drawTop(sf::RenderWindow& window, const LevelView& view) const {
+    drawFilledRectAlpha(window, 0, 0, Theme::WINDOW_WIDTH, 80,
+                        Theme::BACKGROUND, Theme::STRIP_ALPHA);
     drawText(window, activeFont(), view.title, Theme::FONT_HEADING, 40, 8,
-             Theme::TEXT);
+             Theme::ACCENT_GOLD);
     std::string lines[2];
     const int lineCount = wrapText(*fontPtr, view.objective,
                                    Theme::MIN_READ_SIZE, 1200, lines, 2);
     for (int i = 0; i < lineCount; ++i) {
         drawText(window, *fontPtr, lines[i], Theme::MIN_READ_SIZE, 40,
-                 38 + i * 20, Theme::DIM_TEXT);
+                 38 + i * 20, Theme::TEXT);
     }
     if (!view.message.empty()) {
         drawText(window, *fontPtr, view.message, Theme::MIN_READ_SIZE, 40, 86,
@@ -491,16 +510,16 @@ void LevelScreen::drawTop(sf::RenderWindow& window, const LevelView& view) const
         drawText(window, *fontPtr, heat, Theme::MIN_READ_SIZE, 860, labelY,
                  Theme::TEXT);
         drawMeter(window, 860, barY, 180, 10, view.heat, view.capacity,
-                  Theme::VERTEX_CURRENT);
+                  Theme::ACCENT_ORANGE);
         drawText(window, *fontPtr, mistakes, Theme::MIN_READ_SIZE, 1060,
                  labelY, Theme::TEXT);
         drawMeter(window, 1060, barY, 180, 10, view.mistakes,
-                  view.mistakeBudget, Theme::VERTEX_REJECTED);
+                  view.mistakeBudget, Theme::ACCENT_ORANGE);
     } else {
         drawText(window, *fontPtr, mistakes, Theme::MIN_READ_SIZE, 860, labelY,
                  Theme::TEXT);
         drawMeter(window, 860, barY, 180, 10, view.mistakes,
-                  view.mistakeBudget, Theme::VERTEX_REJECTED);
+                  view.mistakeBudget, Theme::ACCENT_ORANGE);
     }
 }
 
@@ -525,6 +544,18 @@ void LevelScreen::drawCanvas(sf::RenderWindow& window,
                       view.estate[i], view.edirected[i], view.eoffset[i],
                       view.eshowWeight[i]);
     }
+    drawFilledRect(window, 40, 120, 780, 520, Theme::CANVAS_FILL);
+    sf::VertexArray grid(sf::PrimitiveType::Triangles);
+    for (int x = 60; x <= 800; x += 40) {
+        for (int y = 140; y <= 620; y += 40) {
+            PixelSprite::quad(grid, static_cast<float>(x),
+                              static_cast<float>(y),
+                              static_cast<float>(x + 2),
+                              static_cast<float>(y + 2),
+                              Theme::color(Theme::CANVAS_GRID));
+        }
+    }
+    window.draw(grid);
     const float elapsed = animationClock.getElapsedTime().asSeconds();
     int phase = static_cast<int>(elapsed * 8.0f) % 6;
     const int frames[6] = {0, 1, 2, 3, 2, 1};
@@ -535,11 +566,15 @@ void LevelScreen::drawCanvas(sf::RenderWindow& window,
 
 void LevelScreen::drawPanel(sf::RenderWindow& window,
                             const LevelView& view) const {
-    drawFilledRect(window, 840, 120, 420, 520, Theme::PANEL_FILL);
-    drawBorder(window, 840, 120, 420, 520, Theme::MAZE_OUTLINE);
+    drawFilledRect(window, 840, 120, 420, 520, Theme::PANEL2_FILL);
+    drawBorder(window, 840, 120, 420, 520, Theme::ACCENT_MAGENTA);
     const int left = 848;
     const int width = 404;
     const int contentBottom = 628;
+    const int barColors[4] = {
+        Theme::ACCENT_TEAL, Theme::ACCENT_MAGENTA,
+        Theme::ACCENT_ORANGE, Theme::ACCENT_PURPLE
+    };
     int y = 128;
     bool full = false;
     int sectionCount = view.sectionCount;
@@ -555,7 +590,7 @@ void LevelScreen::drawPanel(sf::RenderWindow& window,
             full = true;
             break;
         }
-        drawFilledRect(window, left, y, width, 24, Theme::MAZE_OUTLINE);
+        drawFilledRect(window, left, y, width, 24, barColors[s % 4]);
         drawText(window, activeFont(), view.sections[s].title,
                  Theme::MIN_READ_SIZE, left + 4, y + 4, Theme::BACKGROUND);
         y += 28;
@@ -595,7 +630,8 @@ void LevelScreen::drawPanel(sf::RenderWindow& window,
 
 void LevelScreen::drawBottom(sf::RenderWindow& window,
                              const LevelView& view) const {
-    drawFilledRect(window, 0, 650, Theme::WINDOW_WIDTH, 70, Theme::PANEL_FILL);
+    drawFilledRectAlpha(window, 0, 650, Theme::WINDOW_WIDTH, 70,
+                        Theme::BACKGROUND, Theme::STRIP_ALPHA);
     drawBorder(window, 0, 650, Theme::WINDOW_WIDTH, 70,
                Theme::MAZE_OUTLINE);
     ButtonLayout layout;
@@ -621,8 +657,8 @@ void LevelScreen::drawBottom(sf::RenderWindow& window,
 
 void LevelScreen::drawOverlay(sf::RenderWindow& window,
                               const LevelView& view) const {
-    drawFilledRect(window, 150, 230, 560, 300, Theme::PANEL_FILL);
-    drawBorder(window, 150, 230, 560, 300, Theme::MAZE_OUTLINE);
+    drawFilledRect(window, 150, 230, 560, 300, Theme::PANEL2_FILL);
+    drawBorder(window, 150, 230, 560, 300, Theme::ACCENT_GOLD);
     const std::string banner = view.status == MissionStatus::SUCCESS
                                    ? "MISSION COMPLETE"
                                    : "MISSION FAILED";
