@@ -17,6 +17,13 @@ void ScreenManager::setScreen(int id, Screen* screen) {
     screens[id] = screen;
 }
 
+void ScreenManager::setCurrent(int id) {
+    if (id < 0 || id >= ScreenId::COUNT) {
+        return;
+    }
+    current = id;
+}
+
 void ScreenManager::run(sf::RenderWindow& window) {
     sf::Clock clock;
     const sf::Time frameTime = sf::seconds(1.0f / 60.0f);

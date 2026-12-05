@@ -25,4 +25,5 @@ private:
     sf::Font font;
     bool fontOk;
     int pending;
+    float timeSeconds;
 };

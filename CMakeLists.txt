@@ -75,6 +75,9 @@ target_link_libraries(instructionsdemo PRIVATE escapegui escapecore)
 add_executable(mapdemo demos/mapdemo.cpp)
 target_link_libraries(mapdemo PRIVATE escapegui escapecore)
 
+add_executable(backgrounddemo demos/backgrounddemo.cpp)
+target_link_libraries(backgrounddemo PRIVATE escapegui escapecore)
+
 file(GLOB_RECURSE TEST_SOURCES CONFIGURE_DEPENDS tests/*.cpp)
 add_executable(tests ${TEST_SOURCES})
 target_link_libraries(tests PRIVATE escapecore)

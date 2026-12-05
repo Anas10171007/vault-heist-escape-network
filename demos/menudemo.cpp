@@ -2,6 +2,7 @@
 #include "gui/screens/MenuScreen.h"
 
 #include <SFML/Graphics.hpp>
+#include <SFML/System/Clock.hpp>
 
 #include <iostream>
 
@@ -26,8 +27,10 @@ int main() {
                                                        Theme::WINDOW_HEIGHT)),
                             "Menu");
     screen.onEnter(state);
+    sf::Clock clock;
 
     while (window.isOpen()) {
+        const float dt = clock.restart().asSeconds();
         while (const auto event = window.pollEvent()) {
             if (event->is<sf::Event::Closed>()) {
                 window.close();
@@ -35,6 +38,8 @@ int main() {
             }
             screen.handleEvent(*event, state);
         }
+
+        screen.update(dt, state);
 
         const int next = screen.nextScreen();
         if (next != ScreenId::STAY) {
@@ -46,7 +51,7 @@ int main() {
             screen.onEnter(state);
         }
 
-        // draw() already fills the background through drawBackground.
+        // draw() fills Look v2 through drawBackground.
         screen.draw(window, state);
         window.display();
     }

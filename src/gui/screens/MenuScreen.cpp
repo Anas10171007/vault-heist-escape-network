@@ -1,5 +1,6 @@
 #include "gui/screens/MenuScreen.h"
 
+#include "gui/core/BackgroundScene.h"
 #include "gui/core/EdgeArt.h"
 #include "gui/core/Theme.h"
 
@@ -67,7 +68,8 @@ static void paintBox(sf::RenderWindow& window, int x, int y, int w, int h) {
     window.draw(box);
 }
 
-MenuScreen::MenuScreen() : fontOk(false), pending(ScreenId::STAY) {
+MenuScreen::MenuScreen()
+    : fontOk(false), pending(ScreenId::STAY), timeSeconds(0.0f) {
     fontOk = font.openFromFile(Theme::FONT_REGULAR);
     if (fontOk) {
         font.setSmooth(false);
@@ -94,7 +96,9 @@ void MenuScreen::choose(int action) {
 }
 
 void MenuScreen::drawBackground(sf::RenderTarget& target) {
-    target.clear(Theme::color(Theme::BACKGROUND));
+    // Look v2 scene from Anas. dim=0 keeps the menu bright.
+    BackgroundScene::draw(target, timeSeconds,
+                          Theme::WINDOW_WIDTH, Theme::WINDOW_HEIGHT, 0);
 }
 
 void MenuScreen::handleEvent(const sf::Event& event, GameState&) {
@@ -123,7 +127,10 @@ void MenuScreen::handleEvent(const sf::Event& event, GameState&) {
     }
 }
 
-void MenuScreen::update(float, GameState&) {
+void MenuScreen::update(float dt, GameState&) {
+    if (dt > 0.0f) {
+        timeSeconds += dt;
+    }
 }
 
 int MenuScreen::nextScreen() const {

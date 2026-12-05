@@ -8,3 +8,5 @@ void runJsonLevelTests(TestRunner& runner);
 void runAlgoATests(TestRunner& runner);
 void runAlgoBTests(TestRunner& runner);
 void runDijkstraMissionTests(TestRunner& runner);
+void runMission1_1Tests(TestRunner& runner);
+void runAnimationTests(TestRunner& runner);
