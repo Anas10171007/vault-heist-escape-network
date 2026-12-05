@@ -50,5 +50,6 @@ private:
     int nextScreenValue;
     int mouseX;
     int mouseY;
+    bool sentToResult;
     sf::Clock animationClock;
 };

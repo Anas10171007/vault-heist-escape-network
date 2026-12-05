@@ -1,0 +1,89 @@
+{
+  "levels": [
+    {
+      "act": 5,
+      "level": 1,
+      "title": "Find the Weak Point",
+      "mission": "Mark every bridge, then every articulation point.",
+      "scoreMode": "selection",
+      "mistakeBudget": 5,
+      "mistakePenalty": 1,
+      "stages": [
+        {
+          "prompt": "Stage 1: click every bridge edge",
+          "source": 0,
+          "graph": {
+            "vertices": [
+              {"label": "A", "x": 120, "y": 200},
+              {"label": "B", "x": 280, "y": 120},
+              {"label": "C", "x": 280, "y": 280},
+              {"label": "D", "x": 480, "y": 200},
+              {"label": "E", "x": 680, "y": 200}
+            ],
+            "edges": [
+              {"from": 0, "to": 1, "weight": 1},
+              {"from": 1, "to": 2, "weight": 1},
+              {"from": 2, "to": 0, "weight": 1},
+              {"from": 2, "to": 3, "weight": 1},
+              {"from": 3, "to": 4, "weight": 1}
+            ]
+          },
+          "expected": {"value": 2, "text": "bridges 3,4", "list": [3, 4]}
+        },
+        {
+          "prompt": "Stage 2: click every articulation point",
+          "source": 0,
+          "graph": {
+            "vertices": [
+              {"label": "A", "x": 120, "y": 200},
+              {"label": "B", "x": 280, "y": 120},
+              {"label": "C", "x": 280, "y": 280},
+              {"label": "D", "x": 480, "y": 200},
+              {"label": "E", "x": 680, "y": 200}
+            ],
+            "edges": [
+              {"from": 0, "to": 1, "weight": 1},
+              {"from": 1, "to": 2, "weight": 1},
+              {"from": 2, "to": 0, "weight": 1},
+              {"from": 2, "to": 3, "weight": 1},
+              {"from": 3, "to": 4, "weight": 1}
+            ]
+          },
+          "expected": {"value": 2, "text": "cut verts C,D", "list": [2, 3]}
+        }
+      ]
+    },
+    {
+      "act": 5,
+      "level": 2,
+      "title": "Escape Capacity",
+      "mission": "Augment along residual paths, then mark the minimum cut.",
+      "scoreMode": "selection",
+      "mistakeBudget": 6,
+      "mistakePenalty": 1,
+      "stages": [
+        {
+          "prompt": "Click edges of each augmenting path, then mark the min cut",
+          "source": 0,
+          "target": 3,
+          "graph": {
+            "vertices": [
+              {"label": "S", "x": 100, "y": 220},
+              {"label": "A", "x": 320, "y": 120},
+              {"label": "B", "x": 320, "y": 320},
+              {"label": "T", "x": 560, "y": 220}
+            ],
+            "edges": [
+              {"from": 0, "to": 1, "weight": 0, "capacity": 3, "directed": true},
+              {"from": 0, "to": 2, "weight": 0, "capacity": 2, "directed": true},
+              {"from": 1, "to": 2, "weight": 0, "capacity": 1, "directed": true},
+              {"from": 1, "to": 3, "weight": 0, "capacity": 2, "directed": true},
+              {"from": 2, "to": 3, "weight": 0, "capacity": 3, "directed": true}
+            ]
+          },
+          "expected": {"value": 5, "text": "max flow 5", "list": [0, 1]}
+        }
+      ]
+    }
+  ]
+}

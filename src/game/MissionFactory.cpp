@@ -3,16 +3,21 @@
 #include "game/LevelManager.h"
 #include "game/MissionBase.h"
 #include "game/missions/Mission1_1.h"
+#include "game/missions/Mission3_1.h"
+#include "game/missions/Mission3_2.h"
+#include "game/missions/Mission5_1.h"
+#include "game/missions/Mission5_2.h"
 
 #include <string>
 
-static MissionBase* createMission1_1(std::string& message) {
+template <typename MissionType>
+static MissionBase* createLoaded(int act, int level, std::string& message) {
     LevelDef* def = new LevelDef();
-    if (!LevelManager::load(1, 1, *def, message)) {
+    if (!LevelManager::load(act, level, *def, message)) {
         delete def;
         return nullptr;
     }
-    Mission1_1* mission = new Mission1_1();
+    MissionType* mission = new MissionType();
     if (!mission->init(*def, message)) {
         delete mission;
         delete def;
@@ -25,11 +30,24 @@ static MissionBase* createMission1_1(std::string& message) {
 MissionBase* MissionFactory::create(int act, int level, std::string& message) {
     switch (act) {
     case 1:
-        switch (level) {
-        case 1:
-            return createMission1_1(message);
-        default:
-            break;
+        if (level == 1) {
+            return createLoaded<Mission1_1>(1, 1, message);
+        }
+        break;
+    case 3:
+        if (level == 1) {
+            return createLoaded<Mission3_1>(3, 1, message);
+        }
+        if (level == 2) {
+            return createLoaded<Mission3_2>(3, 2, message);
+        }
+        break;
+    case 5:
+        if (level == 1) {
+            return createLoaded<Mission5_1>(5, 1, message);
+        }
+        if (level == 2) {
+            return createLoaded<Mission5_2>(5, 2, message);
         }
         break;
     default:

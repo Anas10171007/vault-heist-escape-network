@@ -278,7 +278,7 @@ LevelScreen::LevelScreen(const sf::Font& font, MissionSource& source)
       missionPtr(nullptr), controller(new AnimationController()),
       view(new LevelView()), backTarget(ScreenId::QUIT),
       nextScreenValue(ScreenId::STAY), mouseX(-1), mouseY(-1),
-      animationClock() {
+      sentToResult(false), animationClock() {
     view->clear();
 }
 
@@ -301,6 +301,7 @@ void LevelScreen::onEnter(GameState& state) {
     nextScreenValue = ScreenId::STAY;
     mouseX = -1;
     mouseY = -1;
+    sentToResult = false;
     animationClock.restart();
     view->clear();
     int act = state.currentAct;
@@ -445,9 +446,18 @@ void LevelScreen::handleEvent(const sf::Event& event, GameState& state) {
 }
 
 void LevelScreen::update(float dt, GameState& state) {
-    (void)state;
     controller->update(dt);
     refreshView();
+    if (!sentToResult && view->status != MissionStatus::PLAYING &&
+        missionPtr != nullptr) {
+        state.lastResult = *view;
+        state.hasResult = true;
+        const int index =
+            GameState::campaignIndex(state.currentAct, state.currentLevel);
+        state.recordStars(index, view->stars);
+        nextScreenValue = ScreenId::RESULT;
+        sentToResult = true;
+    }
 }
 
 void LevelScreen::draw(sf::RenderWindow& window, const GameState& state) {

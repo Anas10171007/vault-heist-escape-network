@@ -1,0 +1,71 @@
+{
+  "levels": [
+    {
+      "act": 3,
+      "level": 1,
+      "title": "Build the Tunnel",
+      "mission": "Accept edges in weight order only when they join different components.",
+      "scoreMode": "selection",
+      "mistakeBudget": 4,
+      "mistakePenalty": 1,
+      "stages": [
+        {
+          "prompt": "Kruskal: Accept or Reject each edge in weight order",
+          "source": 0,
+          "graph": {
+            "vertices": [
+              {"label": "A", "x": 120, "y": 220},
+              {"label": "B", "x": 320, "y": 120},
+              {"label": "C", "x": 320, "y": 320},
+              {"label": "D", "x": 560, "y": 220},
+              {"label": "E", "x": 760, "y": 220}
+            ],
+            "edges": [
+              {"from": 0, "to": 1, "weight": 4},
+              {"from": 0, "to": 2, "weight": 1},
+              {"from": 1, "to": 2, "weight": 2},
+              {"from": 1, "to": 3, "weight": 5},
+              {"from": 2, "to": 3, "weight": 8},
+              {"from": 3, "to": 4, "weight": 3}
+            ]
+          },
+          "expected": {"value": 11, "text": "MST weight 11", "list": [1, 2, 5, 3]}
+        }
+      ]
+    },
+    {
+      "act": 3,
+      "level": 2,
+      "title": "Power the District",
+      "mission": "Grow the tree from the start vertex by the cheapest crossing edge.",
+      "scoreMode": "selection",
+      "mistakeBudget": 4,
+      "mistakePenalty": 1,
+      "stages": [
+        {
+          "prompt": "Prim from A: click the cheapest crossing edge each round",
+          "start": 0,
+          "source": 0,
+          "graph": {
+            "vertices": [
+              {"label": "A", "x": 120, "y": 220},
+              {"label": "B", "x": 320, "y": 120},
+              {"label": "C", "x": 320, "y": 320},
+              {"label": "D", "x": 560, "y": 220},
+              {"label": "E", "x": 760, "y": 220}
+            ],
+            "edges": [
+              {"from": 0, "to": 1, "weight": 4},
+              {"from": 0, "to": 2, "weight": 1},
+              {"from": 1, "to": 2, "weight": 2},
+              {"from": 1, "to": 3, "weight": 5},
+              {"from": 2, "to": 3, "weight": 8},
+              {"from": 3, "to": 4, "weight": 3}
+            ]
+          },
+          "expected": {"value": 11, "text": "MST weight 11", "list": [1, 2, 3, 5]}
+        }
+      ]
+    }
+  ]
+}
