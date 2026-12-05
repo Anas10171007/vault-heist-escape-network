@@ -8,6 +8,7 @@ public:
     ScreenManager();
 
     void setScreen(int id, Screen* screen);
+    void setCurrent(int id);
     void run(sf::RenderWindow& window);
     GameState& state();
 
