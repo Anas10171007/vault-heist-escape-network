@@ -1032,6 +1032,7 @@
 | mission22 | relaxedMistakes | none | 0 | 0 | PASS |
 | mission22 | pathQuestion | phase two | Q 1 of 2 | Q 1 of 2 | PASS |
 | mission22 | pathChoiceCount | no choices | 0 | 0 | PASS |
+| mission22 | pathPassLine | clamped | Pass 5 of 5 | Pass 5 of 5 | PASS |
 | mission22 | afterPathStage | stage two | 1 | 1 | PASS |
 | mission22 | stage2Choice0 | reachable | Reachable | Reachable | PASS |
 | mission22 | stage2Choice1 | not reachable | Not reachable | Not reachable | PASS |
@@ -1058,8 +1059,10 @@
 | mission22 | failRestartHeat | none | 0 | 0 | PASS |
 | mission22 | runStepStatus | same | 1 | 1 | PASS |
 | mission22 | runStepStars | same | 3 | 3 | PASS |
-| mission22 | runStepHeat | same | 0 | 0 | PASS |
+| mission22 | runStepHeat | same | 5 | 5 | PASS |
 | mission22 | runStepMistakes | same | 0 | 0 | PASS |
+| mission22 | steppedHeatValue | route heat five | 5 | 5 | PASS |
+| mission22 | ranHeatValue | route heat five | 5 | 5 | PASS |
 | mission22 | badReference | expected 99 | false | false | PASS |
 | mission22 | badReferenceMessage | reference mismatch | true | true | PASS |
 | mission22 | badList | mutated witness | false | false | PASS |
@@ -1169,9 +1172,14 @@
 | mission42 | budgetStatus | failed | 2 | 2 | PASS |
 | mission42 | failRestartMistakes | none | 0 | 0 | PASS |
 | mission42 | failRestartStatus | playing | 0 | 0 | PASS |
-| mission42 | runStepStatus | same | 2 | 2 | PASS |
-| mission42 | runStepStars | same | 0 | 0 | PASS |
-| mission42 | runStepMistakes | same | 4 | 4 | PASS |
+| mission42 | runStepStatus | same | 1 | 1 | PASS |
+| mission42 | runStepStars | same | 3 | 3 | PASS |
+| mission42 | runStepMistakes | same | 0 | 0 | PASS |
+| mission42 | stepSuccess | guided step succeeds | 1 | 1 | PASS |
+| mission42 | stepStars | no mistakes | 3 | 3 | PASS |
+| mission42 | stepMistakes | none | 0 | 0 | PASS |
+| mission42 | runSuccess | guided run succeeds | 1 | 1 | PASS |
+| mission42 | runMistakes | none | 0 | 0 | PASS |
 | mission42 | badReference | expected 99 | false | false | PASS |
 | mission42 | badReferenceMessage | reference mismatch | true | true | PASS |
 | mission42 | badList | mutated odd cycle | false | false | PASS |
@@ -1229,4 +1237,4 @@
 | animation | equivalenceStatus | success | true | true | PASS |
 | animation | equivalencePlaying | false | false | false | PASS |
 
-Total: 1226, Passed: 1226, Failed: 0
+Total: 1234, Passed: 1234, Failed: 0

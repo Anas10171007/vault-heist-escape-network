@@ -217,7 +217,7 @@ void Mission4_2::step() {
         }
         return;
     }
-    for (int pass = 0; pass <= 1; ++pass) {
+    for (int pass = 1; pass >= 0; --pass) {
         for (int v = 0; v < graph().vertexCount(); ++v) {
             const int wanted = reference.color[v];
             if (wanted != pass) {

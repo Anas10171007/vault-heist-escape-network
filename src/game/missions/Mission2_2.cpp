@@ -222,6 +222,7 @@ void Mission2_2::advancePass() {
     clearCurrentEdges();
     ++pass;
     if (pass > passLimit) {
+        pass = passLimit;
         phase = 1;
         setMessage("Click the path edges");
         return;
@@ -299,6 +300,9 @@ void Mission2_2::buildStage(int stage) {
                 continue;
             }
             pathMask[e] = true;
+            if (expectedPathCount < Limits::MAX_E) {
+                pathEdges[expectedPathCount] = e;
+            }
             ++expectedPathCount;
             expectedHeat += graph().edge(e).heat;
         }
@@ -404,8 +408,11 @@ void Mission2_2::step() {
             advancePass();
             return;
         }
-        for (int i = 0; i < expectedPathCount; ++i) {
+        for (int i = 0; i < expectedPathCount && i < Limits::MAX_E; ++i) {
             const int e = pathEdges[i];
+            if (e < 0 || e >= graph().edgeCount()) {
+                continue;
+            }
             if (!clickedPath[e]) {
                 acceptPathEdge(e);
                 return;

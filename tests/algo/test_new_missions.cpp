@@ -175,6 +175,8 @@ static void runM22Tests(TestRunner& runner) {
                     pathPhase.sections[3].lines[0].c_str());
     runner.checkInt(suite, "pathChoiceCount", "no choices", 0,
                     pathPhase.choiceCount);
+    runner.checkStr(suite, "pathPassLine", "clamped", "Pass 5 of 5",
+                    pathPhase.sections[1].lines[0].c_str());
 
     mission->onEdgeClick(0);
     mission->onEdgeClick(2);
@@ -285,6 +287,9 @@ static void runM22Tests(TestRunner& runner) {
                     ranView.heat);
     runner.checkInt(suite, "runStepMistakes", "same", steppedView.mistakes,
                     ranView.mistakes);
+    runner.checkInt(suite, "steppedHeatValue", "route heat five", 5,
+                    steppedView.heat);
+    runner.checkInt(suite, "ranHeatValue", "route heat five", 5, ranView.heat);
     delete stepped;
     delete ran;
 
@@ -667,6 +672,13 @@ static void runM42Tests(TestRunner& runner) {
                     ranView.stars);
     runner.checkInt(suite, "runStepMistakes", "same", steppedView.mistakes,
                     ranView.mistakes);
+    runner.checkInt(suite, "stepSuccess", "guided step succeeds",
+                    MissionStatus::SUCCESS, steppedView.status);
+    runner.checkInt(suite, "stepStars", "no mistakes", 3, steppedView.stars);
+    runner.checkInt(suite, "stepMistakes", "none", 0, steppedView.mistakes);
+    runner.checkInt(suite, "runSuccess", "guided run succeeds",
+                    MissionStatus::SUCCESS, ranView.status);
+    runner.checkInt(suite, "runMistakes", "none", 0, ranView.mistakes);
     delete stepped;
     delete ran;
 
