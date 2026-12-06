@@ -407,11 +407,10 @@ void runMission1_1Tests(TestRunner& runner) {
                      textHas(message, "not found") || textHas(message, "cannot open"));
     delete missing;
 
-    MissionBase* notImplemented = MissionFactory::create(2, 1, message);
-    runner.checkBool("mission11", "notImplementedMission", "2.1", true, notImplemented == nullptr);
-    runner.checkBool("mission11", "notImplementedMessage", "not implemented or not found", true,
-                     textHas(message, "not implemented") || textHas(message, "not found"));
-    delete notImplemented;
+    MissionBase* routeMission = MissionFactory::create(2, 1, message);
+    runner.checkBool("mission11", "routeMission", "2.1", true, routeMission != nullptr);
+    runner.checkStr("mission11", "routeMissionMessage", "2.1", "ok", message.c_str());
+    delete routeMission;
 
     Mission1_1* ring = makeFromText(ringLevel(), message);
     runner.checkBool("mission11", "ringInit", "six vertex ring", true, ring != nullptr);
