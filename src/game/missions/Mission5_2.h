@@ -24,6 +24,7 @@ protected:
     std::string explanationText() const override;
 
 private:
+    mutable Trace quietTrace;
     void rebuildPath();
     bool edgeOnPath(int e) const;
     void clearPathSelection();

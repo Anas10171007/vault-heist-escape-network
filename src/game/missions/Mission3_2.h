@@ -24,6 +24,7 @@ protected:
     std::string explanationText() const override;
 
 private:
+    mutable Trace quietTrace;
     void refreshCandidates();
     int cheapestWeight() const;
     bool isCrossing(int edgeId) const;

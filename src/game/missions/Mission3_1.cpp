@@ -91,10 +91,10 @@ void Mission3_1::view(LevelView& out) const {
 
 void Mission3_1::buildStage(int stage) {
     (void)stage;
-    Trace quiet;
-    quiet.setRecord(false);
+    quietTrace.clear();
+    quietTrace.setRecord(false);
     reference = MstResult{};
-    Algo::kruskal(graph(), reference, quiet);
+    Algo::kruskal(graph(), reference, quietTrace);
 
     sortedCount = graph().edgeCount();
     int weights[Limits::MAX_E];

@@ -24,6 +24,7 @@ protected:
     std::string complexityText() const override;
 
 private:
+    mutable Trace quietTrace;
     void computePathEdges();
     bool allSettled() const;
     int minimumTentative() const;

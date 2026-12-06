@@ -27,6 +27,7 @@ protected:
     std::string complexityText() const override;
 
 private:
+    mutable Trace quietTrace;
     bool checkReferences(const LevelDef& defIn, std::string& message) const;
     void computeWitness(const Graph& g, const PathResult& result, int* out,
                         int& count) const;

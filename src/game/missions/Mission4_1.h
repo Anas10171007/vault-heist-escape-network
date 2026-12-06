@@ -26,6 +26,7 @@ protected:
     std::string complexityText() const override;
 
 private:
+    mutable Trace quietTrace;
     bool checkReferences(const LevelDef& defIn, std::string& message) const;
     bool hasPendingZero() const;
     int nextZeroVertex() const;

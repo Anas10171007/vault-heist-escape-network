@@ -18,10 +18,10 @@ bool Mission2_1::init(const LevelDef& defIn, std::string& message) {
         return false;
     }
     const StageDef& stage = defIn.stages[0];
-    Trace quiet;
-    quiet.setRecord(false);
+    quietTrace.clear();
+    quietTrace.setRecord(false);
     PathResult check;
-    const int error = Algo::dijkstra(stage.graph, stage.source, check, quiet);
+    const int error = Algo::dijkstra(stage.graph, stage.source, check, quietTrace);
     const int model = error == ErrorCode::OK && stage.target >= 0 &&
                       stage.target < stage.graph.vertexCount()
                           ? check.dist[stage.target]
@@ -100,12 +100,12 @@ void Mission2_1::run() {
 
 void Mission2_1::buildStage(int stage) {
     (void)stage;
-    Trace quiet;
-    quiet.setRecord(false);
+    quietTrace.clear();
+    quietTrace.setRecord(false);
     const int source = sourceVertex >= 0 && sourceVertex < graph().vertexCount()
                            ? sourceVertex
                            : -1;
-    Algo::dijkstra(graph(), source, reference, quiet);
+    Algo::dijkstra(graph(), source, reference, quietTrace);
 
     for (int i = 0; i < Limits::MAX_V; ++i) {
         tentative[i] = Limits::INF;

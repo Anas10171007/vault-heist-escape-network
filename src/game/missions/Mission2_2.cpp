@@ -67,11 +67,11 @@ void Mission2_2::computeWitness(const Graph& g, const PathResult& result,
 
 bool Mission2_2::checkReferences(const LevelDef& defIn,
                                  std::string& message) const {
-    Trace quiet;
-    quiet.setRecord(false);
+    quietTrace.clear();
+    quietTrace.setRecord(false);
     const StageDef& first = defIn.stages[0];
     PathResult model;
-    if (Algo::bellmanFord(first.graph, first.source, model, quiet) !=
+    if (Algo::bellmanFord(first.graph, first.source, model, quietTrace) !=
             ErrorCode::OK || model.hasNegativeCycle) {
         message = "stage 1: bellman ford failed";
         return false;
@@ -114,7 +114,7 @@ bool Mission2_2::checkReferences(const LevelDef& defIn,
 
     const StageDef& second = defIn.stages[1];
     PathResult cycleModel;
-    if (Algo::bellmanFord(second.graph, second.source, cycleModel, quiet) !=
+    if (Algo::bellmanFord(second.graph, second.source, cycleModel, quietTrace) !=
             ErrorCode::OK || !cycleModel.hasNegativeCycle) {
         message = "stage 2: no reachable negative cycle";
         return false;
@@ -261,10 +261,10 @@ void Mission2_2::buildStage(int stage) {
     restoreMistakes(carriedMistakes);
     addRouteHeat(carriedPathHeat);
     trace().clear();
-    Trace quiet;
-    quiet.setRecord(false);
+    quietTrace.clear();
+    quietTrace.setRecord(false);
     const int source = stageSources[stage];
-    Algo::bellmanFord(graph(), source, reference, quiet);
+    Algo::bellmanFord(graph(), source, reference, quietTrace);
 
     for (int i = 0; i < Limits::MAX_V; ++i) {
         dist[i] = Limits::INF;

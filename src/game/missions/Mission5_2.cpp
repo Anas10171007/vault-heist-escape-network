@@ -181,10 +181,10 @@ void Mission5_2::view(LevelView& out) const {
 
 void Mission5_2::buildStage(int stage) {
     (void)stage;
-    Trace quiet;
-    quiet.setRecord(false);
+    quietTrace.clear();
+    quietTrace.setRecord(false);
     reference = FlowResult{};
-    Algo::edmondsKarp(graph(), source, sink, reference, quiet);
+    Algo::edmondsKarp(graph(), source, sink, reference, quietTrace);
 
     for (int e = 0; e < Limits::MAX_E; ++e) {
         flow[e] = 0;

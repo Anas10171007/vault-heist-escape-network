@@ -27,6 +27,7 @@ protected:
     std::string complexityText() const override;
 
 private:
+    mutable Trace quietTrace;
     bool checkReferences(const LevelDef& defIn, std::string& message) const;
     bool conflictsWithGroup(int v, int color) const;
     bool anyConflict() const;

@@ -26,14 +26,14 @@ bool Mission1_2::init(const LevelDef& defIn, std::string& message) {
 
 bool Mission1_2::checkStageReferences(const LevelDef& defIn,
                                       std::string& message) const {
-    Trace quiet;
-    quiet.setRecord(false);
+    quietTrace.clear();
+    quietTrace.setRecord(false);
     for (int i = 0; i < defIn.stageCount && i < LevelLimits::MAX_STAGES; ++i) {
         const StageDef& stage = defIn.stages[i];
         int model = -1;
         if (i == 0) {
             TraversalResult result;
-            if (Algo::bfs(stage.graph, stage.source, result, quiet) !=
+            if (Algo::bfs(stage.graph, stage.source, result, quietTrace) !=
                 ErrorCode::OK) {
                 message = "stage 1: bfs failed";
                 return false;
@@ -41,7 +41,7 @@ bool Mission1_2::checkStageReferences(const LevelDef& defIn,
             model = result.orderCount;
         } else if (i == 1) {
             TraversalResult result;
-            if (Algo::dfs(stage.graph, stage.source, result, quiet) !=
+            if (Algo::dfs(stage.graph, stage.source, result, quietTrace) !=
                 ErrorCode::OK) {
                 message = "stage 2: dfs failed";
                 return false;
@@ -49,7 +49,7 @@ bool Mission1_2::checkStageReferences(const LevelDef& defIn,
             model = result.orderCount;
         } else if (i == 2) {
             ComponentsResult result;
-            if (Algo::connectedComponents(stage.graph, result, quiet) !=
+            if (Algo::connectedComponents(stage.graph, result, quietTrace) !=
                 ErrorCode::OK) {
                 message = "stage 3: components failed";
                 return false;
@@ -57,7 +57,7 @@ bool Mission1_2::checkStageReferences(const LevelDef& defIn,
             model = result.count;
         } else {
             CycleResult result;
-            if (Algo::hasCycleUndirected(stage.graph, result, quiet) !=
+            if (Algo::hasCycleUndirected(stage.graph, result, quietTrace) !=
                 ErrorCode::OK) {
                 message = "stage 4: cycle failed";
                 return false;
@@ -156,22 +156,22 @@ void Mission1_2::buildStage(int stage) {
     restoreMistakes(totalMistakes);
     cursor = 0;
     trace().clear();
-    Trace quiet;
-    quiet.setRecord(false);
+    quietTrace.clear();
+    quietTrace.setRecord(false);
     if (stage == 0) {
         bfsResult = TraversalResult{};
-        Algo::bfs(graph(), stageSources[stage], bfsResult, quiet);
+        Algo::bfs(graph(), stageSources[stage], bfsResult, quietTrace);
         setVertexState(stageSources[stage], VisState::CURRENT);
     } else if (stage == 1) {
         dfsResult = TraversalResult{};
-        Algo::dfs(graph(), stageSources[stage], dfsResult, quiet);
+        Algo::dfs(graph(), stageSources[stage], dfsResult, quietTrace);
         setVertexState(stageSources[stage], VisState::CURRENT);
     } else if (stage == 2) {
         compResult = ComponentsResult{};
-        Algo::connectedComponents(graph(), compResult, quiet);
+        Algo::connectedComponents(graph(), compResult, quietTrace);
     } else {
         cycleResult = CycleResult{};
-        Algo::hasCycleUndirected(graph(), cycleResult, quiet);
+        Algo::hasCycleUndirected(graph(), cycleResult, quietTrace);
     }
     setMessage("Choose correctly");
 }

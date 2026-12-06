@@ -116,10 +116,10 @@ void Mission5_1::view(LevelView& out) const {
 
 void Mission5_1::buildStage(int stage) {
     mode = stage;
-    Trace quiet;
-    quiet.setRecord(false);
+    quietTrace.clear();
+    quietTrace.setRecord(false);
     reference = BridgeResult{};
-    Algo::bridges(graph(), reference, quiet);
+    Algo::bridges(graph(), reference, quietTrace);
 
     if (mode == 0) {
         for (int e = 0; e < Limits::MAX_E; ++e) {

@@ -25,6 +25,7 @@ protected:
     std::string explanationText() const override;
 
 private:
+    mutable Trace quietTrace;
     void decide(bool accept);
     void rebuildComponents();
     void fillChoices(LevelView& out) const;

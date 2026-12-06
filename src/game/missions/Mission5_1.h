@@ -24,6 +24,7 @@ protected:
     std::string explanationText() const override;
 
 private:
+    mutable Trace quietTrace;
     bool isTargetEdge(int e) const;
     bool isTargetVertex(int v) const;
     int targetCount() const;

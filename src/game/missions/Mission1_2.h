@@ -27,6 +27,7 @@ protected:
     std::string complexityText() const override;
 
 private:
+    mutable Trace quietTrace;
     bool checkStageReferences(const LevelDef& defIn, std::string& message) const;
     void advanceStage();
     void playCorrectMove();

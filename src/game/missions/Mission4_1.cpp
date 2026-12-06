@@ -24,11 +24,11 @@ bool Mission4_1::init(const LevelDef& defIn, std::string& message) {
 
 bool Mission4_1::checkReferences(const LevelDef& defIn,
                                  std::string& message) const {
-    Trace quiet;
-    quiet.setRecord(false);
+    quietTrace.clear();
+    quietTrace.setRecord(false);
     const StageDef& first = defIn.stages[0];
     TopoResult model;
-    if (Algo::kahn(first.graph, model, quiet) != ErrorCode::OK ||
+    if (Algo::kahn(first.graph, model, quietTrace) != ErrorCode::OK ||
         model.hasCycle || model.orderCount != first.graph.vertexCount()) {
         message = "stage 1: kahn failed on a DAG";
         return false;
@@ -59,7 +59,7 @@ bool Mission4_1::checkReferences(const LevelDef& defIn,
 
     const StageDef& second = defIn.stages[1];
     TopoResult cycleModel;
-    if (Algo::kahn(second.graph, cycleModel, quiet) != ErrorCode::OK ||
+    if (Algo::kahn(second.graph, cycleModel, quietTrace) != ErrorCode::OK ||
         !cycleModel.hasCycle) {
         message = "stage 2: kahn found no cycle";
         return false;
@@ -153,9 +153,9 @@ void Mission4_1::markWrong(const char* text) {
 void Mission4_1::buildStage(int stage) {
     restoreMistakes(totalMistakes);
     trace().clear();
-    Trace quiet;
-    quiet.setRecord(false);
-    Algo::kahn(graph(), reference, quiet);
+    quietTrace.clear();
+    quietTrace.setRecord(false);
+    Algo::kahn(graph(), reference, quietTrace);
     for (int v = 0; v < Limits::MAX_V; ++v) {
         indegree[v] = 0;
         emitted[v] = false;

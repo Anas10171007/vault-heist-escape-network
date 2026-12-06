@@ -111,10 +111,10 @@ void Mission3_2::buildStage(int stage) {
     if (startVertex < 0 || startVertex >= graph().vertexCount()) {
         startVertex = 0;
     }
-    Trace quiet;
-    quiet.setRecord(false);
+    quietTrace.clear();
+    quietTrace.setRecord(false);
     reference = MstResult{};
-    Algo::prim(graph(), startVertex, reference, quiet);
+    Algo::prim(graph(), startVertex, reference, quietTrace);
 
     for (int v = 0; v < Limits::MAX_V; ++v) {
         inTree[v] = false;

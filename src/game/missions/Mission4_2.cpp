@@ -24,11 +24,11 @@ bool Mission4_2::init(const LevelDef& defIn, std::string& message) {
 
 bool Mission4_2::checkReferences(const LevelDef& defIn,
                                  std::string& message) const {
-    Trace quiet;
-    quiet.setRecord(false);
+    quietTrace.clear();
+    quietTrace.setRecord(false);
     const StageDef& first = defIn.stages[0];
     BipartiteResult model;
-    if (Algo::bipartite(first.graph, model, quiet) != ErrorCode::OK ||
+    if (Algo::bipartite(first.graph, model, quietTrace) != ErrorCode::OK ||
         !model.isBipartite) {
         message = "stage 1: bipartite failed";
         return false;
@@ -49,7 +49,7 @@ bool Mission4_2::checkReferences(const LevelDef& defIn,
 
     const StageDef& second = defIn.stages[1];
     BipartiteResult oddModel;
-    if (Algo::bipartite(second.graph, oddModel, quiet) != ErrorCode::OK ||
+    if (Algo::bipartite(second.graph, oddModel, quietTrace) != ErrorCode::OK ||
         oddModel.isBipartite) {
         message = "stage 2: no odd cycle";
         return false;
@@ -151,9 +151,9 @@ void Mission4_2::finishStage() {
 void Mission4_2::buildStage(int stage) {
     restoreMistakes(totalMistakes);
     trace().clear();
-    Trace quiet;
-    quiet.setRecord(false);
-    Algo::bipartite(graph(), reference, quiet);
+    quietTrace.clear();
+    quietTrace.setRecord(false);
+    Algo::bipartite(graph(), reference, quietTrace);
     for (int v = 0; v < Limits::MAX_V; ++v) {
         group[v] = -1;
     }
