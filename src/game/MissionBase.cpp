@@ -204,6 +204,19 @@ void MissionBase::addMistake() {
     }
 }
 
+int MissionBase::currentMistakes() const {
+    return scoreManager.mistakes();
+}
+
+void MissionBase::restoreMistakes(int count) {
+    for (int i = 0; i < count; ++i) {
+        scoreManager.addMistake();
+    }
+    if (scoreManager.isFailed()) {
+        statusValue = MissionStatus::FAILED;
+    }
+}
+
 void MissionBase::addRouteHeat(int n) {
     scoreManager.addRouteHeat(n);
 }

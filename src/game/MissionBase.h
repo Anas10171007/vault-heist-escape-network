@@ -43,6 +43,8 @@ protected:
     int vertexState(int v) const;
     int edgeState(int e) const;
     void addMistake();
+    int currentMistakes() const;
+    void restoreMistakes(int count);
     void addRouteHeat(int n);
     ScoreManager& score();
     void setMessage(const std::string& text);

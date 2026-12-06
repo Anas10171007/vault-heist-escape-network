@@ -8,7 +8,7 @@
 
 Mission2_1::Mission2_1()
     : reference{}, tentative{}, settled{}, settleOrder{}, pathEdges{},
-      pathEdge{}, clickedPath{}, settleCount(0), pathCount(0),
+      clickedEdges{}, pathEdge{}, clickedPath{}, settleCount(0), pathCount(0),
       clickedCount(0), phase(0), heatTotal(0), sourceVertex(0),
       targetVertex(0) {
 }
@@ -114,6 +114,7 @@ void Mission2_1::buildStage(int stage) {
     }
     for (int i = 0; i < Limits::MAX_E; ++i) {
         pathEdges[i] = -1;
+        clickedEdges[i] = -1;
         pathEdge[i] = false;
         clickedPath[i] = false;
     }
@@ -219,6 +220,7 @@ void Mission2_1::settleVertex(int v) {
 
 void Mission2_1::clickPathEdge(int e) {
     clickedPath[e] = true;
+    clickedEdges[clickedCount] = e;
     ++clickedCount;
     setEdgeState(e, VisState::ACCEPTED);
     addRouteHeat(graph().edge(e).heat);
@@ -285,11 +287,8 @@ void Mission2_1::fillPanels(LevelView& out) const {
     if (clickedCount == 0) {
         appendLine(path, "none");
     } else {
-        for (int i = 0; i < pathCount; ++i) {
-            const int e = pathEdges[i];
-            if (clickedPath[e]) {
-                appendLine(path, edgeName(e));
-            }
+        for (int i = 0; i < clickedCount; ++i) {
+            appendLine(path, edgeName(clickedEdges[i]));
         }
     }
 

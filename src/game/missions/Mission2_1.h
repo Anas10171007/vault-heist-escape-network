@@ -38,6 +38,7 @@ private:
     bool settled[Limits::MAX_V];
     int settleOrder[Limits::MAX_V];
     int pathEdges[Limits::MAX_E];
+    int clickedEdges[Limits::MAX_E];
     bool pathEdge[Limits::MAX_E];
     bool clickedPath[Limits::MAX_E];
     int settleCount;

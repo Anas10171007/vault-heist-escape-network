@@ -3,6 +3,7 @@
 #include "game/LevelManager.h"
 #include "game/MissionBase.h"
 #include "game/missions/Mission1_1.h"
+#include "game/missions/Mission1_2.h"
 #include "game/missions/Mission2_1.h"
 #include "game/missions/Mission3_1.h"
 #include "game/missions/Mission3_2.h"
@@ -33,6 +34,9 @@ MissionBase* MissionFactory::create(int act, int level, std::string& message) {
     case 1:
         if (level == 1) {
             return createLoaded<Mission1_1>(1, 1, message);
+        }
+        if (level == 2) {
+            return createLoaded<Mission1_2>(1, 2, message);
         }
         break;
     case 2:
