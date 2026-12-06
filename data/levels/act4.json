@@ -1,0 +1,115 @@
+{
+  "levels": [
+    {
+      "act": 4,
+      "level": 1,
+      "title": "Schedule the Heist",
+      "mission": "Place vertices with in-degree 0 or report that no order exists.",
+      "scoreMode": "selection",
+      "mistakeBudget": 4,
+      "mistakePenalty": 1,
+      "stages": [
+        {
+          "prompt": "Click a vertex with in-degree 0",
+          "source": 0,
+          "graph": {
+            "vertices": [
+              {"label": "A", "x": 100, "y": 360},
+              {"label": "B", "x": 280, "y": 180},
+              {"label": "C", "x": 280, "y": 520},
+              {"label": "D", "x": 520, "y": 360},
+              {"label": "E", "x": 700, "y": 200},
+              {"label": "F", "x": 780, "y": 520}
+            ],
+            "edges": [
+              {"from": 0, "to": 1, "weight": 1, "directed": true},
+              {"from": 0, "to": 2, "weight": 1, "directed": true},
+              {"from": 1, "to": 3, "weight": 1, "directed": true},
+              {"from": 2, "to": 3, "weight": 1, "directed": true},
+              {"from": 3, "to": 4, "weight": 1, "directed": true},
+              {"from": 4, "to": 5, "weight": 1, "directed": true}
+            ]
+          },
+          "expected": {"value": 6, "text": "6", "list": [0, 1, 2, 3, 4, 5]}
+        },
+        {
+          "prompt": "Choose impossible when no vertex has in-degree 0",
+          "source": 0,
+          "graph": {
+            "vertices": [
+              {"label": "A", "x": 100, "y": 360},
+              {"label": "B", "x": 280, "y": 180},
+              {"label": "C", "x": 280, "y": 520},
+              {"label": "D", "x": 520, "y": 360},
+              {"label": "E", "x": 700, "y": 200},
+              {"label": "F", "x": 780, "y": 520}
+            ],
+            "edges": [
+              {"from": 0, "to": 1, "weight": 1, "directed": true},
+              {"from": 1, "to": 2, "weight": 1, "directed": true},
+              {"from": 2, "to": 0, "weight": 1, "directed": true},
+              {"from": 2, "to": 3, "weight": 1, "directed": true},
+              {"from": 3, "to": 4, "weight": 1, "directed": true}
+            ]
+          },
+          "expected": {"value": 1, "text": "1", "list": [0, 1, 2, 3, 4]}
+        }
+      ]
+    },
+    {
+      "act": 4,
+      "level": 2,
+      "title": "Crew Assignment",
+      "mission": "Split the crew into two groups or prove it is impossible.",
+      "scoreMode": "selection",
+      "mistakeBudget": 4,
+      "mistakePenalty": 1,
+      "stages": [
+        {
+          "prompt": "Click each vertex to cycle none, A, B",
+          "source": 0,
+          "graph": {
+            "vertices": [
+              {"label": "A", "x": 100, "y": 360},
+              {"label": "B", "x": 280, "y": 180},
+              {"label": "C", "x": 280, "y": 520},
+              {"label": "D", "x": 520, "y": 360},
+              {"label": "E", "x": 700, "y": 200},
+              {"label": "F", "x": 780, "y": 520}
+            ],
+            "edges": [
+              {"from": 0, "to": 1, "weight": 1},
+              {"from": 1, "to": 2, "weight": 1},
+              {"from": 2, "to": 3, "weight": 1},
+              {"from": 3, "to": 4, "weight": 1},
+              {"from": 4, "to": 5, "weight": 1},
+              {"from": 5, "to": 0, "weight": 1}
+            ]
+          },
+          "expected": {"value": 6, "text": "6", "list": [0, 1, 0, 1, 0, 1]}
+        },
+        {
+          "prompt": "Click the conflict edge then choose the verdict",
+          "source": 0,
+          "graph": {
+            "vertices": [
+              {"label": "A", "x": 100, "y": 360},
+              {"label": "B", "x": 280, "y": 180},
+              {"label": "C", "x": 280, "y": 520},
+              {"label": "D", "x": 520, "y": 360},
+              {"label": "E", "x": 700, "y": 200}
+            ],
+            "edges": [
+              {"from": 0, "to": 1, "weight": 1},
+              {"from": 1, "to": 2, "weight": 1},
+              {"from": 2, "to": 3, "weight": 1},
+              {"from": 3, "to": 4, "weight": 1},
+              {"from": 4, "to": 0, "weight": 1}
+            ]
+          },
+          "expected": {"value": 2, "text": "2", "list": [3, 4, 0, 1, 2]}
+        }
+      ]
+    }
+  ]
+}

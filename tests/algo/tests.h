@@ -10,5 +10,7 @@ void runAlgoATests(TestRunner& runner);
 void runAlgoBTests(TestRunner& runner);
 void runDijkstraMissionTests(TestRunner& runner);
 void runMission1_1Tests(TestRunner& runner);
+void runMission2_1_1_2Tests(TestRunner& runner);
+void runNewMissionTests(TestRunner& runner);
 void runMissionBTests(TestRunner& runner);
 void runAnimationTests(TestRunner& runner);

@@ -3,6 +3,7 @@
 #include "gui/screens/Screen.h"
 
 #include <SFML/Graphics/Font.hpp>
+#include <SFML/System/Clock.hpp>
 
 class ResultScreen : public Screen {
 public:
@@ -16,8 +17,12 @@ public:
 
 private:
     void choose(int action, GameState& state);
+    bool nextEnabled(const GameState& state) const;
 
     sf::Font font;
+    sf::Clock enterClock;
     bool fontOk;
     int pending;
+    int mouseX;
+    int mouseY;
 };

@@ -1,5 +1,6 @@
 #include "gui/screens/MapScreen.h"
 
+#include "gui/core/BackgroundScene.h"
 #include "gui/core/EdgeArt.h"
 #include "gui/core/Theme.h"
 
@@ -188,7 +189,6 @@ void MapScreen::handleEvent(const sf::Event& event, GameState& state) {
         }
         if (key->code == sf::Keyboard::Key::Up ||
             key->code == sf::Keyboard::Key::W) {
-            // Same act: move between .1 and .2
             if (selected % 2 == 1) {
                 moveSelection(-1, state);
             } else {
@@ -224,7 +224,10 @@ void MapScreen::handleEvent(const sf::Event& event, GameState& state) {
     }
 }
 
-void MapScreen::update(float, GameState&) {
+void MapScreen::update(float dt, GameState& state) {
+    if (dt > 0.0f) {
+        state.mapTime += dt;
+    }
 }
 
 int MapScreen::nextScreen() const {
@@ -233,6 +236,8 @@ int MapScreen::nextScreen() const {
 
 void MapScreen::draw(sf::RenderWindow& window, const GameState& state) {
     window.clear(Theme::color(Theme::BACKGROUND));
+    BackgroundScene::draw(window, state.mapTime, Theme::WINDOW_WIDTH,
+                          Theme::WINDOW_HEIGHT, 1);
 
     LevelTile tiles[10];
     setTiles(tiles);

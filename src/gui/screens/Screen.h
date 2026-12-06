@@ -23,10 +23,12 @@ struct GameState {
     bool unlocked[10];
     LevelView lastResult;
     bool hasResult;
+    bool implemented[10];
+    float mapTime;
 
     GameState()
         : currentAct(1), currentLevel(1), starsByLevel{}, unlocked{}, lastResult(),
-          hasResult(false) {
+          hasResult(false), implemented{}, mapTime(0.0f) {
         // Unlock implemented campaign slots so Track B levels are reachable
         // while Acts 1.2 / 2 / 4 missions are still missing.
         unlocked[0] = true; // 1.1
@@ -34,6 +36,11 @@ struct GameState {
         unlocked[5] = true; // 3.2
         unlocked[8] = true; // 5.1
         unlocked[9] = true; // 5.2
+        implemented[0] = true;
+        implemented[4] = true;
+        implemented[5] = true;
+        implemented[8] = true;
+        implemented[9] = true;
         lastResult.clear();
     }
 
@@ -45,8 +52,19 @@ struct GameState {
     }
 
     void unlockNext(int index) {
-        if (index >= 0 && index < 9) {
-            unlocked[index + 1] = true;
+        for (int i = index + 1; i < 10; ++i) {
+            if (implemented[i]) {
+                unlocked[i] = true;
+                return;
+            }
+        }
+    }
+
+    void unlockImplemented() {
+        for (int i = 0; i < 10; ++i) {
+            if (implemented[i]) {
+                unlocked[i] = true;
+            }
         }
     }
 
