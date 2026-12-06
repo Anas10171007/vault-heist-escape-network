@@ -181,7 +181,7 @@ static void run2_1Tests(TestRunner& runner) {
                     VisState::FRONTIER, afterA.vstate[2]);
     runner.checkInt("mission21", "afterFFrontier", "relaxed fourteen",
                     VisState::FRONTIER, afterA.vstate[5]);
-    runner.checkStr("mission21", "afterADistA", "settled", "A: 0*",
+    runner.checkStr("mission21", "afterADistA", "settled", "A: 0V",
                     afterA.sections[0].lines[0].c_str());
     runner.checkStr("mission21", "afterADistB", "seven", "B: 7",
                     afterA.sections[0].lines[1].c_str());
@@ -428,7 +428,7 @@ static void run1_2Tests(TestRunner& runner) {
                     m12->stageIndex());
     runner.checkInt("mission12", "bfsFiveMistakes", "correct", 0,
                     bfsFive.mistakes);
-    runner.checkStr("mission12", "bfsFiveQueue", "five settled", "E*",
+    runner.checkStr("mission12", "bfsFiveQueue", "five settled", "EV",
                     bfsFive.sections[0].lines[4].c_str());
     m12->onVertexClick(5);
     runner.checkInt("mission12", "bfsAdvance", "stage two", 1,

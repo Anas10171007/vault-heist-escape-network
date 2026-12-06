@@ -183,7 +183,7 @@ void Mission3_1::fillPanels(LevelView& out) const {
     for (int i = 0; i < sortedCount; ++i) {
         std::string line = edgeLabel(sortedIds[i]);
         if (i == cursor && status() == MissionStatus::PLAYING) {
-            line += " <";
+            line += " >";
             order.highlightLine = order.lineCount;
         }
         appendLine(order, line);

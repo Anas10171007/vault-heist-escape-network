@@ -251,7 +251,7 @@ std::string Mission1_2::edgeName(int e) const {
 std::string Mission1_2::orderLine(int v, int index) const {
     std::string line = graph().vertex(v).label;
     if (index < cursor) {
-        line += "*";
+        line += "V";
     }
     return line;
 }

@@ -239,7 +239,7 @@ std::string Mission2_1::distanceLine(int v) const {
         line += std::to_string(tentative[v]);
     }
     if (settled[v]) {
-        line += "*";
+        line += "V";
     }
     return line;
 }
