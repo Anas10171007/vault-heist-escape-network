@@ -11,8 +11,9 @@ struct ScreenId {
     static constexpr int MAP = 2;
     static constexpr int LEVEL = 3;
     static constexpr int RESULT = 4;
-    static constexpr int QUIT = 5;
-    static constexpr int COUNT = 6;
+    static constexpr int SANDBOX = 5;
+    static constexpr int QUIT = 6;
+    static constexpr int COUNT = 7;
 };
 
 struct GameState {

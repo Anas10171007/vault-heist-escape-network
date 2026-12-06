@@ -45,6 +45,35 @@
 | sort | lcg200Equal | n=200 | true | true | PASS |
 | sort | lcg1000Mismatch | n=1000 | -1 | -1 | PASS |
 | sort | lcg1000Equal | n=1000 | true | true | PASS |
+| util | dynSize | 3 | 3 | 3 | PASS |
+| util | dynAt1 | 1 | 1 | 1 | PASS |
+| util | dynPop | 2 | 2 | 2 | PASS |
+| util | dynSize2 | 2 | 2 | 2 | PASS |
+| util | dynCopy | 3 | 3 | 3 | PASS |
+| util | dynClear | empty | true | true | PASS |
+| util | stackTop | 2 | 2 | 2 | PASS |
+| util | stackPop | 2 | 2 | 2 | PASS |
+| util | stackPop2 | 1 | 1 | 1 | PASS |
+| util | stackEmpty | true | true | true | PASS |
+| util | queueSize | 20 | 20 | 20 | PASS |
+| util | queueFront | 0 | 0 | 0 | PASS |
+| util | queueOrder | 0..19 | true | true | PASS |
+| util | queueEmpty | true | true | true | PASS |
+| util | rngSame | seed 42 | true | true | PASS |
+| util | rngRange | 0..9 | true | true | PASS |
+| util | rngShuffle | same seed | true | true | PASS |
+| util | absNeg | -3 | 3 | 3 | PASS |
+| util | minOf | 2,5 | 2 | 2 | PASS |
+| util | maxOf | 2,5 | 5 | 5 | PASS |
+| util | swapX | 9 | 9 | 9 | PASS |
+| util | swapY | 1 | 1 | 1 | PASS |
+| util | heapKey1 | 1 | 1 | 1 | PASS |
+| util | heapId1 | tie smaller id | 2 | 2 | PASS |
+| util | heapKey2 | 1 | 1 | 1 | PASS |
+| util | heapId2 | 9 | 9 | 9 | PASS |
+| util | heap1000 | sorted keys | true | true | PASS |
+| util | heapEmpty | done | true | true | PASS |
+| util | heapCompares | tracked | true | true | PASS |
 | graph | addV0 | A | 0 | 0 | PASS |
 | graph | addV3 | D | 3 | 3 | PASS |
 | graph | addE0 | 0-1 w4 | 0 | 0 | PASS |
@@ -848,4 +877,4 @@
 | animation | equivalenceStatus | success | true | true | PASS |
 | animation | equivalencePlaying | false | false | false | PASS |
 
-Total: 845, Passed: 845, Failed: 0
+Total: 874, Passed: 874, Failed: 0
