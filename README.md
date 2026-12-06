@@ -43,7 +43,7 @@ From the repository root (fonts and level JSON are loaded with relative paths):
 .\build\bin\graphdemo.exe
 ```
 
-`escape.exe` opens on the main menu. Start campaign opens the 5-act map with all ten levels: 1.1 Map the City, 1.2 Four Small Questions, 2.1 Find the Route, 2.2 Toll Trap, 3.1 Build the Tunnel, 3.2 Power the District, 4.1 Schedule the Heist, 4.2 Crew Assignment, 5.1 Find the Weak Point, 5.2 Escape Capacity. The level and result screens are wired into `main.cpp`; each also has a standalone demo below.
+`escape.exe` opens on the main menu. Start campaign opens the 5-act map with all ten levels: 1.1 Map the City, 1.2 Four Small Questions, 2.1 Find the Route, 2.2 Toll Trap, 3.1 Build the Tunnel, 3.2 Power the District, 4.1 Schedule the Heist, 4.2 Crew Assignment, 5.1 Find the Weak Point, 5.2 Escape Capacity. The level and result screens are wired into `main.cpp`; `resultdemo.exe` demos the result screen, `graphdemo.exe` the graph renderer and `statepaneldemo.exe` the state panel. There is no standalone level-screen demo; use `escape.exe --screenshot-dir <dir>` to capture level screens.
 
 Screen demos (optional):
 

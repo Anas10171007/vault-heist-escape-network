@@ -16,7 +16,7 @@
 - Kruskal: the weights array given to the sort is indexed by edge id and has E entries.
 - copyWithout(skipVertex, skipEdge): all vertex ids are kept. The skipped vertex stays as an isolated vertex with its edges removed, the skipped edge is removed, remaining edges are renumbered. Callers subtract the isolated vertex when recounting components.
 - Trace holds up to 2000 steps and is about 100 KB: keep it as a member, never as several stack locals.
-- Additive changes (6 Dec): `Mission::hint()` returns a model-derived next move and costs one mistake; `LevelView.complexity` carries the one-line complexity note to the result screen. Both are additions, not changes to existing signatures.
+- Additive changes (6 Dec): `MissionBase::hint()` (used by campaign missions) returns a model-derived next move and costs one mistake; the `Mission` interface keeps a no-cost default fallback. `LevelView.complexity` carries the one-line complexity note to the result screen. Both are additions, not changes to existing signatures.
 - After sign-off, public signatures change only by agreement; adding new ones is free.
 
 ## Sign-off
