@@ -2,12 +2,15 @@
 
 #include "algo/AlgoApi.h"
 #include "algo/Trace.h"
+#include "validate/Validator.h"
 
 #include <string>
 
 Mission1_2::Mission1_2()
     : bfsResult{}, dfsResult{}, compResult{}, cycleResult{}, stageSources{},
-      totalMistakes(0), cursor(0) {
+      queue{}, queueHead(0), queueTail(0), stackV{}, stackK{}, stackTop(-1),
+      reached{}, markedComp{}, stageValid{}, totalMistakes(0), visitCount(0),
+      markedGroups(0), phase(0) {
 }
 
 bool Mission1_2::init(const LevelDef& defIn, std::string& message) {
@@ -74,49 +77,260 @@ bool Mission1_2::checkStageReferences(const LevelDef& defIn,
     return true;
 }
 
+void Mission1_2::resetSearch() {
+    queueHead = 0;
+    queueTail = 0;
+    stackTop = -1;
+    visitCount = 0;
+    markedGroups = 0;
+    phase = 0;
+    for (int i = 0; i < Limits::MAX_V; ++i) {
+        reached[i] = false;
+        markedComp[i] = false;
+        queue[i] = -1;
+        stackV[i] = -1;
+        stackK[i] = 0;
+    }
+}
+
+void Mission1_2::paintSearch() {
+    const int stage = stageIndex();
+    const int count = graph().vertexCount();
+    for (int v = 0; v < count; ++v) {
+        setVertexState(v, VisState::NORMAL);
+    }
+    if (stage == 0) {
+        for (int i = queueHead; i < queueTail; ++i) {
+            setVertexState(queue[i], VisState::FRONTIER);
+        }
+        for (int v = 0; v < count; ++v) {
+            bool waiting = false;
+            for (int i = queueHead; i < queueTail; ++i) {
+                if (queue[i] == v) {
+                    waiting = true;
+                }
+            }
+            if (reached[v] && !waiting) {
+                setVertexState(v, VisState::VISITED);
+            }
+        }
+        if (queueHead < queueTail) {
+            setVertexState(queue[queueHead], VisState::CURRENT);
+        }
+        return;
+    }
+    if (stage == 1) {
+        for (int v = 0; v < count; ++v) {
+            if (reached[v]) {
+                setVertexState(v, VisState::VISITED);
+            }
+        }
+        if (stackTop >= 0) {
+            setVertexState(stackV[stackTop], VisState::CURRENT);
+        } else if (stageSources[1] >= 0 && stageSources[1] < count &&
+                   !reached[stageSources[1]]) {
+            setVertexState(stageSources[1], VisState::CURRENT);
+        }
+    }
+}
+
+int Mission1_2::peekDfs() const {
+    const int source = stageSources[1];
+    if (visitCount == 0) {
+        return source;
+    }
+    int top = stackTop;
+    int next[Limits::MAX_V];
+    int stk[Limits::MAX_V];
+    for (int i = 0; i <= stackTop && i < Limits::MAX_V; ++i) {
+        next[i] = stackK[i];
+        stk[i] = stackV[i];
+    }
+    while (top >= 0) {
+        const int v = stk[top];
+        const int k = next[top];
+        if (k < graph().adjCount(v)) {
+            const int u = graph().other(graph().adjEdge(v, k), v);
+            if (!reached[u]) {
+                return u;
+            }
+            next[top] = k + 1;
+            continue;
+        }
+        --top;
+    }
+    return -1;
+}
+
+void Mission1_2::acceptDfs(int v) {
+    if (visitCount == 0) {
+        reached[v] = true;
+        stackTop = 0;
+        stackV[0] = v;
+        stackK[0] = 0;
+        ++visitCount;
+        paintSearch();
+        return;
+    }
+    while (stackTop >= 0) {
+        const int cur = stackV[stackTop];
+        const int k = stackK[stackTop];
+        if (k < graph().adjCount(cur)) {
+            const int u = graph().other(graph().adjEdge(cur, k), cur);
+            if (!reached[u]) {
+                stackK[stackTop] = k + 1;
+                reached[u] = true;
+                ++stackTop;
+                stackV[stackTop] = u;
+                stackK[stackTop] = 0;
+                ++visitCount;
+                paintSearch();
+                return;
+            }
+            stackK[stackTop] = k + 1;
+            continue;
+        }
+        --stackTop;
+    }
+}
+
+int Mission1_2::nextOpenVertex() const {
+    for (int v = 0; v < graph().vertexCount(); ++v) {
+        const int comp = compResult.comp[v];
+        if (comp >= 0 && comp < Limits::MAX_V && !markedComp[comp]) {
+            return v;
+        }
+    }
+    return -1;
+}
+
+int Mission1_2::countChoiceIndex() const {
+    const int start = compResult.count > 2 ? compResult.count - 2 : 1;
+    return compResult.count - start;
+}
+
+void Mission1_2::noteModel(int stage) {
+    std::string msg;
+    bool ok = false;
+    if (stage == 0) {
+        ok = Validator::checkTraversal(graph(), stageSources[stage], bfsResult,
+                                       msg);
+    } else if (stage == 1) {
+        ok = Validator::checkTraversal(graph(), stageSources[stage], dfsResult,
+                                       msg);
+    } else if (stage == 2) {
+        ok = Validator::checkComponents(graph(), compResult, msg);
+    } else {
+        ok = Validator::checkCycle(graph(), cycleResult, msg);
+    }
+    if (stage >= 0 && stage < LevelLimits::MAX_STAGES) {
+        stageValid[stage] = ok;
+    }
+    if (!ok) {
+        setMessage(msg);
+    }
+}
+
 void Mission1_2::onVertexClick(int v) {
     const int stage = stageIndex();
-    if (status() != MissionStatus::PLAYING || (stage != 0 && stage != 1)) {
+    if (status() != MissionStatus::PLAYING || v < 0 ||
+        v >= graph().vertexCount()) {
         return;
     }
-    const TraversalResult& result = stage == 0 ? bfsResult : dfsResult;
-    if (cursor >= result.orderCount || v < 0 || v >= graph().vertexCount()) {
+    if (stage == 0) {
+        if (queueHead >= queueTail || v != queue[queueHead]) {
+            markWrong("Wrong vertex, try again");
+            return;
+        }
+        ++queueHead;
+        const int adj = graph().adjCount(v);
+        for (int k = 0; k < adj; ++k) {
+            const int u = graph().other(graph().adjEdge(v, k), v);
+            if (u < 0 || reached[u]) {
+                continue;
+            }
+            reached[u] = true;
+            queue[queueTail] = u;
+            ++queueTail;
+        }
+        ++visitCount;
+        paintSearch();
+        setMessage("Correct");
+        if (queueHead >= queueTail) {
+            advanceStage();
+        }
         return;
     }
-    if (v != result.order[cursor]) {
-        markWrong("Wrong vertex, try again");
+    if (stage == 1) {
+        if (v != peekDfs()) {
+            markWrong("Wrong vertex, try again");
+            return;
+        }
+        acceptDfs(v);
+        setMessage("Correct");
+        if (peekDfs() < 0) {
+            advanceStage();
+        }
         return;
     }
-    setVertexState(v, VisState::VISITED);
-    ++cursor;
-    setMessage("Correct");
-    if (cursor >= result.orderCount) {
-        advanceStage();
+    if (stage != 2 || phase != 0) {
+        return;
+    }
+    const int comp = compResult.comp[v];
+    if (comp < 0 || comp >= Limits::MAX_V) {
+        return;
+    }
+    if (markedComp[comp]) {
+        markWrong("Wrong: that group is already marked");
+        return;
+    }
+    markedComp[comp] = true;
+    ++markedGroups;
+    for (int u = 0; u < graph().vertexCount(); ++u) {
+        if (compResult.comp[u] == comp) {
+            setVertexState(u, VisState::VISITED);
+        }
+    }
+    setMessage("Marked a group");
+    if (markedGroups >= compResult.count) {
+        phase = 1;
+        setMessage("Enter how many groups you marked");
     }
 }
 
 void Mission1_2::onEdgeClick(int e) {
-    if (status() != MissionStatus::PLAYING || stageIndex() != 3 || cursor != 0) {
+    if (status() != MissionStatus::PLAYING || stageIndex() != 3) {
         return;
     }
     if (e < 0 || e >= graph().edgeCount()) {
         return;
     }
-    if (e != cycleResult.witnessEdge) {
+    if (!cycleResult.hasCycle || e != cycleResult.witnessEdge) {
         markWrong("Wrong edge, try again");
         return;
     }
     setEdgeState(e, VisState::ACCEPTED);
-    ++cursor;
     setMessage("Correct");
     advanceStage();
 }
 
 void Mission1_2::onChoice(int c) {
-    if (status() != MissionStatus::PLAYING || stageIndex() != 2 || cursor != 0) {
+    if (status() != MissionStatus::PLAYING) {
         return;
     }
-    if (c < 0 || c >= 6) {
+    if (stageIndex() == 3) {
+        if (c != 0) {
+            return;
+        }
+        if (cycleResult.hasCycle) {
+            markWrong("Wrong: the graph has a cycle");
+            return;
+        }
+        setMessage("Correct");
+        advanceStage();
+        return;
+    }
+    if (stageIndex() != 2 || phase != 1 || c < 0 || c >= 6) {
         return;
     }
     const int start = compResult.count > 2 ? compResult.count - 2 : 1;
@@ -124,7 +338,6 @@ void Mission1_2::onChoice(int c) {
         markWrong("Wrong count, try again");
         return;
     }
-    ++cursor;
     setMessage("Correct");
     advanceStage();
 }
@@ -144,6 +357,9 @@ void Mission1_2::run() {
 
 void Mission1_2::restart() {
     totalMistakes = 0;
+    for (int i = 0; i < LevelLimits::MAX_STAGES; ++i) {
+        stageValid[i] = false;
+    }
     MissionBase::restart();
 }
 
@@ -154,18 +370,24 @@ void Mission1_2::view(LevelView& out) const {
 
 void Mission1_2::buildStage(int stage) {
     restoreMistakes(totalMistakes);
-    cursor = 0;
+    resetSearch();
     trace().clear();
     quietTrace.clear();
     quietTrace.setRecord(false);
     if (stage == 0) {
         bfsResult = TraversalResult{};
         Algo::bfs(graph(), stageSources[stage], bfsResult, quietTrace);
-        setVertexState(stageSources[stage], VisState::CURRENT);
+        const int source = stageSources[stage];
+        if (source >= 0 && source < graph().vertexCount()) {
+            reached[source] = true;
+            queue[queueTail] = source;
+            ++queueTail;
+        }
+        paintSearch();
     } else if (stage == 1) {
         dfsResult = TraversalResult{};
         Algo::dfs(graph(), stageSources[stage], dfsResult, quietTrace);
-        setVertexState(stageSources[stage], VisState::CURRENT);
+        paintSearch();
     } else if (stage == 2) {
         compResult = ComponentsResult{};
         Algo::connectedComponents(graph(), compResult, quietTrace);
@@ -177,40 +399,52 @@ void Mission1_2::buildStage(int stage) {
 }
 
 void Mission1_2::advanceStage() {
-    if (stageIndex() + 1 >= stageCount()) {
+    const int stage = stageIndex();
+    noteModel(stage);
+    if (stage < 0 || stage >= LevelLimits::MAX_STAGES || !stageValid[stage]) {
         finish(0);
         return;
     }
+    if (stage + 1 >= stageCount()) {
+        finish(0);
+        return;
+    }
+    totalMistakes = currentMistakes();
     nextStage();
 }
 
 void Mission1_2::playCorrectMove() {
     const int stage = stageIndex();
-    if (stage == 0 || stage == 1) {
-        const TraversalResult& result = stage == 0 ? bfsResult : dfsResult;
-        if (cursor >= result.orderCount) {
-            return;
+    if (stage == 0) {
+        if (queueHead < queueTail) {
+            onVertexClick(queue[queueHead]);
         }
-        const int v = result.order[cursor];
-        setVertexState(v, VisState::VISITED);
-        ++cursor;
-        setMessage("Correct");
-        if (cursor >= result.orderCount) {
-            advanceStage();
+        return;
+    }
+    if (stage == 1) {
+        const int v = peekDfs();
+        if (v >= 0) {
+            onVertexClick(v);
         }
         return;
     }
     if (stage == 2) {
-        ++cursor;
-        setMessage("Correct");
-        advanceStage();
+        if (phase == 0) {
+            const int v = nextOpenVertex();
+            if (v >= 0) {
+                onVertexClick(v);
+            }
+            return;
+        }
+        onChoice(countChoiceIndex());
         return;
     }
     if (stage == 3) {
-        setEdgeState(cycleResult.witnessEdge, VisState::ACCEPTED);
-        ++cursor;
-        setMessage("Correct");
-        advanceStage();
+        if (cycleResult.hasCycle) {
+            onEdgeClick(cycleResult.witnessEdge);
+        } else {
+            onChoice(0);
+        }
     }
 }
 
@@ -222,14 +456,22 @@ void Mission1_2::markWrong(const char* text) {
 
 void Mission1_2::fillChoices(LevelView& out) const {
     out.choiceCount = 0;
-    if (status() != MissionStatus::PLAYING || stageIndex() != 2) {
+    if (status() != MissionStatus::PLAYING) {
         return;
     }
-    out.choiceCount = 6;
-    const int start = compResult.count > 2 ? compResult.count - 2 : 1;
-    for (int i = 0; i < 6; ++i) {
-        out.choices[i].text = std::to_string(start + i);
-        out.choices[i].enabled = true;
+    if (stageIndex() == 2 && phase == 1) {
+        out.choiceCount = 6;
+        const int start = compResult.count > 2 ? compResult.count - 2 : 1;
+        for (int i = 0; i < 6; ++i) {
+            out.choices[i].text = std::to_string(start + i);
+            out.choices[i].enabled = true;
+        }
+        return;
+    }
+    if (stageIndex() == 3) {
+        out.choiceCount = 1;
+        out.choices[0].text = "No cycle";
+        out.choices[0].enabled = true;
     }
 }
 
@@ -248,14 +490,6 @@ std::string Mission1_2::edgeName(int e) const {
            "-" + graph().vertex(edge.to).label;
 }
 
-std::string Mission1_2::orderLine(int v, int index) const {
-    std::string line = graph().vertex(v).label;
-    if (index < cursor) {
-        line += "V";
-    }
-    return line;
-}
-
 void Mission1_2::fillPanels(LevelView& out) const {
     out.sectionCount = 4;
     for (int i = 0; i < out.sectionCount; ++i) {
@@ -267,20 +501,44 @@ void Mission1_2::fillPanels(LevelView& out) const {
     const int stage = stageIndex();
     if (stage == 0) {
         first.title = "QUEUE";
-        for (int i = 0; i < bfsResult.orderCount; ++i) {
-            appendLine(first, orderLine(bfsResult.order[i], i));
+        if (queueHead >= queueTail) {
+            appendLine(first, "empty");
+        }
+        for (int i = queueHead; i < queueTail; ++i) {
+            std::string line = graph().vertex(queue[i]).label;
+            if (i == queueHead) {
+                line += " front";
+            }
+            appendLine(first, line);
+        }
+        if (queueHead < queueTail) {
+            first.highlightLine = 0;
         }
     } else if (stage == 1) {
         first.title = "STACK";
-        for (int i = 0; i < dfsResult.orderCount; ++i) {
-            appendLine(first, orderLine(dfsResult.order[i], i));
+        if (stackTop < 0) {
+            appendLine(first, "empty");
+        }
+        for (int i = 0; i <= stackTop; ++i) {
+            std::string line = graph().vertex(stackV[i]).label;
+            if (i == stackTop) {
+                line += " top";
+            }
+            appendLine(first, line);
+        }
+        if (stackTop >= 0) {
+            first.highlightLine = stackTop;
         }
     } else if (stage == 2) {
         first.title = "COMPONENTS";
         for (int v = 0; v < graph().vertexCount(); ++v) {
-            appendLine(first, graph().vertex(v).label + " -> " +
-                                  std::to_string(compResult.comp[v]));
+            const int comp = compResult.comp[v];
+            const bool marked =
+                comp >= 0 && comp < Limits::MAX_V && markedComp[comp];
+            appendLine(first, graph().vertex(v).label +
+                                  (marked ? " marked" : " open"));
         }
+        appendLine(first, "groups " + std::to_string(markedGroups));
     } else {
         first.title = "EDGES";
         for (int e = 0; e < graph().edgeCount(); ++e) {
@@ -305,24 +563,41 @@ void Mission1_2::fillPanels(LevelView& out) const {
 }
 
 bool Mission1_2::validateResult(std::string& message) {
-    message = "Correct";
+    for (int i = 0; i < stageCount() && i < LevelLimits::MAX_STAGES; ++i) {
+        if (!stageValid[i]) {
+            message = "stage " + std::to_string(i + 1) + " was not validated";
+            return false;
+        }
+    }
+    message = "ok";
     return true;
 }
 
 std::string Mission1_2::hintText() const {
     const int stage = stageIndex();
-    if (stage == 0 && cursor < bfsResult.orderCount) {
-        return "Click " + graph().vertex(bfsResult.order[cursor]).label;
+    if (stage == 0 && queueHead < queueTail) {
+        return "Click " + graph().vertex(queue[queueHead]).label;
     }
-    if (stage == 1 && cursor < dfsResult.orderCount) {
-        return "Click " + graph().vertex(dfsResult.order[cursor]).label;
+    if (stage == 1) {
+        const int v = peekDfs();
+        if (v >= 0 && v < graph().vertexCount()) {
+            return "Click " + graph().vertex(v).label;
+        }
     }
-    if (stage == 2) {
-        const int start = compResult.count - 2 > 1 ? compResult.count - 2 : 1;
-        return "Choose option " + std::to_string(compResult.count - start);
+    if (stage == 2 && phase == 0) {
+        const int v = nextOpenVertex();
+        if (v >= 0) {
+            return "Click " + graph().vertex(v).label;
+        }
     }
-    if (stage == 3 && cycleResult.witnessEdge >= 0) {
+    if (stage == 2 && phase == 1) {
+        return "Choose option " + std::to_string(countChoiceIndex());
+    }
+    if (stage == 3 && cycleResult.hasCycle && cycleResult.witnessEdge >= 0) {
         return "Click edge " + edgeName(cycleResult.witnessEdge);
+    }
+    if (stage == 3 && !cycleResult.hasCycle) {
+        return "Choose No cycle";
     }
     return "Step to see the next model move";
 }

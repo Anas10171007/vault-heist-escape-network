@@ -41,7 +41,8 @@ static int arcResidual(const Graph& g, const int* flow, int arc) {
 }
 
 Mission5_2::Mission5_2()
-    : reference{}, flow{}, parentArc{}, pathArcs{}, pathLength(0),
+    : reference{}, flow{}, parentArc{}, pathArcs{}, playerArc{},
+      sourceDist{}, sinkDist{}, pathLength(0), built(0), tip(0),
       pathSelected{}, cutSelected{}, source(0), sink(0), phase(0),
       currentFlow(0) {
 }
@@ -106,25 +107,46 @@ void Mission5_2::onEdgeClick(int e) {
         return;
     }
 
-    if (pathLength <= 0) {
+    if (pathLength <= 0 || sourceDist[sink] >= Limits::INF) {
         return;
     }
-    if (!edgeOnPath(e)) {
-        addMistake();
-        setMessage("Edge not on the next augmenting path");
-        return;
-    }
-    for (int i = 0; i < pathLength; ++i) {
-        if (arcEdge(pathArcs[i]) == e) {
-            pathSelected[i] = true;
-            setEdgeState(e, VisState::ACCEPTED);
+    int chosen = -1;
+    for (int dir = 0; dir < 2; ++dir) {
+        const int arc = 2 * e + dir;
+        if (arcFrom(graph(), arc) != tip) {
+            continue;
         }
+        if (arcResidual(graph(), flow, arc) <= 0) {
+            continue;
+        }
+        const int to = arcTo(graph(), arc);
+        if (!extendsShortest(tip, to)) {
+            continue;
+        }
+        chosen = arc;
+        break;
     }
-    if (pathComplete()) {
-        applyAugment();
-    } else {
-        setMessage("Keep clicking the remaining gold path edges");
+    if (chosen < 0) {
+        addMistake();
+        setMessage("That edge does not extend a shortest path");
+        return;
     }
+    playerArc[built] = chosen;
+    ++built;
+    const int next = arcTo(graph(), chosen);
+    setEdgeState(e, VisState::FRONTIER);
+    setVertexState(tip, VisState::VISITED);
+    tip = next;
+    setVertexState(tip, VisState::CURRENT);
+    if (tip != sink) {
+        setMessage("Keep clicking the residual path");
+        return;
+    }
+    pathLength = built;
+    for (int i = 0; i < built; ++i) {
+        pathArcs[i] = playerArc[i];
+    }
+    applyAugment();
 }
 
 void Mission5_2::onChoice(int c) {
@@ -207,12 +229,82 @@ void Mission5_2::buildStage(int stage) {
     phase = 0;
     clearPathSelection();
     rebuildPath();
-    setMessage("Click every edge on the next residual path");
+    setMessage("Click edges of a shortest residual path");
     trace().clear();
+}
+
+void Mission5_2::measureResidual() {
+    for (int v = 0; v < Limits::MAX_V; ++v) {
+        sourceDist[v] = Limits::INF;
+        sinkDist[v] = Limits::INF;
+    }
+    if (source < 0 || sink < 0 || source >= graph().vertexCount() ||
+        sink >= graph().vertexCount()) {
+        return;
+    }
+    int q[Limits::MAX_V];
+    int head = 0;
+    int tail = 0;
+    sourceDist[source] = 0;
+    q[tail++] = source;
+    while (head < tail) {
+        const int v = q[head++];
+        for (int e = 0; e < graph().edgeCount(); ++e) {
+            for (int dir = 0; dir < 2; ++dir) {
+                const int arc = 2 * e + dir;
+                if (arcFrom(graph(), arc) != v ||
+                    arcResidual(graph(), flow, arc) <= 0) {
+                    continue;
+                }
+                const int u = arcTo(graph(), arc);
+                if (sourceDist[u] < Limits::INF) {
+                    continue;
+                }
+                sourceDist[u] = sourceDist[v] + 1;
+                q[tail++] = u;
+            }
+        }
+    }
+    head = 0;
+    tail = 0;
+    sinkDist[sink] = 0;
+    q[tail++] = sink;
+    while (head < tail) {
+        const int v = q[head++];
+        for (int e = 0; e < graph().edgeCount(); ++e) {
+            for (int dir = 0; dir < 2; ++dir) {
+                const int arc = 2 * e + dir;
+                if (arcTo(graph(), arc) != v ||
+                    arcResidual(graph(), flow, arc) <= 0) {
+                    continue;
+                }
+                const int u = arcFrom(graph(), arc);
+                if (sinkDist[u] < Limits::INF) {
+                    continue;
+                }
+                sinkDist[u] = sinkDist[v] + 1;
+                q[tail++] = u;
+            }
+        }
+    }
+}
+
+bool Mission5_2::extendsShortest(int from, int to) const {
+    if (from < 0 || to < 0 || sink < 0) {
+        return false;
+    }
+    if (sourceDist[from] >= Limits::INF || sinkDist[to] >= Limits::INF ||
+        sourceDist[sink] >= Limits::INF) {
+        return false;
+    }
+    return sourceDist[from] + 1 + sinkDist[to] == sourceDist[sink];
 }
 
 void Mission5_2::rebuildPath() {
     clearPathSelection();
+    built = 0;
+    tip = source;
+    measureResidual();
     // Clear old ACCEPT/FRONTIER paint so only the next path is highlighted.
     for (int e = 0; e < graph().edgeCount(); ++e) {
         setEdgeState(e, VisState::NORMAL);
@@ -256,7 +348,17 @@ void Mission5_2::rebuildPath() {
             }
         }
     }
+    for (int i = 0; i < graph().vertexCount(); ++i) {
+        setVertexState(i, VisState::NORMAL);
+    }
+    if (source >= 0 && source < graph().vertexCount()) {
+        setVertexState(source, VisState::CURRENT);
+    }
+    if (sink >= 0 && sink < graph().vertexCount() && sink != source) {
+        setVertexState(sink, VisState::VISITED);
+    }
     if (!found) {
+        pathLength = 0;
         return;
     }
     int length = 0;
@@ -271,10 +373,8 @@ void Mission5_2::rebuildPath() {
     for (int i = 0; i < length; ++i) {
         pathArcs[i] = stack[length - 1 - i];
         pathSelected[i] = false;
-        // CURRENT (gold) = still need to click; clearer than frontier blue.
-        setEdgeState(arcEdge(pathArcs[i]), VisState::CURRENT);
     }
-    setMessage("Click every gold edge on the residual path");
+    setMessage("Click edges of a shortest residual path");
 }
 
 bool Mission5_2::edgeOnPath(int e) const {
@@ -338,10 +438,7 @@ void Mission5_2::enterCutPhase() {
     for (int e = 0; e < graph().edgeCount(); ++e) {
         setEdgeState(e, VisState::NORMAL);
     }
-    for (int i = 0; i < reference.cutCount; ++i) {
-        setEdgeState(reference.cutEdges[i], VisState::CURRENT);
-    }
-    setMessage("Click every gold min-cut edge");
+    setMessage("Click every edge that leaves the source side");
 }
 
 bool Mission5_2::isCutEdge(int e) const {
@@ -382,30 +479,36 @@ void Mission5_2::fillPanels(LevelView& out) const {
     }
 
     PanelSection& path = out.sections[1];
-    path.title = phase == 0 ? "PATH" : "CUT";
+    path.title = phase == 0 ? "RESIDUAL" : "SIDES";
     path.lineCount = 0;
     path.highlightLine = -1;
     if (phase == 0) {
-        for (int i = 0; i < pathLength; ++i) {
-            const int e = arcEdge(pathArcs[i]);
-            std::string line = "e" + std::to_string(e);
-            if (!arcForward(pathArcs[i])) {
-                line += " rev";
+        for (int e = 0; e < graph().edgeCount(); ++e) {
+            const Edge& ed = graph().edge(e);
+            const int forward = ed.capacity - flow[e];
+            if (forward > 0) {
+                appendLine(path, graph().vertex(ed.from).label + ">" +
+                                     graph().vertex(ed.to).label + " r" +
+                                     std::to_string(forward));
             }
-            if (pathSelected[i]) {
-                line += " ok";
+            if (flow[e] > 0) {
+                appendLine(path, graph().vertex(ed.to).label + ">" +
+                                     graph().vertex(ed.from).label + " rev r" +
+                                     std::to_string(flow[e]));
             }
-            appendLine(path, line);
         }
     } else {
-        for (int i = 0; i < reference.cutCount; ++i) {
-            const int e = reference.cutEdges[i];
-            std::string line = "e" + std::to_string(e);
-            if (cutSelected[e]) {
-                line += " ok";
+        std::string sourceSide = "source";
+        std::string otherSide = "sink";
+        for (int v = 0; v < graph().vertexCount(); ++v) {
+            if (reference.reachable[v]) {
+                sourceSide += " " + graph().vertex(v).label;
+            } else {
+                otherSide += " " + graph().vertex(v).label;
             }
-            appendLine(path, line);
         }
+        appendLine(path, sourceSide);
+        appendLine(path, otherSide);
     }
 
     PanelSection& help = out.sections[2];
@@ -414,9 +517,9 @@ void Mission5_2::fillPanels(LevelView& out) const {
     help.highlightLine = -1;
     if (phase == 0) {
         appendLine(help, "Residual labels are on edges");
-        appendLine(help, "Step path auto-augments");
+        appendLine(help, "Find a shortest path");
     } else {
-        appendLine(help, "Click every cut edge");
+        appendLine(help, "Click edges leaving S");
         appendLine(help, "Flow must equal cut capacity");
     }
 }

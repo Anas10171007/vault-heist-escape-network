@@ -15,7 +15,8 @@ static void appendLine(PanelSection& section, const std::string& text) {
 }
 
 Mission5_1::Mission5_1()
-    : reference{}, selectedEdge{}, selectedVertex{}, mode(0) {
+    : reference{}, selectedEdge{}, selectedVertex{}, mode(0),
+      carriedMistakes(0) {
 }
 
 bool Mission5_1::init(const LevelDef& defIn, std::string& message) {
@@ -109,12 +110,18 @@ void Mission5_1::run() {
     }
 }
 
+void Mission5_1::restart() {
+    carriedMistakes = 0;
+    MissionBase::restart();
+}
+
 void Mission5_1::view(LevelView& out) const {
     MissionBase::view(out);
     fillChoices(out);
 }
 
 void Mission5_1::buildStage(int stage) {
+    restoreMistakes(carriedMistakes);
     mode = stage;
     quietTrace.clear();
     quietTrace.setRecord(false);
@@ -208,6 +215,7 @@ void Mission5_1::tryAdvance() {
         return;
     }
     if (mode == 0) {
+        carriedMistakes = currentMistakes();
         if (!nextStage()) {
             finish(0);
         }
@@ -226,24 +234,25 @@ void Mission5_1::fillPanels(LevelView& out) const {
     out.sectionCount = 3;
 
     PanelSection& targets = out.sections[0];
-    targets.title = mode == 0 ? "BRIDGES" : "CUT VERTS";
+    targets.title = mode == 0 ? "EDGES" : "VERTICES";
     targets.lineCount = 0;
     targets.highlightLine = -1;
     if (mode == 0) {
-        for (int i = 0; i < reference.bridgeCount; ++i) {
-            const int e = reference.bridges[i];
-            std::string line = "e" + std::to_string(e);
+        for (int e = 0; e < graph().edgeCount(); ++e) {
+            const Edge& edge = graph().edge(e);
+            std::string line = "e" + std::to_string(e) + " " +
+                               graph().vertex(edge.from).label + "-" +
+                               graph().vertex(edge.to).label;
             if (selectedEdge[e]) {
-                line += " ok";
+                line += " picked";
             }
             appendLine(targets, line);
         }
     } else {
-        for (int i = 0; i < reference.articulationCount; ++i) {
-            const int v = reference.articulation[i];
+        for (int v = 0; v < graph().vertexCount(); ++v) {
             std::string line = graph().vertex(v).label;
             if (selectedVertex[v]) {
-                line += " ok";
+                line += " picked";
             }
             appendLine(targets, line);
         }
@@ -263,9 +272,8 @@ void Mission5_1::fillPanels(LevelView& out) const {
     help.title = "HELP";
     help.lineCount = 0;
     help.highlightLine = -1;
-    appendLine(help, "Marked " + std::to_string(selectedCount()) + " / " +
-                         std::to_string(targetCount()));
-    appendLine(help, "Step marks the rest");
+    appendLine(help, "Marked " + std::to_string(selectedCount()));
+    appendLine(help, "Use disc and low");
 }
 
 bool Mission5_1::validateResult(std::string& message) {

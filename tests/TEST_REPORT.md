@@ -962,37 +962,41 @@
 | mission12 | questionLine | stage one | Q 1 of 4 | Q 1 of 4 | PASS |
 | mission12 | questionPrompt | bfs | Click the next district to leave the queue | Click the next district to leave the queue | PASS |
 | mission12 | questionHighlight | prompt | 1 | 1 | PASS |
-| mission12 | queueFirst | source | A | A | PASS |
+| mission12 | queueFirst | source | A front | A front | PASS |
 | mission12 | sourceCurrent | source | 1 | 1 | PASS |
 | mission12 | graphVertices | six | 6 | 6 | PASS |
 | mission12 | graphEdges | six | 6 | 6 | PASS |
 | mission12 | canvasBounds | x 40..820 y 120..640 | true | true | PASS |
 | mission12 | bfsFiveStage | still stage one | 0 | 0 | PASS |
 | mission12 | bfsFiveMistakes | correct | 0 | 0 | PASS |
-| mission12 | bfsFiveQueue | five settled | EV | EV | PASS |
+| mission12 | bfsFiveQueue | only F waiting | F front | F front | PASS |
+| mission12 | bfsFiveQueueCount | one waiting | 1 | 1 | PASS |
 | mission12 | bfsAdvance | stage two | 1 | 1 | PASS |
 | mission12 | stackTitle | stage two | STACK | STACK | PASS |
 | mission12 | stage2Question | second | Q 2 of 4 | Q 2 of 4 | PASS |
-| mission12 | stage2Prompt | dfs | Click the next district in DFS order | Click the next district in DFS order | PASS |
+| mission12 | stage2Prompt | dfs | Click the next district the stack discovers | Click the next district the stack discovers | PASS |
+| mission12 | stackStart | empty until first click | empty | empty | PASS |
 | mission12 | stage2Status | playing | 0 | 0 | PASS |
 | mission12 | dfsFiveStage | still stage two | 1 | 1 | PASS |
 | mission12 | dfsAdvance | stage three | 2 | 2 | PASS |
 | mission12 | componentsTitle | stage three | COMPONENTS | COMPONENTS | PASS |
+| mission12 | choiceCount | mark before counting | 0 | 0 | PASS |
+| mission12 | stage3Vertices | seven | 7 | 7 | PASS |
+| mission12 | stage3Edges | three | 3 | 3 | PASS |
+| mission12 | componentA | unmarked | A open | A open | PASS |
+| mission12 | componentF | unmarked | F open | F open | PASS |
 | mission12 | choiceCount | six buttons | 6 | 6 | PASS |
 | mission12 | choice0 | start two | 2 | 2 | PASS |
 | mission12 | choice2 | answer four | 4 | 4 | PASS |
 | mission12 | choice5 | end seven | 7 | 7 | PASS |
 | mission12 | choiceEnabled | button two | true | true | PASS |
-| mission12 | stage3Vertices | seven | 7 | 7 | PASS |
-| mission12 | stage3Edges | three | 3 | 3 | PASS |
-| mission12 | componentA | first group | A -> 0 | A -> 0 | PASS |
-| mission12 | componentF | isolated | F -> 2 | F -> 2 | PASS |
 | mission12 | choiceAdvance | stage four | 3 | 3 | PASS |
 | mission12 | edgesTitle | stage four | EDGES | EDGES | PASS |
 | mission12 | stage4Vertices | five | 5 | 5 | PASS |
 | mission12 | stage4Edges | five | 5 | 5 | PASS |
 | mission12 | stage4Question | fourth | Q 4 of 4 | Q 4 of 4 | PASS |
-| mission12 | stage4ChoiceCount | no choices | 0 | 0 | PASS |
+| mission12 | stage4ChoiceCount | no cycle button | 1 | 1 | PASS |
+| mission12 | stage4Choice | trap | No cycle | No cycle | PASS |
 | mission12 | finalStatus | success | 1 | 1 | PASS |
 | mission12 | finalStars | no mistakes | 3 | 3 | PASS |
 | mission12 | finalMistakes | none | 0 | 0 | PASS |
@@ -1983,25 +1987,21 @@
 | missionB | run32Status | success | 1 | 1 | PASS |
 | missionB | run32Stars | three | 3 | 3 | PASS |
 | missionB | factory51 | 5.1 | true | true | PASS |
+| missionB | start51Edges | all edges, not the answer | EDGES | EDGES | PASS |
+| missionB | start51EdgeLines | five streets | 5 | 5 | PASS |
+| missionB | mid51Stage | articulation stage | 1 | 1 | PASS |
+| missionB | mid51Mistakes | carried | 1 | 1 | PASS |
+| missionB | mid51Vertices | all vertices | VERTICES | VERTICES | PASS |
 | missionB | run51Status | success | 1 | 1 | PASS |
-| missionB | run51Stars | three | 3 | 3 | PASS |
+| missionB | run51Stars | one mistake | 2 | 2 | PASS |
+| missionB | run51Mistakes | still one | 1 | 1 | PASS |
 | missionB | factory52 | 5.2 | true | true | PASS |
+| missionB | start52Residual | capacities, not the path | RESIDUAL | RESIDUAL | PASS |
+| missionB | start52NoGold | path is not highlighted | false | false | PASS |
 | missionB | run52Status | success | 1 | 1 | PASS |
 | missionB | run52Stars | three | 3 | 3 | PASS |
 | runAudit | create | 1.1 | true | true | PASS |
 | runAudit | status | 1.1 | 1 | 1 | PASS |
-| runAudit | mistakes | 1.1 | 0 | 0 | PASS |
-| runAudit | stars | 1.1 | 3 | 3 | PASS |
-| runAudit | create | 1.2 | true | true | PASS |
-| runAudit | status | 1.2 | 1 | 1 | PASS |
-| runAudit | mistakes | 1.2 | 0 | 0 | PASS |
-| runAudit | stars | 1.2 | 3 | 3 | PASS |
-| runAudit | create | 2.1 | true | true | PASS |
-| runAudit | status | 2.1 | 1 | 1 | PASS |
-| runAudit | mistakes | 2.1 | 0 | 0 | PASS |
-| runAudit | stars | 2.1 | 3 | 3 | PASS |
-| runAudit | create | 2.2 | true | true | PASS |
-| runAudit | status | 2.2 | 1 | 1 | PASS |
 
 Total: 2000, Passed: 2000, Failed: 0
-Overflow: 61 cases dropped
+Overflow: 73 cases dropped

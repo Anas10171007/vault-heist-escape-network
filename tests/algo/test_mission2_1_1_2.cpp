@@ -430,7 +430,7 @@ static void run1_2Tests(TestRunner& runner) {
                     initial.sections[3].lines[1].c_str());
     runner.checkInt("mission12", "questionHighlight", "prompt", 1,
                     initial.sections[3].highlightLine);
-    runner.checkStr("mission12", "queueFirst", "source", "A",
+    runner.checkStr("mission12", "queueFirst", "source", "A front",
                     initial.sections[0].lines[0].c_str());
     runner.checkInt("mission12", "sourceCurrent", "source", VisState::CURRENT,
                     initial.vstate[0]);
@@ -448,8 +448,10 @@ static void run1_2Tests(TestRunner& runner) {
                     m12->stageIndex());
     runner.checkInt("mission12", "bfsFiveMistakes", "correct", 0,
                     bfsFive.mistakes);
-    runner.checkStr("mission12", "bfsFiveQueue", "five settled", "EV",
-                    bfsFive.sections[0].lines[4].c_str());
+    runner.checkStr("mission12", "bfsFiveQueue", "only F waiting", "F front",
+                    bfsFive.sections[0].lines[0].c_str());
+    runner.checkInt("mission12", "bfsFiveQueueCount", "one waiting", 1,
+                    bfsFive.sections[0].lineCount);
     m12->onVertexClick(5);
     runner.checkInt("mission12", "bfsAdvance", "stage two", 1,
                     m12->stageIndex());
@@ -460,8 +462,10 @@ static void run1_2Tests(TestRunner& runner) {
     runner.checkStr("mission12", "stage2Question", "second", "Q 2 of 4",
                     stage2.sections[3].lines[0].c_str());
     runner.checkStr("mission12", "stage2Prompt", "dfs",
-                    "Click the next district in DFS order",
+                    "Click the next district the stack discovers",
                     stage2.sections[3].lines[1].c_str());
+    runner.checkStr("mission12", "stackStart", "empty until first click",
+                    "empty", stage2.sections[0].lines[0].c_str());
     runner.checkInt("mission12", "stage2Status", "playing",
                     MissionStatus::PLAYING, stage2.status);
 
@@ -476,23 +480,29 @@ static void run1_2Tests(TestRunner& runner) {
     m12->view(stage3);
     runner.checkStr("mission12", "componentsTitle", "stage three",
                     "COMPONENTS", stage3.sections[0].title.c_str());
-    runner.checkInt("mission12", "choiceCount", "six buttons", 6,
+    runner.checkInt("mission12", "choiceCount", "mark before counting", 0,
                     stage3.choiceCount);
-    runner.checkStr("mission12", "choice0", "start two", "2",
-                    stage3.choices[0].text.c_str());
-    runner.checkStr("mission12", "choice2", "answer four", "4",
-                    stage3.choices[2].text.c_str());
-    runner.checkStr("mission12", "choice5", "end seven", "7",
-                    stage3.choices[5].text.c_str());
-    runner.checkBool("mission12", "choiceEnabled", "button two", true,
-                     stage3.choices[2].enabled);
     runner.checkInt("mission12", "stage3Vertices", "seven", 7,
                     stage3.vertexCount);
     runner.checkInt("mission12", "stage3Edges", "three", 3, stage3.edgeCount);
-    runner.checkStr("mission12", "componentA", "first group", "A -> 0",
+    runner.checkStr("mission12", "componentA", "unmarked", "A open",
                     stage3.sections[0].lines[0].c_str());
-    runner.checkStr("mission12", "componentF", "isolated", "F -> 2",
+    runner.checkStr("mission12", "componentF", "unmarked", "F open",
                     stage3.sections[0].lines[5].c_str());
+    const int seeds[4] = {0, 3, 5, 6};
+    clickVertices(m12, seeds, 4);
+    LevelView counted;
+    m12->view(counted);
+    runner.checkInt("mission12", "choiceCount", "six buttons", 6,
+                    counted.choiceCount);
+    runner.checkStr("mission12", "choice0", "start two", "2",
+                    counted.choices[0].text.c_str());
+    runner.checkStr("mission12", "choice2", "answer four", "4",
+                    counted.choices[2].text.c_str());
+    runner.checkStr("mission12", "choice5", "end seven", "7",
+                    counted.choices[5].text.c_str());
+    runner.checkBool("mission12", "choiceEnabled", "button two", true,
+                     counted.choices[2].enabled);
 
     m12->onChoice(2);
     runner.checkInt("mission12", "choiceAdvance", "stage four", 3,
@@ -506,8 +516,10 @@ static void run1_2Tests(TestRunner& runner) {
     runner.checkInt("mission12", "stage4Edges", "five", 5, stage4.edgeCount);
     runner.checkStr("mission12", "stage4Question", "fourth", "Q 4 of 4",
                     stage4.sections[3].lines[0].c_str());
-    runner.checkInt("mission12", "stage4ChoiceCount", "no choices", 0,
+    runner.checkInt("mission12", "stage4ChoiceCount", "no cycle button", 1,
                     stage4.choiceCount);
+    runner.checkStr("mission12", "stage4Choice", "trap", "No cycle",
+                    stage4.choices[0].text.c_str());
     m12->onEdgeClick(2);
     LevelView success;
     m12->view(success);
@@ -537,6 +549,8 @@ static void run1_2Tests(TestRunner& runner) {
                     "Wrong vertex, try again", wrongView.message.c_str());
     clickVertices(wrong, bfsOrder, 6);
     clickVertices(wrong, dfsOrder, 6);
+    const int wrongSeeds[4] = {0, 3, 5, 6};
+    clickVertices(wrong, wrongSeeds, 4);
     wrong->onChoice(0);
     LevelView wrongChoice;
     wrong->view(wrongChoice);

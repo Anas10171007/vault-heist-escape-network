@@ -76,18 +76,46 @@ void runMissionBTests(TestRunner& runner) {
     MissionBase* m51 = MissionFactory::create(5, 1, message);
     runner.checkBool("missionB", "factory51", "5.1", true, m51 != nullptr);
     if (m51 != nullptr) {
-        m51->run();
+        LevelView start51;
+        m51->view(start51);
+        runner.checkStr("missionB", "start51Edges", "all edges, not the answer",
+                        "EDGES", start51.sections[0].title.c_str());
+        runner.checkInt("missionB", "start51EdgeLines", "five streets", 5,
+                        start51.sections[0].lineCount);
+        m51->onEdgeClick(0);
+        m51->step();
+        LevelView mid51;
+        m51->view(mid51);
+        runner.checkInt("missionB", "mid51Stage", "articulation stage", 1,
+                        m51->stageIndex());
+        runner.checkInt("missionB", "mid51Mistakes", "carried", 1, mid51.mistakes);
+        runner.checkStr("missionB", "mid51Vertices", "all vertices", "VERTICES",
+                        mid51.sections[0].title.c_str());
+        m51->step();
         LevelView view;
         m51->view(view);
         runner.checkInt("missionB", "run51Status", "success", MissionStatus::SUCCESS,
                         view.status);
-        runner.checkInt("missionB", "run51Stars", "three", 3, view.stars);
+        runner.checkInt("missionB", "run51Stars", "one mistake", 2, view.stars);
+        runner.checkInt("missionB", "run51Mistakes", "still one", 1, view.mistakes);
         delete m51;
     }
 
     MissionBase* m52 = MissionFactory::create(5, 2, message);
     runner.checkBool("missionB", "factory52", "5.2", true, m52 != nullptr);
     if (m52 != nullptr) {
+        LevelView start52;
+        m52->view(start52);
+        runner.checkStr("missionB", "start52Residual", "capacities, not the path",
+                        "RESIDUAL", start52.sections[1].title.c_str());
+        bool gold = false;
+        for (int e = 0; e < start52.edgeCount; ++e) {
+            if (start52.estate[e] == VisState::CURRENT) {
+                gold = true;
+            }
+        }
+        runner.checkBool("missionB", "start52NoGold", "path is not highlighted",
+                         false, gold);
         m52->run();
         LevelView view;
         m52->view(view);

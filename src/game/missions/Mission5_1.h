@@ -15,6 +15,7 @@ public:
     void onChoice(int c) override;
     void step() override;
     void run() override;
+    void restart() override;
     void view(LevelView& out) const override;
 
 protected:
@@ -37,4 +38,5 @@ private:
     bool selectedEdge[Limits::MAX_E];
     bool selectedVertex[Limits::MAX_V];
     int mode;
+    int carriedMistakes;
 };
