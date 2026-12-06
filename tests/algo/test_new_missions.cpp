@@ -295,19 +295,21 @@ static void runM22Tests(TestRunner& runner) {
 
     LevelManager::load(2, 2, def, message);
     def.stages[0].expectedValue = 99;
-    Mission2_2 bad;
-    const bool badOk = bad.init(def, message);
+    Mission2_2* bad = new Mission2_2();
+    const bool badOk = bad->init(def, message);
     runner.checkBool(suite, "badReference", "expected 99", false, badOk);
     runner.checkBool(suite, "badReferenceMessage", "reference mismatch", true,
                      textHas(message, "reference mismatch"));
+    delete bad;
 
     LevelManager::load(2, 2, def, message);
     def.stages[1].expectedList[1] = 5;
-    Mission2_2 badList;
-    const bool badListOk = badList.init(def, message);
+    Mission2_2* badList = new Mission2_2();
+    const bool badListOk = badList->init(def, message);
     runner.checkBool(suite, "badList", "mutated witness", false, badListOk);
     runner.checkBool(suite, "badListMessage", "reference mismatch", true,
                      textHas(message, "reference mismatch"));
+    delete badList;
 
     LevelManager::load(2, 2, def, message);
     Trace quiet;
@@ -483,18 +485,20 @@ static void runM41Tests(TestRunner& runner) {
     LevelDef def;
     LevelManager::load(4, 1, def, message);
     def.stages[0].expectedValue = 99;
-    Mission4_1 bad;
-    const bool badOk = bad.init(def, message);
+    Mission4_1* bad = new Mission4_1();
+    const bool badOk = bad->init(def, message);
     runner.checkBool(suite, "badReference", "expected 99", false, badOk);
     runner.checkBool(suite, "badReferenceMessage", "reference mismatch", true,
                      textHas(message, "reference mismatch"));
+    delete bad;
     LevelManager::load(4, 1, def, message);
     def.stages[1].expectedList[0] = 5;
-    Mission4_1 badList;
-    const bool badListOk = badList.init(def, message);
+    Mission4_1* badList = new Mission4_1();
+    const bool badListOk = badList->init(def, message);
     runner.checkBool(suite, "badList", "mutated leftover", false, badListOk);
     runner.checkBool(suite, "badListMessage", "reference mismatch", true,
                      textHas(message, "reference mismatch"));
+    delete badList;
 
     LevelManager::load(4, 1, def, message);
     Trace quiet;
@@ -685,18 +689,20 @@ static void runM42Tests(TestRunner& runner) {
     LevelDef def;
     LevelManager::load(4, 2, def, message);
     def.stages[0].expectedValue = 99;
-    Mission4_2 bad;
-    const bool badOk = bad.init(def, message);
+    Mission4_2* bad = new Mission4_2();
+    const bool badOk = bad->init(def, message);
     runner.checkBool(suite, "badReference", "expected 99", false, badOk);
     runner.checkBool(suite, "badReferenceMessage", "reference mismatch", true,
                      textHas(message, "reference mismatch"));
+    delete bad;
     LevelManager::load(4, 2, def, message);
     def.stages[1].expectedList[0] = 4;
-    Mission4_2 badList;
-    const bool badListOk = badList.init(def, message);
+    Mission4_2* badList = new Mission4_2();
+    const bool badListOk = badList->init(def, message);
     runner.checkBool(suite, "badList", "mutated odd cycle", false, badListOk);
     runner.checkBool(suite, "badListMessage", "reference mismatch", true,
                      textHas(message, "reference mismatch"));
+    delete badList;
 
     LevelManager::load(4, 2, def, message);
     Trace quiet;

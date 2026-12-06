@@ -350,12 +350,13 @@ static void run2_1Tests(TestRunner& runner) {
     runner.checkBool("mission21", "loadLevel", "2.1",
                      LevelManager::load(2, 1, def, message), true);
     def.stages[0].expectedValue = 99;
-    Mission2_1 bad;
-    const bool badOk = bad.init(def, message);
+    Mission2_1* bad = new Mission2_1();
+    const bool badOk = bad->init(def, message);
     runner.checkBool("mission21", "badReference", "expected 99", false,
                      badOk);
     runner.checkBool("mission21", "badReferenceMessage", "reference mismatch",
                      true, textHas(message, "reference mismatch"));
+    delete bad;
 
     LevelManager::load(2, 1, def, message);
     Trace quiet;
@@ -588,12 +589,13 @@ static void run1_2Tests(TestRunner& runner) {
     runner.checkBool("mission12", "loadLevel", "1.2",
                      LevelManager::load(1, 2, def, message), true);
     def.stages[2].expectedValue = 99;
-    Mission1_2 bad;
-    const bool badOk = bad.init(def, message);
+    Mission1_2* bad = new Mission1_2();
+    const bool badOk = bad->init(def, message);
     runner.checkBool("mission12", "badReference", "stage three expected 99",
                      false, badOk);
     runner.checkBool("mission12", "badReferenceMessage", "reference mismatch",
                      true, textHas(message, "reference mismatch"));
+    delete bad;
 
     LevelManager::load(1, 2, def, message);
     def.stages[3].expectedValue = 99;
