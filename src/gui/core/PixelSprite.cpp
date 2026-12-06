@@ -13,13 +13,11 @@ sf::Color PixelSprite::mix(sf::Color a, sf::Color b, int percent) {
 }
 
 sf::Color PixelSprite::lighten(sf::Color color) {
-    return mix(color, sf::Color(static_cast<std::uint8_t>(255), static_cast<std::uint8_t>(255),
-                                static_cast<std::uint8_t>(255), static_cast<std::uint8_t>(255)), 35);
+    return mix(color, Theme::color(Theme::WHITE), 35);
 }
 
 sf::Color PixelSprite::darken(sf::Color color) {
-    return mix(color, sf::Color(static_cast<std::uint8_t>(0), static_cast<std::uint8_t>(0),
-                                static_cast<std::uint8_t>(0), static_cast<std::uint8_t>(255)), 35);
+    return mix(color, Theme::color(Theme::BLACK), 35);
 }
 
 void PixelSprite::quad(sf::VertexArray& va, float left, float top,

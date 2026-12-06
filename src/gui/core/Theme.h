@@ -56,6 +56,7 @@ struct Theme
     static constexpr int SKYLINE_FAR  = 0x1B0F4A;
     static constexpr int SKYLINE_NEAR = 0x120A33;
     static constexpr int WHITE        = 0xFFFFFF;
+    static constexpr int BLACK        = 0x000000;
 
     static constexpr int DIM_ALPHA       = 150;
     static constexpr int STRIP_ALPHA     = 200;
@@ -136,9 +137,9 @@ struct Theme
     static constexpr int FONT_TAG          = 8;
     static constexpr int MIN_READ_SIZE     = 16;
     static constexpr int FONT_PANEL_BODY   = 16;
-    static constexpr int FONT_HEADING      = 26;
+    static constexpr int FONT_HEADING      = 24;
     static constexpr int FONT_SCREEN_TITLE = 32;
-    static constexpr int FONT_MENU_TITLE   = 52;
+    static constexpr int FONT_MENU_TITLE   = 48;
 
     // Layout
     static constexpr int WINDOW_WIDTH  = 1280;
