@@ -56,7 +56,7 @@ StatePanel draws `LevelView` sections with a `>` highlight and `...` overflow. R
 
 ## 7. Limitations
 
-Not built (and not required by the Phase 2 brief): zoom, pan, drag-to-create edges, force-directed layout, full event-sourcing, undo, replay scrubber. Hints and progress save are optional and were not finished. Menu / map / result exist as screens but must be registered in `main.cpp` by the integrator. Campaign levels beyond 1.1 depend on further mission classes.
+Not built (and not required by the Phase 2 brief): zoom, pan, drag-to-create edges, force-directed layout, full event-sourcing, undo and replay scrubber. Progress save is optional and was not finished. Hints are implemented in the model and exposed as a Hint button (or H) in the level screen. Menu, map, level and result screens are registered in `main.cpp`. All ten campaign levels have mission classes, level data and factory entries.
 
 ## Figures to attach when assembling the PDF
 

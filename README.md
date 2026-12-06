@@ -43,7 +43,7 @@ From the repository root (fonts and level JSON are loaded with relative paths):
 .\build\bin\graphdemo.exe
 ```
 
-`escape.exe` currently opens on the level screen (level 1.1). Menu, map, instructions and result screens are built and have their own demos; they are not wired into `main.cpp` yet.
+`escape.exe` opens on the main menu. Start campaign opens the 5-act map with all ten levels: 1.1 Map the City, 1.2 Four Small Questions, 2.1 Find the Route, 2.2 Toll Trap, 3.1 Build the Tunnel, 3.2 Power the District, 4.1 Schedule the Heist, 4.2 Crew Assignment, 5.1 Find the Weak Point, 5.2 Escape Capacity. The level and result screens are wired into `main.cpp`; each also has a standalone demo below.
 
 Screen demos (optional):
 
@@ -60,13 +60,14 @@ Esc closes most demos. `tests.exe` must print `all passed`.
 
 ## Controls (level screen)
 
-- Run / Step / Restart: on-screen buttons
+- Run / Step / Restart: on-screen buttons (Run animates the model moves, Step advances one)
 - Click vertices, edges or choice buttons when the mission asks
+- Hint: bottom-left button in the level canvas, or press H; it shows the next model move and costs one mistake (one mistake penalty of heat in route levels)
 - Speed: on-screen - / +
 - Menu button: leaves the level (back target set by the host)
 - Esc: same as Menu when playing
 
-Exact heat and star rules are listed on the Instructions screen.
+Exact heat and star rules are listed on the Instructions screen. The result screen shows stars, the reference answer, the algorithm complexity with its assumption, and a short explanation.
 
 ## Project structure
 
@@ -76,7 +77,7 @@ src/graph/      Graph
 src/validate/   independent checks
 src/game/       ScoreManager, MissionBase, LevelManager, missions
 src/gui/        Theme, renderer, screens, StatePanel
-src/util/       DynArray helpers, JSON, Union-Find, sort, MinHeap
+src/util/       Json parser, Union-Find, merge sort (Dijkstra uses a private local heap)
 data/levels/    act JSON files
 assets/fonts/   Silkscreen
 demos/          small GUI demos
