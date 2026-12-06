@@ -4,8 +4,10 @@
 
 #include <SFML/Graphics.hpp>
 
+#include <cstring>
 #include <iomanip>
 #include <iostream>
+#include <string>
 
 struct Demo
 {
@@ -15,6 +17,7 @@ struct Demo
         "D: DIM 0/1",
         "ESCAPE: EXIT"
     };
+    static constexpr float SCREENSHOT_TIME = 2.4f;
 
     static void drawText(sf::RenderWindow& window, const sf::Font& font,
                          const char* text, int size, int x, int y, int color) {
@@ -26,7 +29,54 @@ struct Demo
     }
 };
 
-int main() {
+static std::string joinPath(const std::string& directory, const char* name) {
+    if (directory.empty()) {
+        return std::string(name);
+    }
+    const char last = directory[directory.size() - 1];
+    if (last == '/' || last == '\\') {
+        return directory + name;
+    }
+    return directory + "/" + name;
+}
+
+static bool saveWindow(sf::RenderWindow& window, const std::string& path) {
+    sf::Texture texture(window.getSize());
+    texture.update(window);
+    sf::Image image = texture.copyToImage();
+    if (!image.saveToFile(path)) {
+        std::cout << "Cannot save " << path << '\n';
+        return false;
+    }
+    return true;
+}
+
+static int runScreenshot(const std::string& directory) {
+    sf::RenderWindow window(sf::VideoMode(sf::Vector2u(Theme::WINDOW_WIDTH,
+                                                       Theme::WINDOW_HEIGHT)),
+                            "Escape Network");
+    window.clear(Theme::color(Theme::BACKGROUND));
+    BackgroundScene::draw(window, Demo::SCREENSHOT_TIME, Theme::WINDOW_WIDTH,
+                          Theme::WINDOW_HEIGHT, 0);
+    const bool saved = saveWindow(window, joinPath(directory, "background.png"));
+    window.display();
+    return saved ? 0 : 1;
+}
+
+int main(int argc, char** argv) {
+    std::string screenshotDirectory;
+    bool screenshotMode = false;
+    for (int i = 1; i < argc; ++i) {
+        if (std::strcmp(argv[i], "--screenshot-dir") == 0 && i + 1 < argc) {
+            screenshotDirectory = argv[i + 1];
+            screenshotMode = true;
+            ++i;
+        }
+    }
+    if (screenshotMode) {
+        return runScreenshot(screenshotDirectory);
+    }
+
     sf::Font font;
     if (!font.openFromFile(Theme::FONT_REGULAR)) {
         std::cout << "Cannot load " << Theme::FONT_REGULAR << '\n';

@@ -37,6 +37,8 @@ struct Theme
     static constexpr int ACCENT_PURPLE  = 0x8F6BFF;
     static constexpr int ACCENT_GOLD    = 0xFFD400;
     static constexpr int SKY_TOP        = 0x050B2E;
+    static constexpr int SKY_MID        = 0x3A1470;
+    static constexpr int SKY_HORIZON    = 0xC2308A;
     static constexpr int SKY_BOTTOM     = 0x2A1060;
 
     static constexpr int RAINBOW0 = 0xFF4D5E;
@@ -51,10 +53,16 @@ struct Theme
     static constexpr int FLOOR_BACK   = 0x1A1040;
     static constexpr int FLOOR_MID    = 0x24166A;
     static constexpr int FLOOR_FRONT  = 0x2F1F8F;
+    static constexpr int SKYLINE_FAR  = 0x1B0F4A;
+    static constexpr int SKYLINE_NEAR = 0x120A33;
+    static constexpr int WHITE        = 0xFFFFFF;
 
-    static constexpr int DIM_ALPHA     = 150;
-    static constexpr int STRIP_ALPHA   = 200;
-    static constexpr int RAINBOW_ALPHA = 70;
+    static constexpr int DIM_ALPHA       = 150;
+    static constexpr int STRIP_ALPHA     = 200;
+    static constexpr int RAINBOW_ALPHA   = 215;
+    static constexpr int SUN_GLOW_ALPHA0 = 60;
+    static constexpr int SUN_GLOW_ALPHA1 = 40;
+    static constexpr int SUN_GLOW_ALPHA2 = 24;
 
     // State ids (static constexpr int, no enums)
     static constexpr int NORMAL   = 0;

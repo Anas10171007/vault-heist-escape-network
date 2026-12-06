@@ -57,3 +57,7 @@ New Theme constants: PANEL2_FILL #14102E, CANVAS_FILL #070818, CANVAS_GRID #1613
 BackgroundScene layers, back to front: 12-band sky gradient; 7-band stepped rainbow arch at alpha 70; three parallax cloud layers with shadow copies; three rows of bevelled floor blocks with front-row pellets; a 4x chomper and three spooks on the floor, with eaten pellets removed; a final Theme background overlay at alpha 150 when dim is 1.
 
 Rule: the scene is full brightness on menus (dim 0) and dimmed on level screens (dim 1). LevelScreen draws it first, then the UI.
+
+Vibrant pass additions: SKY_MID #3A1470, SKY_HORIZON #C2308A, SKYLINE_FAR #1B0F4A, SKYLINE_NEAR #120A33, WHITE #FFFFFF. Alpha constants: RAINBOW_ALPHA 215, SUN_GLOW_ALPHA0/1/2 60/40/24. The sky is now 16 stepped bands from SKY_TOP through SKY_MID at 60 percent height to SKY_HORIZON at the floor. The rainbow uses 28 px bands with a 2 px top edge mixed 30 percent toward WHITE.
+
+Vibrant pass layer order, back to front: 16-band sky; 40 blinking 4x4 stars; pixel sun at (940,200) with three pulsing stepped glow rings; 7-band stepped rainbow; 24 plus-shaped sparkles; three parallax cloud layers; far and near skyline silhouettes with flickering 8x8 lit windows; eight bobbing 16x16 power pellets; three rows of bevelled floor blocks; a row of 8x8 gold dots on the chomper centre line with passed dots removed; three spooks and the chomper on the front floor row; the dim overlay.
