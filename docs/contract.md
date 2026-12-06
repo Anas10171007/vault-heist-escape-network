@@ -20,4 +20,4 @@
 
 ## Sign-off
 Anas: ____
-Arslan: ____
+Arslan: signed off 5 Dec 2026. Fits our screens: LevelView-only GUI, Theme states 0..5, panel limits, allowed characters. No issues.

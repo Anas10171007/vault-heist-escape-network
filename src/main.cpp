@@ -1,7 +1,11 @@
 #include "game/MissionBase.h"
 #include "game/MissionFactory.h"
 #include "gui/core/Theme.h"
+#include "gui/screens/InstructionsScreen.h"
 #include "gui/screens/LevelScreen.h"
+#include "gui/screens/MapScreen.h"
+#include "gui/screens/MenuScreen.h"
+#include "gui/screens/ResultScreen.h"
 #include "gui/screens/ScreenManager.h"
 
 #include <SFML/Graphics.hpp>
@@ -127,13 +131,21 @@ int main(int argc, char** argv) {
                                                        Theme::WINDOW_HEIGHT)),
                             "Escape Network");
     FactoryMissionSource source;
+    MenuScreen menuScreen;
+    InstructionsScreen instructionsScreen;
+    MapScreen mapScreen;
     LevelScreen levelScreen(regular, source);
     levelScreen.setBoldFont(bold);
+    levelScreen.setBackTarget(ScreenId::MAP);
+    ResultScreen resultScreen;
+
     ScreenManager manager;
+    manager.setScreen(ScreenId::MENU, &menuScreen);
+    manager.setScreen(ScreenId::INSTRUCTIONS, &instructionsScreen);
+    manager.setScreen(ScreenId::MAP, &mapScreen);
     manager.setScreen(ScreenId::LEVEL, &levelScreen);
-    manager.setCurrent(ScreenId::LEVEL);
-    manager.state().currentAct = 1;
-    manager.state().currentLevel = 1;
+    manager.setScreen(ScreenId::RESULT, &resultScreen);
+    manager.setCurrent(ScreenId::MENU);
     manager.run(window);
     return 0;
 }

@@ -60,6 +60,21 @@ target_link_libraries(edgedemo PRIVATE escapegui escapecore)
 add_executable(graphdemo demos/graphdemo.cpp)
 target_link_libraries(graphdemo PRIVATE escapegui escapecore)
 
+add_executable(statepaneldemo demos/statepaneldemo.cpp)
+target_link_libraries(statepaneldemo PRIVATE escapegui escapecore)
+
+add_executable(resultdemo demos/resultdemo.cpp)
+target_link_libraries(resultdemo PRIVATE escapegui escapecore)
+
+add_executable(menudemo demos/menudemo.cpp)
+target_link_libraries(menudemo PRIVATE escapegui escapecore)
+
+add_executable(instructionsdemo demos/instructionsdemo.cpp)
+target_link_libraries(instructionsdemo PRIVATE escapegui escapecore)
+
+add_executable(mapdemo demos/mapdemo.cpp)
+target_link_libraries(mapdemo PRIVATE escapegui escapecore)
+
 add_executable(backgrounddemo demos/backgrounddemo.cpp)
 target_link_libraries(backgrounddemo PRIVATE escapegui escapecore)
 
