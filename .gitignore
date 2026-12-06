@@ -3,5 +3,6 @@ build/
 *.a
 *.exe
 *.log
+data/save/progress.txt
 .vs/
 .vscode/
