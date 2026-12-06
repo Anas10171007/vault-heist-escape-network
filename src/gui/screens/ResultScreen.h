@@ -17,9 +17,12 @@ public:
 
 private:
     void choose(int action, GameState& state);
+    bool nextEnabled(const GameState& state) const;
 
     sf::Font font;
-    sf::Clock starClock;
+    sf::Clock enterClock;
     bool fontOk;
     int pending;
+    int mouseX;
+    int mouseY;
 };

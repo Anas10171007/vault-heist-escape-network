@@ -94,12 +94,43 @@ struct Theme
 
     static constexpr int STAR_EMPTY        = 0x5A5F7A;
     static constexpr int STAR_GRID         = 5;
+    static constexpr int STAR_GRID7        = 7;
     static constexpr int STAR_SCALE        = 8;
     static constexpr int STAR_SPACING      = 64;
+    static constexpr int RESULT_STAR_SPACING = 96;
     static constexpr int STAR_MAX          = 3;
     static constexpr int STAR_POP_MS       = 250;
     static constexpr int EXPLANATION_LINES = 6;
     static constexpr int LEGEND_COLUMNS    = 3;
+
+    static constexpr int RESULT_CARD_X        = 260;
+    static constexpr int RESULT_CARD_Y        = 130;
+    static constexpr int RESULT_CARD_W        = 760;
+    static constexpr int RESULT_CARD_H        = 460;
+    static constexpr int RESULT_CARD_PAD      = 24;
+    static constexpr int RESULT_CARD_BORDER   = 2;
+    static constexpr int RESULT_CARD_SHADOW   = 4;
+    static constexpr int RESULT_CARD_SHADE    = 0x07051C;
+    static constexpr int RESULT_BANNER_SIZE  = 48;
+    static constexpr int RESULT_BANNER_SMALL = 32;
+    static constexpr int RESULT_BANNER_MS    = 300;
+    static constexpr int RESULT_BANNER_STEPS = 3;
+    static constexpr int RESULT_BANNER_BOUNCE = 16;
+    static constexpr int RESULT_INSET_MARGIN = 16;
+    static constexpr int RESULT_BUTTON_Y     = 610;
+    static constexpr int RESULT_ROW_STEP     = 32;
+    static constexpr int RESULT_SPARKLE_COUNT = 8;
+    static constexpr int RESULT_SPARKLE_SIZE  = 4;
+    static constexpr int RESULT_SPARKLE_REACH = 32;
+    static constexpr int RESULT_SPARKLE_MS    = 400;
+    static constexpr int RESULT_SPARKLE_STEPS = 4;
+    static constexpr int RESULT_CONFETTI_COUNT = 60;
+    static constexpr int RESULT_CONFETTI_SIZE  = 8;
+    static constexpr int RESULT_CONFETTI_MIN_SPEED = 80;
+    static constexpr int RESULT_CONFETTI_SPEED_SPAN = 80;
+    static constexpr int RESULT_CONFETTI_SWAY = 8;
+    static constexpr int RESULT_CONFETTI_WRAP = 16;
+    static constexpr int RESULT_CONFETTI_STEP_MS = 250;
 
     // Typography
     static constexpr int FONT_TAG          = 8;
