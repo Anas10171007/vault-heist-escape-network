@@ -18,6 +18,7 @@ int main(int argc, char** argv) {
     runNewMissionTests(runner);
     runFeaturesTests(runner);
     runRandomTests(runner);
+    runAuditEdgeTests(runner);
     runMissionBTests(runner);
     runAnimationTests(runner);
     if (argc > 1 && std::strcmp(argv[1], "--prove-fail") == 0) {
