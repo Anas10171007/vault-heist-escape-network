@@ -92,6 +92,15 @@ struct Theme
     static constexpr int SPRITE_SIZE  = 48;
     static constexpr int BEVEL        = 1;
 
+    static constexpr int STAR_EMPTY        = 0x5A5F7A;
+    static constexpr int STAR_GRID         = 5;
+    static constexpr int STAR_SCALE        = 8;
+    static constexpr int STAR_SPACING      = 64;
+    static constexpr int STAR_MAX          = 3;
+    static constexpr int STAR_POP_MS       = 250;
+    static constexpr int EXPLANATION_LINES = 6;
+    static constexpr int LEGEND_COLUMNS    = 3;
+
     // Typography
     static constexpr int FONT_TAG          = 8;
     static constexpr int MIN_READ_SIZE     = 16;

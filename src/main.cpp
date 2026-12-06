@@ -24,6 +24,19 @@ struct FactoryMissionSource : MissionSource {
     }
 };
 
+static void markImplemented(GameState& state, MissionSource& source) {
+    for (int act = 1; act <= 5; ++act) {
+        for (int level = 1; level <= 2; ++level) {
+            const int index = GameState::campaignIndex(act, level);
+            std::string message;
+            MissionBase* mission = MissionFactory::create(act, level, message);
+            state.implemented[index] = mission != nullptr;
+            source.release(mission);
+        }
+    }
+    state.unlockImplemented();
+}
+
 static std::string joinPath(const std::string& directory, const char* name) {
     if (directory.empty()) {
         return std::string(name);
@@ -75,6 +88,7 @@ static int runScreenshots(const std::string& directory,
                                                        Theme::WINDOW_HEIGHT)),
                             "Escape Network");
     GameState* state = new GameState();
+    markImplemented(*state, source);
     state->currentAct = 1;
     state->currentLevel = 1;
     LevelScreen screen(regular, source);
@@ -146,6 +160,7 @@ int main(int argc, char** argv) {
     manager.setScreen(ScreenId::LEVEL, &levelScreen);
     manager.setScreen(ScreenId::RESULT, &resultScreen);
     manager.setCurrent(ScreenId::MENU);
+    markImplemented(manager.state(), source);
     manager.run(window);
     return 0;
 }

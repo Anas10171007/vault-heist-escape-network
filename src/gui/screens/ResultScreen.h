@@ -3,6 +3,7 @@
 #include "gui/screens/Screen.h"
 
 #include <SFML/Graphics/Font.hpp>
+#include <SFML/System/Clock.hpp>
 
 class ResultScreen : public Screen {
 public:
@@ -18,6 +19,7 @@ private:
     void choose(int action, GameState& state);
 
     sf::Font font;
+    sf::Clock starClock;
     bool fontOk;
     int pending;
 };

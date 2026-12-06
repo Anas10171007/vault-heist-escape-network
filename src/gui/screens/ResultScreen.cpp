@@ -1,9 +1,9 @@
 #include "gui/screens/ResultScreen.h"
 
 #include "gui/core/EdgeArt.h"
+#include "gui/core/PixelSprite.h"
 #include "gui/core/Theme.h"
 
-#include <SFML/Graphics/RectangleShape.hpp>
 #include <SFML/Graphics/Text.hpp>
 #include <SFML/Graphics/VertexArray.hpp>
 
@@ -23,6 +23,12 @@ struct ButtonSlot {
     int h;
     const char* label;
     int action;
+};
+
+struct StarArt {
+    static constexpr const char* const ROWS[Theme::STAR_GRID] = {
+        "..B..", ".BBB.", "BBBBB", ".BBB.", "B...B"
+    };
 };
 
 static void setButtons(ButtonSlot out[3]) {
@@ -72,6 +78,44 @@ static std::string fitWidth(const sf::Font& font, const std::string& text,
     return kept + dots;
 }
 
+static bool isWordSpace(char ch) {
+    return ch == ' ' || ch == '\n';
+}
+
+static int wrapText(const sf::Font& font, const std::string& text,
+                    unsigned int size, int maxWidth,
+                    std::string out[Theme::EXPLANATION_LINES]) {
+    int count = 0;
+    int pos = 0;
+    const int n = static_cast<int>(text.size());
+    while (pos < n && count < Theme::EXPLANATION_LINES) {
+        while (pos < n &&
+               isWordSpace(text[static_cast<std::string::size_type>(pos)])) {
+            ++pos;
+        }
+        if (pos >= n) {
+            break;
+        }
+        std::string line;
+        while (pos < n &&
+               !isWordSpace(text[static_cast<std::string::size_type>(pos)])) {
+            std::string trial = line;
+            if (!trial.empty()) {
+                trial += ' ';
+            }
+            trial += text[static_cast<std::string::size_type>(pos)];
+            if (!line.empty() && textWidth(font, trial, size) > maxWidth) {
+                break;
+            }
+            line = trial;
+            ++pos;
+        }
+        out[count] = line;
+        ++count;
+    }
+    return count;
+}
+
 static void paint(sf::RenderWindow& window, const sf::Font& font,
                   const std::string& text, unsigned int size, int x, int y, int rgb) {
     sf::Text label(font, text, size);
@@ -93,26 +137,38 @@ static void paintBox(sf::RenderWindow& window, int x, int y, int w, int h) {
     window.draw(box);
 }
 
-static void drawStar(sf::RenderWindow& window, int x, int y, int size, bool filled) {
-    if (filled) {
-        sf::RectangleShape block(sf::Vector2f(static_cast<float>(size), static_cast<float>(size)));
-        block.setPosition(sf::Vector2f(static_cast<float>(x), static_cast<float>(y)));
-        block.setFillColor(Theme::color(Theme::VERTEX_ACCEPTED));
-        window.draw(block);
-        return;
+static void drawStar(sf::VertexArray& va, int x, int y, int rgb) {
+    SpritePalette palette;
+    palette.set('B', Theme::color(rgb));
+    PixelSprite::append(va, StarArt::ROWS, Theme::STAR_GRID, palette,
+                        static_cast<float>(x), static_cast<float>(y),
+                        Theme::STAR_SCALE);
+}
+
+static void drawEmptyStar(sf::VertexArray& va, int x, int y) {
+    char cells[Theme::STAR_GRID][Theme::STAR_GRID + 1];
+    const char* rows[Theme::STAR_GRID];
+    for (int r = 0; r < Theme::STAR_GRID; ++r) {
+        for (int c = 0; c < Theme::STAR_GRID; ++c) {
+            bool outline = false;
+            if (StarArt::ROWS[r][c] == 'B') {
+                outline = r == 0 || StarArt::ROWS[r - 1][c] != 'B' ||
+                          r == Theme::STAR_GRID - 1 ||
+                          StarArt::ROWS[r + 1][c] != 'B' ||
+                          c == 0 || StarArt::ROWS[r][c - 1] != 'B' ||
+                          c == Theme::STAR_GRID - 1 ||
+                          StarArt::ROWS[r][c + 1] != 'B';
+            }
+            cells[r][c] = outline ? 'B' : '.';
+        }
+        cells[r][Theme::STAR_GRID] = '\0';
+        rows[r] = cells[r];
     }
-    const int edge = Theme::BEVEL * 2;
-    sf::RectangleShape side(sf::Vector2f(static_cast<float>(size), static_cast<float>(edge)));
-    side.setFillColor(Theme::color(Theme::DIM_TEXT));
-    side.setPosition(sf::Vector2f(static_cast<float>(x), static_cast<float>(y)));
-    window.draw(side);
-    side.setPosition(sf::Vector2f(static_cast<float>(x), static_cast<float>(y + size - edge)));
-    window.draw(side);
-    side.setSize(sf::Vector2f(static_cast<float>(edge), static_cast<float>(size)));
-    side.setPosition(sf::Vector2f(static_cast<float>(x), static_cast<float>(y)));
-    window.draw(side);
-    side.setPosition(sf::Vector2f(static_cast<float>(x + size - edge), static_cast<float>(y)));
-    window.draw(side);
+    SpritePalette palette;
+    palette.set('B', Theme::color(Theme::STAR_EMPTY));
+    PixelSprite::append(va, rows, Theme::STAR_GRID, palette,
+                        static_cast<float>(x), static_cast<float>(y),
+                        Theme::STAR_SCALE);
 }
 
 static int writeInt(char* out, int value) {
@@ -158,6 +214,7 @@ ResultScreen::ResultScreen() : fontOk(false), pending(ScreenId::STAY) {
 
 void ResultScreen::onEnter(GameState& state) {
     pending = ScreenId::STAY;
+    starClock.restart();
     if (!state.hasResult) {
         return;
     }
@@ -257,21 +314,40 @@ void ResultScreen::draw(sf::RenderWindow& window, const GameState& state) {
     paint(window, font, banner, titleSize, textX, y, bannerColor);
     y += static_cast<int>(titleSize) + pad;
 
-    int stars = 0;
+    int earned = 0;
     if (state.hasResult) {
-        stars = result.stars;
+        earned = result.stars;
     }
-    if (stars < 0) {
-        stars = 0;
+    if (earned < 0) {
+        earned = 0;
     }
-    if (stars > 3) {
-        stars = 3;
+    if (earned > Theme::STAR_MAX) {
+        earned = Theme::STAR_MAX;
     }
-    const int starSize = Theme::FONT_SCREEN_TITLE;
-    for (int i = 0; i < 3; ++i) {
-        const int sx = textX + i * (starSize + pad);
-        drawStar(window, sx, y, starSize, i < stars);
+    const int starSize = Theme::STAR_GRID * Theme::STAR_SCALE;
+    const int shown = static_cast<int>(
+        starClock.getElapsedTime().asSeconds() * 1000.0f) / Theme::STAR_POP_MS;
+    sf::VertexArray stars(sf::PrimitiveType::Triangles);
+    for (int i = 0; i < Theme::STAR_MAX; ++i) {
+        const int sx = textX + i * Theme::STAR_SPACING;
+        if (i < earned && i <= shown) {
+            drawStar(stars, sx, y, Theme::ACCENT_GOLD);
+        } else {
+            drawEmptyStar(stars, sx, y);
+        }
     }
+    window.draw(stars);
+    char starCount[16];
+    char starTotal[16];
+    writeInt(starCount, earned);
+    writeInt(starTotal, Theme::STAR_MAX);
+    std::string starLabel = "STARS ";
+    starLabel += starCount;
+    starLabel += "/";
+    starLabel += starTotal;
+    paint(window, font, starLabel, bodySize,
+          textX + (Theme::STAR_MAX - 1) * Theme::STAR_SPACING + starSize + pad,
+          y + (starSize - static_cast<int>(bodySize)) / 2, Theme::ACCENT_GOLD);
     y += starSize + pad;
 
     if (state.hasResult && result.capacity > 0) {
@@ -294,8 +370,12 @@ void ResultScreen::draw(sf::RenderWindow& window, const GameState& state) {
     if (state.hasResult && !result.explanation.empty()) {
         paint(window, font, "Explanation", bodySize, textX, y, Theme::DIM_TEXT);
         y += static_cast<int>(bodySize);
-        paint(window, font, fitWidth(font, result.explanation, bodySize, maxW),
-              bodySize, textX, y, Theme::TEXT);
+        std::string lines[Theme::EXPLANATION_LINES];
+        const int count = wrapText(font, result.explanation, bodySize, maxW, lines);
+        for (int i = 0; i < count; ++i) {
+            paint(window, font, lines[i], bodySize, textX, y, Theme::TEXT);
+            y += static_cast<int>(bodySize) + Theme::FONT_TAG / 2;
+        }
     }
 
     for (int i = 0; i < 3; ++i) {

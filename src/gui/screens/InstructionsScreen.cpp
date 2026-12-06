@@ -141,31 +141,37 @@ void InstructionsScreen::draw(sf::RenderWindow& window, const GameState&) {
         y = line(window, font, "State legend", headSize, left, y, Theme::TEXT);
     }
 
-    // Six real sprites. Tag letter is the non-colour cue.
     sf::VertexArray sprites(sf::PrimitiveType::Triangles);
     const int scale = Theme::SPRITE_SCALE;
     const int spriteSize = Theme::SPRITE_SIZE;
     const int gap = Theme::FONT_PANEL_BODY;
     const int rowY = y;
+    const int columns = Theme::LEGEND_COLUMNS;
+    const int columnW = (Theme::WINDOW_WIDTH - left * 2) / columns;
+    const int rowH = spriteSize + Theme::FONT_PANEL_BODY + Theme::FONT_TAG + gap;
     const char* names[Theme::STATE_COUNT] = {
-        "Unused", "Current", "Frontier", "Visited", "Accepted", "Rejected"
+        "UNUSED", "CURRENT", "FRONTIER", "VISITED", "ACCEPTED", "REJECTED"
     };
     for (int i = 0; i < Theme::STATE_COUNT; ++i) {
-        const int x = left + i * (spriteSize + gap * 4);
+        const int row = i / columns;
+        const int col = i % columns;
+        const int x = left + col * columnW;
+        const int top = rowY + row * rowH;
         SpriteArt::appendVertex(sprites, i,
                                 static_cast<float>(x),
-                                static_cast<float>(rowY),
+                                static_cast<float>(top),
                                 scale, 1, SpriteArt::RIGHT);
         if (fontOk) {
             const unsigned int bodySize = static_cast<unsigned int>(Theme::FONT_PANEL_BODY);
             const char* tag = Theme::stateTag(i);
-            std::string label = names[i];
+            std::string label;
             if (tag[0] != '\0') {
-                label += " (";
                 label += tag;
-                label += ")";
+                label += ' ';
             }
-            paint(window, font, label, bodySize, x, rowY + spriteSize + Theme::FONT_TAG, Theme::TEXT);
+            label += names[i];
+            paint(window, font, label, bodySize, x,
+                  top + spriteSize + Theme::FONT_TAG, Theme::TEXT);
         }
     }
     window.draw(sprites);
