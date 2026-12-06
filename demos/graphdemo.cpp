@@ -8,8 +8,8 @@
 
 #include <iostream>
 
-struct Demo
-{
+struct Demo {
+
     static constexpr int VERTICES = 10;
     static constexpr float VX[VERTICES] = {
         100.0f, 330.0f, 560.0f, 790.0f, 1020.0f,

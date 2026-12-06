@@ -8,8 +8,8 @@
 
 #include "gui/core/Theme.h"
 
-struct RenderGraph
-{
+struct RenderGraph {
+
     static constexpr int MAX_V = 16;
     static constexpr int MAX_E = 32;
 
@@ -48,8 +48,8 @@ struct RenderGraph
     void setLabel(int index, const std::string& label);
 };
 
-struct GraphRenderer
-{
+struct GraphRenderer {
+
     static void draw(sf::RenderTarget& target, const sf::Font& font,
                      const RenderGraph& graph, int currentFrame, int currentDir);
 

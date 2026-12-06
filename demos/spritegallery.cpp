@@ -6,8 +6,8 @@
 
 #include <iostream>
 
-struct Gallery
-{
+struct Gallery {
+
     static constexpr const char* const LABELS[5] = {
         "STATES", "COLOUR OFF", "FRAMES", "DIRS", "ANIM"
     };

@@ -29,13 +29,6 @@ struct GameState {
     GameState()
         : currentAct(1), currentLevel(1), starsByLevel{}, unlocked{}, lastResult(),
           hasResult(false), implemented{}, mapTime(0.0f) {
-        // Unlock implemented campaign slots so Track B levels are reachable
-        // while Acts 1.2 / 2 / 4 missions are still missing.
-        unlocked[0] = true; // 1.1
-        unlocked[4] = true; // 3.1
-        unlocked[5] = true; // 3.2
-        unlocked[8] = true; // 5.1
-        unlocked[9] = true; // 5.2
         implemented[0] = true;
         implemented[4] = true;
         implemented[5] = true;

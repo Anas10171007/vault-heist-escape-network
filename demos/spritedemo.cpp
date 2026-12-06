@@ -6,8 +6,8 @@
 
 #include <iostream>
 
-struct TestSpook
-{
+struct TestSpook {
+
     static constexpr int SIZE = 12;
     static constexpr const char* const rows[SIZE] = {
         "...BBBBBB...",
@@ -25,8 +25,8 @@ struct TestSpook
     };
 };
 
-struct SpriteDemo
-{
+struct SpriteDemo {
+
     static void make(sf::VertexArray& va, int body, int x, int y, int scale) {
         SpritePalette pal;
         pal.set('B', Theme::stateColor(body));

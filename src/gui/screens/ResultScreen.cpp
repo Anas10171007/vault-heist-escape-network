@@ -386,6 +386,7 @@ void ResultScreen::handleEvent(const sf::Event& event, GameState& state) {
 }
 
 void ResultScreen::update(float, GameState&) {
+    // No per-frame state: drawing and input handle this screen.
 }
 
 int ResultScreen::nextScreen() const {

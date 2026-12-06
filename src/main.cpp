@@ -157,7 +157,6 @@ static int runScreenshots(const std::string& directory,
     ok = captureLevelStart(window, levelScreen, *state, 5, 2,
                            joinPath(directory, "level52-start.png")) && ok;
 
-    // Result shot from a finished Track B mission (3.1 Run).
     {
         std::string message;
         Mission* mission = source.create(3, 1, message);

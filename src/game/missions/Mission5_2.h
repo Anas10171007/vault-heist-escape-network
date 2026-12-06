@@ -43,6 +43,6 @@ private:
     bool cutSelected[Limits::MAX_E];
     int source;
     int sink;
-    int phase; // 0 augment, 1 cut
+    int phase;
     int currentFlow;
 };

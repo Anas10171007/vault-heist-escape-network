@@ -103,7 +103,6 @@ void MenuScreen::choose(int action) {
 }
 
 void MenuScreen::drawBackground(sf::RenderTarget& target) {
-    // Look v2 scene from Anas. dim=0 keeps the menu bright.
     BackgroundScene::draw(target, timeSeconds,
                           Theme::WINDOW_WIDTH, Theme::WINDOW_HEIGHT, 0);
 }

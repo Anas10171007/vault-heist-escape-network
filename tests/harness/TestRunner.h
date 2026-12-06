@@ -2,8 +2,8 @@
 
 #include <string>
 
-struct TestRunner
-{
+struct TestRunner {
+
     static constexpr int MAX_CASES = 2000;
 
     std::string suite[MAX_CASES];

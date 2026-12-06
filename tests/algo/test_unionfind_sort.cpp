@@ -8,8 +8,8 @@
 #include <string>
 #include <cstdio>
 
-struct SortCheck
-{
+struct SortCheck {
+
     static std::string text(const int* ids, int n) {
         std::string out;
         char buffer[32];

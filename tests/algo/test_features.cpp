@@ -43,7 +43,7 @@ void checkHintAndComplexity(TestRunner& runner, int act, int level,
     delete mission;
 }
 
-}  // namespace
+}
 
 void runFeaturesTests(TestRunner& runner) {
     checkHintAndComplexity(runner, 1, 1, nullptr,

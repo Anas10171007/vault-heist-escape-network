@@ -6,7 +6,6 @@
 #include <iostream>
 
 static void unlockDemo(GameState& state) {
-    // Level 1.1 done with 3 stars, 1.2 with 1 star, 2.1 unlocked empty.
     state.recordStars(0, 3);
     state.recordStars(1, 1);
     state.currentAct = 2;

@@ -10,8 +10,8 @@
 #include <cstddef>
 #include <cstdint>
 
-struct BackgroundArt
-{
+struct BackgroundArt {
+
     static constexpr int SKY_BANDS = 16;
     static constexpr int SKY_MID_PERCENT = 60;
 
@@ -171,8 +171,8 @@ struct BackgroundArt
     static constexpr int WINDOWS_PER_BUILDING = 48;
 };
 
-struct Shades
-{
+struct Shades {
+
     sf::Color base;
     sf::Color light;
     sf::Color dark;

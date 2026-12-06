@@ -5,8 +5,8 @@
 #include <iomanip>
 #include <iostream>
 
-struct Demo
-{
+struct Demo {
+
     static constexpr const char* SAMPLE =
         "Dist: 0 2 5 INF   Queue: 3 1 4   2>5: 3/7 (+) X, V. C F";
 
@@ -65,52 +65,52 @@ struct Demo
         box.setPosition(sf::Vector2f(static_cast<float>(x), static_cast<float>(y)));
         window.draw(box);
         const char* tag = Theme::stateTag(state);
-        if (tag[0] != '\0')
-        {
+        if (tag[0] != '\0') {
+
             drawText(window, font, tag, Theme::FONT_HEADING,
                      x + Theme::SPRITE_SIZE / 4, y + Theme::SPRITE_SIZE / 4,
                      Theme::BACKGROUND);
         }
     }
 
-    static void printChar(const char* p)
-    {
-        if (*p == ' ')
-        {
+    static void printChar(const char* p) {
+
+        if (*p == ' ') {
+
             std::cout << "space(32)";
         }
-        else
-        {
+        else {
+
             std::cout << *p;
         }
     }
 
-    static void printMissing(const char* label, const sf::Font& font)
-    {
+    static void printMissing(const char* label, const sf::Font& font) {
+
         std::cout << label << ":";
         bool any = false;
-        for (const char* p = Theme::ALLOWED_CHARS; *p != '\0'; ++p)
-        {
+        for (const char* p = Theme::ALLOWED_CHARS; *p != '\0'; ++p) {
+
             const char32_t cp = static_cast<char32_t>(static_cast<unsigned char>(*p));
-            if (!font.hasGlyph(cp))
-            {
+            if (!font.hasGlyph(cp)) {
+
                 std::cout << ' ';
                 printChar(p);
                 any = true;
             }
         }
-        if (!any)
-        {
+        if (!any) {
+
             std::cout << " none";
         }
         std::cout << '\n';
     }
 
-    static void printGlyphs(const sf::Font& regular, const sf::Font& bold)
-    {
+    static void printGlyphs(const sf::Font& regular, const sf::Font& bold) {
+
         std::cout << "Glyph check (SFML Font::hasGlyph):\n";
-        for (const char* p = Theme::ALLOWED_CHARS; *p != '\0'; ++p)
-        {
+        for (const char* p = Theme::ALLOWED_CHARS; *p != '\0'; ++p) {
+
             const char32_t cp = static_cast<char32_t>(static_cast<unsigned char>(*p));
             const bool r = regular.hasGlyph(cp);
             const bool b = bold.hasGlyph(cp);
@@ -125,17 +125,17 @@ struct Demo
     }
 };
 
-int main()
-{
+int main() {
+
     sf::Font regular;
     sf::Font bold;
-    if (!regular.openFromFile(Theme::FONT_REGULAR))
-    {
+    if (!regular.openFromFile(Theme::FONT_REGULAR)) {
+
         std::cout << "Cannot load " << Theme::FONT_REGULAR << '\n';
         return 1;
     }
-    if (!bold.openFromFile(Theme::FONT_BOLD))
-    {
+    if (!bold.openFromFile(Theme::FONT_BOLD)) {
+
         std::cout << "Cannot load " << Theme::FONT_BOLD << '\n';
         return 1;
     }
@@ -146,18 +146,18 @@ int main()
     sf::RenderWindow window(sf::VideoMode(sf::Vector2u(Theme::WINDOW_WIDTH,
                                                        Theme::WINDOW_HEIGHT)),
                             "Escape Network");
-    while (window.isOpen())
-    {
-        while (const auto event = window.pollEvent())
-        {
-            if (event->is<sf::Event::Closed>())
-            {
+    while (window.isOpen()) {
+
+        while (const auto event = window.pollEvent()) {
+
+            if (event->is<sf::Event::Closed>()) {
+
                 window.close();
             }
-            else if (const auto* key = event->getIf<sf::Event::KeyPressed>())
-            {
-                if (key->code == sf::Keyboard::Key::Escape)
-                {
+            else if (const auto* key = event->getIf<sf::Event::KeyPressed>()) {
+
+                if (key->code == sf::Keyboard::Key::Escape) {
+
                     window.close();
                 }
             }
@@ -169,8 +169,8 @@ int main()
         const int step = Theme::SPRITE_SIZE + margin;
         int x = margin;
         const int paletteY = margin;
-        for (int i = 0; i < Demo::PALETTE_COUNT; ++i)
-        {
+        for (int i = 0; i < Demo::PALETTE_COUNT; ++i) {
+
             Demo::drawSwatch(window, regular, Demo::PALETTE_NAMES[i],
                              Demo::PALETTE_COLORS[i], x, paletteY);
             x += step;
@@ -178,21 +178,21 @@ int main()
 
         int y = paletteY + Theme::SPRITE_SIZE + Theme::FONT_PANEL_BODY + Theme::FONT_HEADING;
         x = margin;
-        for (int i = 0; i < Theme::STATE_COUNT; ++i)
-        {
+        for (int i = 0; i < Theme::STATE_COUNT; ++i) {
+
             Demo::drawState(window, bold, i, x, y);
             x += step;
         }
         y += Theme::SPRITE_SIZE + Theme::FONT_HEADING + margin;
 
-        for (int i = 0; i < Demo::REGULAR_COUNT; ++i)
-        {
+        for (int i = 0; i < Demo::REGULAR_COUNT; ++i) {
+
             Demo::drawText(window, regular, Demo::SAMPLE, Demo::REGULAR_SIZES[i],
                            margin, y, Theme::TEXT);
             y += static_cast<int>(Demo::REGULAR_SIZES[i]) + margin;
         }
-        for (int i = 0; i < Demo::BOLD_COUNT; ++i)
-        {
+        for (int i = 0; i < Demo::BOLD_COUNT; ++i) {
+
             Demo::drawText(window, bold, Demo::SAMPLE, Demo::BOLD_SIZES[i],
                            margin, y, Theme::TEXT);
             y += static_cast<int>(Demo::BOLD_SIZES[i]) + margin;

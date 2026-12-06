@@ -2,7 +2,6 @@
 #include "util/DynArray.h"
 #include "util/Helpers.h"
 
-// Binary min-heap of (key, id). Ties broken by smaller id.
 // Decrease-key: push a fresh entry; callers skip stale pops.
 class MinHeap {
 public:

@@ -51,7 +51,6 @@ int main() {
             screen.onEnter(state);
         }
 
-        // draw() fills Look v2 through drawBackground.
         screen.draw(window, state);
         window.display();
     }

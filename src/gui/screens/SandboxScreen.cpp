@@ -144,6 +144,7 @@ void SandboxScreen::handleEvent(const sf::Event& event, GameState& state) {
 }
 
 void SandboxScreen::update(float, GameState&) {
+    // No per-frame state: drawing and input handle this screen.
 }
 
 int SandboxScreen::nextScreen() const {

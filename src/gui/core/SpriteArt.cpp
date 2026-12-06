@@ -1,7 +1,7 @@
 #include "gui/core/SpriteArt.h"
 
-struct ChomperArtFix
-{
+struct ChomperArtFix {
+
     static constexpr const char* const frame2[12] = {
         "...BBBBBB...", "..BBBBBBBB..", ".BBBBBKBBBB.", "BBBBBBBBB...",
         "BBBBBBB.....", "BBBBB.......", "BBBBB.......", "BBBBBBB.....",

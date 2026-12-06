@@ -8,8 +8,8 @@
 
 #include <iostream>
 
-struct Demo
-{
+struct Demo {
+
     static constexpr int STATES[6] = {0, 1, 2, 3, 4, 5};
     static constexpr const char* LABELS[6] = {
         "UNUSED", "CURRENT", "CANDIDATE", "VISITED", "ACCEPTED", "REJECTED"

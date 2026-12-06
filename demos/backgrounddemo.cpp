@@ -9,8 +9,8 @@
 #include <iostream>
 #include <string>
 
-struct Demo
-{
+struct Demo {
+
     static constexpr int LABEL_COUNT = 3;
     static constexpr const char* LABELS[LABEL_COUNT] = {
         "SPACE: FREEZE TIME",

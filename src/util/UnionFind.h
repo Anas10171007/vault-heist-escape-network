@@ -1,7 +1,7 @@
 #pragma once
 
-struct UnionFind
-{
+struct UnionFind {
+
     static constexpr int MAX_N = 1024;
 
     int parent[MAX_N];

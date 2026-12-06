@@ -8,8 +8,8 @@
 #include <SFML/Graphics/VertexArray.hpp>
 #include <SFML/System/Vector2.hpp>
 
-struct EdgeArt
-{
+struct EdgeArt {
+
     static void appendEdge(sf::VertexArray& va, float x1, float y1,
                            float x2, float y2, int state, bool directed,
                            int offsetSteps, float trim);

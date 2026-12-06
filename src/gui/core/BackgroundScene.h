@@ -2,8 +2,8 @@
 
 #include <SFML/Graphics/RenderTarget.hpp>
 
-struct BackgroundScene
-{
+struct BackgroundScene {
+
     static void draw(sf::RenderTarget& target, float timeSeconds,
                      int width, int height, int dim);
 };

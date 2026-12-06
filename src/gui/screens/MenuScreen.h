@@ -16,7 +16,6 @@ public:
     void onEnter(GameState& state) override;
 
 protected:
-    // Anas may replace this with a decorative scene later.
     virtual void drawBackground(sf::RenderTarget& target);
 
 private:

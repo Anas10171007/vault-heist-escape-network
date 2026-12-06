@@ -36,5 +36,5 @@ private:
     BridgeResult reference;
     bool selectedEdge[Limits::MAX_E];
     bool selectedVertex[Limits::MAX_V];
-    int mode; // 0 = bridges, 1 = articulation
+    int mode;
 };

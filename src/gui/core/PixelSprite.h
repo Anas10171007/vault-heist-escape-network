@@ -4,8 +4,8 @@
 #include <SFML/Graphics/Vertex.hpp>
 #include <SFML/Graphics/VertexArray.hpp>
 
-struct SpritePalette
-{
+struct SpritePalette {
+
     static constexpr int CAPACITY = 8;
 
     char keys[CAPACITY];
@@ -60,8 +60,8 @@ struct SpritePalette
     }
 };
 
-struct PixelSprite
-{
+struct PixelSprite {
+
     static void append(sf::VertexArray& va, const char* const* rows, int gridSize,
                        const SpritePalette& pal, float x, float y, int scale);
 

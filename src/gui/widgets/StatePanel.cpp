@@ -27,7 +27,6 @@ static int textWidth(const sf::Font& font, const std::string& text, unsigned int
     return static_cast<int>(std::ceil(label.getLocalBounds().size.x));
 }
 
-// Keep the start of the line. A line that does not fit ends in "...".
 static std::string fitWidth(const sf::Font& font, const std::string& text,
                             unsigned int size, int maxWidth) {
     if (maxWidth <= 0) {

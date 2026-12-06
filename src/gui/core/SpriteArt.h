@@ -5,14 +5,14 @@
 #include "gui/core/PixelSprite.h"
 #include "gui/core/Theme.h"
 
-struct ChomperBuf
-{
+struct ChomperBuf {
+
     char cells[12][13];
     const char* rows[12];
 };
 
-struct SpriteArt
-{
+struct SpriteArt {
+
     static constexpr int RIGHT = 0;
     static constexpr int DOWN = 1;
     static constexpr int LEFT = 2;

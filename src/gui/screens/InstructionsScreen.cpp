@@ -55,7 +55,6 @@ static void paintBox(sf::RenderWindow& window, int x, int y, int w, int h) {
     window.draw(box);
 }
 
-// One row of text. Returns the y after the line.
 static int line(sf::RenderWindow& window, const sf::Font& font,
                 const char* text, unsigned int size, int x, int y, int rgb) {
     paint(window, font, text, size, x, y, rgb);
@@ -100,6 +99,7 @@ void InstructionsScreen::handleEvent(const sf::Event& event, GameState&) {
 }
 
 void InstructionsScreen::update(float, GameState&) {
+    // No per-frame state: drawing and input handle this screen.
 }
 
 int InstructionsScreen::nextScreen() const {

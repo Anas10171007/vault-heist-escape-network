@@ -109,7 +109,7 @@ std::string seedText(unsigned seed) {
     return "seed " + std::to_string(seed);
 }
 
-}  // namespace
+}
 
 void runRandomTests(TestRunner& runner) {
     const char* suite = "random";
@@ -120,7 +120,6 @@ void runRandomTests(TestRunner& runner) {
         quiet.setRecord(false);
         const int v = rng.range(4, 8);
 
-        // BFS layers agree with unit-weight Dijkstra on a connected graph.
         Graph unit;
         initVertices(unit, v);
         addChain(unit, v, 1, 1, false, rng);
@@ -144,7 +143,6 @@ void runRandomTests(TestRunner& runner) {
         }
         bool shortestPaths = layers;
 
-        // Dijkstra agrees with Bellman-Ford on non-negative directed weights.
         Graph directed;
         initVertices(directed, v);
         addChain(directed, v, 0, 9, true, rng);
@@ -166,7 +164,6 @@ void runRandomTests(TestRunner& runner) {
         }
         shortestPaths = shortestPaths && sameDist;
 
-        // Kruskal and Prim agree on the same connected weighted graph.
         Graph weighted;
         initVertices(weighted, v);
         addChain(weighted, v, 1, 9, false, rng);
@@ -187,7 +184,6 @@ void runRandomTests(TestRunner& runner) {
             kruskal.edgeCount == v - 1 && prim.edgeCount == v - 1 &&
             kruskal.totalWeight == prim.totalWeight;
 
-        // Kahn's order on a DAG is accepted by the independent validator.
         Graph dag;
         initVertices(dag, v);
         for (int i = 0; i < v; ++i) {
@@ -204,7 +200,6 @@ void runRandomTests(TestRunner& runner) {
                              topo.orderCount == v &&
                              Validator::checkTopo(dag, topo, topoMessage);
 
-        // Bipartite check agrees with an independent BFS two-colouring.
         Graph bip;
         initVertices(bip, v);
         addChain(bip, v, 1, 1, false, rng);
@@ -225,7 +220,6 @@ void runRandomTests(TestRunner& runner) {
                              Validator::checkBipartite(bip, bipResult,
                                                        bipMessage);
 
-        // Adding an edge inside one group creates an odd cycle.
         bip.addEdge(0, 2, 1, 0, false, 1);
         BipartiteResult oddResult;
         std::string oddMessage;
@@ -237,7 +231,6 @@ void runRandomTests(TestRunner& runner) {
                             Validator::checkBipartite(bip, oddResult,
                                                       oddMessage);
 
-        // Component count agrees with an independent flood fill.
         Graph parts;
         initVertices(parts, v);
         addChain(parts, v / 2, 1, 1, false, rng);
