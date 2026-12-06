@@ -127,7 +127,8 @@ void InstructionsScreen::draw(sf::RenderWindow& window, const GameState&) {
         y = line(window, font, "Step: show the next state", bodySize, left, y, Theme::DIM_TEXT);
         y = line(window, font, "Restart: restore the level", bodySize, left, y, Theme::DIM_TEXT);
         y = line(window, font, "Click a vertex or edge when the mission asks", bodySize, left, y, Theme::DIM_TEXT);
-        y = line(window, font, "Esc: return to the menu", bodySize, left, y, Theme::DIM_TEXT);
+        y = line(window, font, "Esc: return to the previous screen", bodySize, left, y, Theme::DIM_TEXT);
+        y = line(window, font, "Sandbox: run a preset graph with its algorithm", bodySize, left, y, Theme::DIM_TEXT);
         y += margin;
 
         y = line(window, font, "Heat and stars", headSize, left, y, Theme::TEXT);
@@ -136,6 +137,7 @@ void InstructionsScreen::draw(sf::RenderWindow& window, const GameState&) {
         y = line(window, font, "1: finished within the budget", bodySize, left, y, Theme::DIM_TEXT);
         y = line(window, font, "0: failed or budget exhausted", bodySize, left, y, Theme::DIM_TEXT);
         y = line(window, font, "Route heat uses travel cost. Selection uses mistakes.", bodySize, left, y, Theme::DIM_TEXT);
+        y = line(window, font, "Stars save to data/save so the map keeps progress.", bodySize, left, y, Theme::DIM_TEXT);
         y += margin;
 
         y = line(window, font, "State legend", headSize, left, y, Theme::TEXT);

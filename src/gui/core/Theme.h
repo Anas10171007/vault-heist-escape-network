@@ -136,9 +136,9 @@ struct Theme
     static constexpr int FONT_TAG          = 8;
     static constexpr int MIN_READ_SIZE     = 16;
     static constexpr int FONT_PANEL_BODY   = 16;
-    static constexpr int FONT_HEADING      = 24;
+    static constexpr int FONT_HEADING      = 26;
     static constexpr int FONT_SCREEN_TITLE = 32;
-    static constexpr int FONT_MENU_TITLE   = 48;
+    static constexpr int FONT_MENU_TITLE   = 52;
 
     // Layout
     static constexpr int WINDOW_WIDTH  = 1280;

@@ -1,4 +1,6 @@
 #include "algo/AlgoApi.h"
+#include "util/Queue.h"
+#include "util/Stack.h"
 
 static void initTraversal(TraversalResult& out) {
     out.error = ErrorCode::OK;
@@ -35,14 +37,12 @@ int Algo::bfs(const Graph& g, int source, TraversalResult& out, Trace& trace) {
         out.error = ErrorCode::ERR_BAD_INPUT;
         return out.error;
     }
-    int q[Limits::MAX_V];
-    int head = 0;
-    int tail = 0;
+    Queue<int> q;
     out.dist[source] = 0;
-    q[tail++] = source;
+    q.enqueue(source);
     trace.append(StepKind::ENQUEUE, source, 0, 0, 0, "");
-    while (head < tail) {
-        const int v = q[head++];
+    while (!q.empty()) {
+        const int v = q.dequeue();
         trace.append(StepKind::DEQUEUE, v, 0, 0, 0, "");
         out.order[out.orderCount++] = v;
         trace.append(StepKind::VISIT, v, 0, 0, 0, "");
@@ -54,7 +54,7 @@ int Algo::bfs(const Graph& g, int source, TraversalResult& out, Trace& trace) {
                 out.dist[u] = out.dist[v] + 1;
                 out.parent[u] = v;
                 out.parentEdge[u] = e;
-                q[tail++] = u;
+                q.enqueue(u);
                 trace.append(StepKind::ENQUEUE, u, 0, 0, 0, "");
             }
         }
@@ -68,21 +68,20 @@ int Algo::dfs(const Graph& g, int source, TraversalResult& out, Trace& trace) {
         out.error = ErrorCode::ERR_BAD_INPUT;
         return out.error;
     }
-    int frameV[Limits::MAX_V];
-    int frameNext[Limits::MAX_V];
-    int depth = 0;
+    Stack<int> verts;
+    Stack<int> nextK;
     out.dist[source] = 0;
     out.order[out.orderCount++] = source;
     trace.append(StepKind::VISIT, source, 0, 0, 0, "");
     trace.append(StepKind::PUSH, source, 0, 0, 0, "");
-    frameV[depth] = source;
-    frameNext[depth] = 0;
-    ++depth;
-    while (depth > 0) {
-        const int v = frameV[depth - 1];
-        const int k = frameNext[depth - 1];
+    verts.push(source);
+    nextK.push(0);
+    while (!verts.empty()) {
+        const int v = verts.top();
+        const int k = nextK.top();
         if (k < g.adjCount(v)) {
-            frameNext[depth - 1] = k + 1;
+            nextK.pop();
+            nextK.push(k + 1);
             const int e = g.adjEdge(v, k);
             const int u = g.other(e, v);
             if (out.dist[u] == -1) {
@@ -92,13 +91,13 @@ int Algo::dfs(const Graph& g, int source, TraversalResult& out, Trace& trace) {
                 out.order[out.orderCount++] = u;
                 trace.append(StepKind::VISIT, u, 0, 0, 0, "");
                 trace.append(StepKind::PUSH, u, 0, 0, 0, "");
-                frameV[depth] = u;
-                frameNext[depth] = 0;
-                ++depth;
+                verts.push(u);
+                nextK.push(0);
             }
         } else {
             trace.append(StepKind::POP, v, 0, 0, 0, "");
-            --depth;
+            verts.pop();
+            nextK.pop();
         }
     }
     return out.error;

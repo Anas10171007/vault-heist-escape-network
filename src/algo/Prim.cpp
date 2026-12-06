@@ -1,88 +1,5 @@
 #include "algo/AlgoApi.h"
-
-struct PrimHeap {
-    static constexpr int CAP = Limits::MAX_E * 2 + Limits::MAX_V;
-
-    int weights[CAP];
-    int edges[CAP];
-    int targets[CAP];
-    int count;
-
-    PrimHeap() : weights{}, edges{}, targets{}, count(0) {
-    }
-
-    bool less(int a, int b) const {
-        if (weights[a] != weights[b]) {
-            return weights[a] < weights[b];
-        }
-        return edges[a] < edges[b];
-    }
-
-    void swapAt(int a, int b) {
-        int weight = weights[a];
-        weights[a] = weights[b];
-        weights[b] = weight;
-        int edge = edges[a];
-        edges[a] = edges[b];
-        edges[b] = edge;
-        int target = targets[a];
-        targets[a] = targets[b];
-        targets[b] = target;
-    }
-
-    void push(int weight, int edge, int target) {
-        if (count >= CAP) {
-            return;
-        }
-        int i = count;
-        ++count;
-        weights[i] = weight;
-        edges[i] = edge;
-        targets[i] = target;
-        while (i > 0) {
-            const int parent = (i - 1) / 2;
-            if (!less(i, parent)) {
-                break;
-            }
-            swapAt(i, parent);
-            i = parent;
-        }
-    }
-
-    bool empty() const {
-        return count == 0;
-    }
-
-    void pop(int& weight, int& edge, int& target) {
-        weight = weights[0];
-        edge = edges[0];
-        target = targets[0];
-        --count;
-        if (count == 0) {
-            return;
-        }
-        weights[0] = weights[count];
-        edges[0] = edges[count];
-        targets[0] = targets[count];
-        int i = 0;
-        while (true) {
-            const int left = 2 * i + 1;
-            if (left >= count) {
-                break;
-            }
-            const int right = left + 1;
-            int child = left;
-            if (right < count && less(right, left)) {
-                child = right;
-            }
-            if (!less(child, i)) {
-                break;
-            }
-            swapAt(i, child);
-            i = child;
-        }
-    }
-};
+#include "util/MinHeap.h"
 
 static void initMst(MstResult& out) {
     out.error = ErrorCode::OK;
@@ -116,7 +33,7 @@ int Algo::prim(const Graph& g, int start, MstResult& out, Trace& trace) {
     }
     const int vertexCount = g.vertexCount();
     bool inTree[Limits::MAX_V] = {};
-    PrimHeap heap;
+    MinHeap heap;
     trace.append(StepKind::INIT, 0, start, 0, 0, "");
     int components = 0;
     int root = start;
@@ -129,15 +46,20 @@ int Algo::prim(const Graph& g, int start, MstResult& out, Trace& trace) {
             const int id = g.adjEdge(root, k);
             const int target = g.other(id, root);
             if (!inTree[target]) {
-                heap.push(g.edge(id).weight, id, target);
+                heap.push(g.edge(id).weight, id);
             }
         }
         while (!heap.empty()) {
             int weight = 0;
             int id = -1;
+            heap.pop(weight, id);
+            const Edge& e = g.edge(id);
             int target = -1;
-            heap.pop(weight, id, target);
-            if (inTree[target]) {
+            if (inTree[e.from] && !inTree[e.to]) {
+                target = e.to;
+            } else if (inTree[e.to] && !inTree[e.from]) {
+                target = e.from;
+            } else {
                 trace.append(StepKind::EDGE_REJECT, id, weight, target, 0, "");
                 continue;
             }
@@ -153,7 +75,7 @@ int Algo::prim(const Graph& g, int start, MstResult& out, Trace& trace) {
                 const int nextId = g.adjEdge(target, k);
                 const int nextTarget = g.other(nextId, target);
                 if (!inTree[nextTarget]) {
-                    heap.push(g.edge(nextId).weight, nextId, nextTarget);
+                    heap.push(g.edge(nextId).weight, nextId);
                 }
             }
         }

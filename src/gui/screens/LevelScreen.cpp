@@ -1,6 +1,7 @@
 #include "gui/screens/LevelScreen.h"
 
 #include "game/AnimationController.h"
+#include "game/ProgressSave.h"
 #include "gui/core/BackgroundScene.h"
 #include "gui/core/GraphRenderer.h"
 #include "gui/core/PixelSprite.h"
@@ -469,6 +470,8 @@ void LevelScreen::update(float dt, GameState& state) {
         const int index =
             GameState::campaignIndex(state.currentAct, state.currentLevel);
         state.recordStars(index, view->stars);
+        std::string saveMessage;
+        ProgressSave::save(state.starsByLevel, saveMessage);
         nextScreenValue = ScreenId::RESULT;
         sentToResult = true;
     }

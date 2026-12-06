@@ -7,6 +7,7 @@
 int main(int argc, char** argv) {
     TestRunner runner;
     runUnionFindSortTests(runner);
+    runUtilTests(runner);
     runCoreTests(runner);
     runJsonLevelTests(runner);
     runAlgoATests(runner);

@@ -52,13 +52,24 @@ Hand-worked cases from the brief: connected MST, equal-weight edges, disconnecte
 
 ## 6. GUI notes (this track)
 
-StatePanel draws `LevelView` sections with a `>` highlight and `...` overflow. Result, Menu, Instructions and Map screens follow Theme colours and sizes only. Menu `drawBackground` uses Look v2 `BackgroundScene`. Algorithms never include GUI headers; `escapecore` builds without SFML.
+StatePanel draws `LevelView` sections with a `>` highlight and `...` overflow. Result, Menu, Instructions and Map screens follow Theme colours and sizes only. Menu `drawBackground` uses Look v2 `BackgroundScene`. `main` registers Menu, Instructions, Map, Level and Result; finishing a mission stores `lastResult` and opens Result. Algorithms never include GUI headers; `escapecore` builds without SFML.
 
-## 7. Limitations
+## 7. Track B missions
 
-Not built (and not required by the Phase 2 brief): zoom, pan, drag-to-create edges, force-directed layout, full event-sourcing, undo and replay scrubber. Progress save is optional and was not finished. Hints are implemented in the model and exposed as a Hint button (or H) in the level screen. Menu, map, level and result screens are registered in `main.cpp`. All ten campaign levels have mission classes, level data and factory entries.
+| Level | Mission | Algorithm | Play |
+|-------|---------|-----------|------|
+| 3.1 | Build the Tunnel | Kruskal | Accept / Reject edges in weight order |
+| 3.2 | Power the District | Prim from start | Click cheapest crossing edge |
+| 5.1 | Find the Weak Point | Bridges + articulation | Two stages: mark bridges, then cut vertices |
+| 5.2 | Escape Capacity | Edmonds–Karp | Augment residual paths, then mark min cut |
+
+All four use selection scoring (mistakes, no route heat). `Run` / `Step` play the correct model moves; the Validator checks the player result at `finish`. Level data: `data/levels/act3.json`, `act5.json`.
+
+## 8. Limitations
+
+Not built (and not required by the Phase 2 brief): zoom, pan, drag-to-create edges, force-directed layout, full event-sourcing, undo and replay scrubber. Progress save (B18) and a graph sandbox (B20) are included as optional extras. Hints are implemented in the model and exposed as a Hint button (or H) in the level screen. Menu, map, level and result screens are registered in `main.cpp`. All ten campaign levels have mission classes, level data and factory entries.
 
 ## Figures to attach when assembling the PDF
 
 - `docs/evidence/B-kruskal.txt`, `B-prim.txt`, `B-bridges.txt`, `B-edmonds-karp.txt` (four-part evidence)
-- Optional: screenshots of Menu, Map, Result, and a family B level once wired
+- `docs/shots/`: `menu.png`, `map.png`, `result-b.png`, `level31-start.png`, `level32-start.png`, `level51-start.png`, `level52-start.png`

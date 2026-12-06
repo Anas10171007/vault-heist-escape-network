@@ -12,8 +12,9 @@
 
 struct MenuAction {
     static constexpr int START = 0;
-    static constexpr int INSTRUCTIONS = 1;
-    static constexpr int EXIT = 2;
+    static constexpr int SANDBOX = 1;
+    static constexpr int INSTRUCTIONS = 2;
+    static constexpr int EXIT = 3;
 };
 
 struct MenuButton {
@@ -25,17 +26,19 @@ struct MenuButton {
     int action;
 };
 
-static void setButtons(MenuButton out[3]) {
+static void setButtons(MenuButton out[4]) {
     const int w = Theme::FONT_SCREEN_TITLE * 10;
-    const int h = Theme::FONT_HEADING * 2;
-    const int gap = Theme::FONT_PANEL_BODY;
+    const int h = Theme::FONT_HEADING * 2 + 4;
+    const int gap = Theme::FONT_PANEL_BODY + 2;
     const int x = (Theme::WINDOW_WIDTH - w) / 2;
-    int y = Theme::WINDOW_HEIGHT / 2;
+    int y = Theme::WINDOW_HEIGHT / 2 - h;
     out[0] = {x, y, w, h, "Start campaign", MenuAction::START};
     y += h + gap;
-    out[1] = {x, y, w, h, "Instructions", MenuAction::INSTRUCTIONS};
+    out[1] = {x, y, w, h, "Graph sandbox", MenuAction::SANDBOX};
     y += h + gap;
-    out[2] = {x, y, w, h, "Exit", MenuAction::EXIT};
+    out[2] = {x, y, w, h, "Instructions", MenuAction::INSTRUCTIONS};
+    y += h + gap;
+    out[3] = {x, y, w, h, "Exit", MenuAction::EXIT};
 }
 
 static bool inside(int px, int py, const MenuButton& slot) {
@@ -88,6 +91,10 @@ void MenuScreen::choose(int action) {
         pending = ScreenId::MAP;
         return;
     }
+    if (action == MenuAction::SANDBOX) {
+        pending = ScreenId::SANDBOX;
+        return;
+    }
     if (action == MenuAction::INSTRUCTIONS) {
         pending = ScreenId::INSTRUCTIONS;
         return;
@@ -106,8 +113,10 @@ void MenuScreen::handleEvent(const sf::Event& event, GameState&) {
         if (key->code == sf::Keyboard::Key::Num1 || key->code == sf::Keyboard::Key::Numpad1) {
             choose(MenuAction::START);
         } else if (key->code == sf::Keyboard::Key::Num2 || key->code == sf::Keyboard::Key::Numpad2) {
+            choose(MenuAction::SANDBOX);
+        } else if (key->code == sf::Keyboard::Key::Num3 || key->code == sf::Keyboard::Key::Numpad3) {
             choose(MenuAction::INSTRUCTIONS);
-        } else if (key->code == sf::Keyboard::Key::Num3 || key->code == sf::Keyboard::Key::Numpad3 ||
+        } else if (key->code == sf::Keyboard::Key::Num4 || key->code == sf::Keyboard::Key::Numpad4 ||
                    key->code == sf::Keyboard::Key::Escape) {
             choose(MenuAction::EXIT);
         }
@@ -117,9 +126,9 @@ void MenuScreen::handleEvent(const sf::Event& event, GameState&) {
     if (mouse == nullptr || mouse->button != sf::Mouse::Button::Left) {
         return;
     }
-    MenuButton slots[3];
+    MenuButton slots[4];
     setButtons(slots);
-    for (int i = 0; i < 3; ++i) {
+    for (int i = 0; i < 4; ++i) {
         if (inside(mouse->position.x, mouse->position.y, slots[i])) {
             choose(slots[i].action);
             return;
@@ -140,7 +149,7 @@ int MenuScreen::nextScreen() const {
 void MenuScreen::draw(sf::RenderWindow& window, const GameState&) {
     drawBackground(window);
 
-    MenuButton slots[3];
+    MenuButton slots[4];
     setButtons(slots);
 
     if (fontOk) {
@@ -152,7 +161,7 @@ void MenuScreen::draw(sf::RenderWindow& window, const GameState&) {
         const int titleY = Theme::FONT_SCREEN_TITLE * 2;
         paint(window, font, title, titleSize, titleX, titleY, Theme::TEXT);
 
-        for (int i = 0; i < 3; ++i) {
+        for (int i = 0; i < 4; ++i) {
             paintBox(window, slots[i].x, slots[i].y, slots[i].w, slots[i].h);
             const int labelW = textWidth(font, slots[i].label, bodySize);
             const int lx = slots[i].x + (slots[i].w - labelW) / 2;
@@ -162,7 +171,7 @@ void MenuScreen::draw(sf::RenderWindow& window, const GameState&) {
         return;
     }
 
-    for (int i = 0; i < 3; ++i) {
+    for (int i = 0; i < 4; ++i) {
         paintBox(window, slots[i].x, slots[i].y, slots[i].w, slots[i].h);
     }
 }
