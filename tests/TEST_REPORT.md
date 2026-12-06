@@ -779,8 +779,8 @@
 | mission11 | mismatchMessage | model and file | reference mismatch: model degree 3, level file 99 | reference mismatch: model degree 3, level file 99 | PASS |
 | mission11 | missingMission | 9.9 | true | true | PASS |
 | mission11 | missingMessage | not found or cannot open | true | true | PASS |
-| mission11 | notImplementedMission | 2.1 | true | true | PASS |
-| mission11 | notImplementedMessage | not implemented or not found | true | true | PASS |
+| mission11 | routeMission | 2.1 | true | true | PASS |
+| mission11 | routeMissionMessage | 2.1 | ok | ok | PASS |
 | mission11 | ringInit | six vertex ring | true | true | PASS |
 | mission11 | ringQ1Prompt | lowest id tie | How many streets touch district A | How many streets touch district A | PASS |
 | mission11 | ringQ1Frontier | A | 2 | 2 | PASS |
@@ -799,6 +799,387 @@
 | mission11 | ringFinalStatus | success | 1 | 1 | PASS |
 | mission11 | ringFinalStars | three | 3 | 3 | PASS |
 | mission11 | ringFinalMistakes | none | 0 | 0 | PASS |
+| mission21 | factoryCreate | 2.1 | true | true | PASS |
+| mission21 | factoryMessage | 2.1 | ok | ok | PASS |
+| mission21 | initialStatus | playing | 0 | 0 | PASS |
+| mission21 | initialStars | none | 0 | 0 | PASS |
+| mission21 | initialHeat | route | 0 | 0 | PASS |
+| mission21 | initialCapacity | (3*20+1)/2+2 | 32 | 32 | PASS |
+| mission21 | initialMistakes | none | 0 | 0 | PASS |
+| mission21 | mistakeBudget | level file | 4 | 4 | PASS |
+| mission21 | vertexCount | A-F | 6 | 6 | PASS |
+| mission21 | edgeCount | nine edges | 9 | 9 | PASS |
+| mission21 | initialReference | empty |  |  | PASS |
+| mission21 | sectionCount | four panels | 4 | 4 | PASS |
+| mission21 | distTitle | panel 0 | DISTANCES | DISTANCES | PASS |
+| mission21 | queueTitle | panel 1 | QUEUE | QUEUE | PASS |
+| mission21 | pathTitle | panel 2 | PATH | PATH | PASS |
+| mission21 | questionTitle | panel 3 | QUESTION | QUESTION | PASS |
+| mission21 | distA | source zero | A: 0 | A: 0 | PASS |
+| mission21 | distB | unreached | B: INF | B: INF | PASS |
+| mission21 | distE | unreached | E: INF | E: INF | PASS |
+| mission21 | distF | unreached | F: INF | F: INF | PASS |
+| mission21 | queueEmpty | no settles | none | none | PASS |
+| mission21 | pathEmpty | no clicks | none | none | PASS |
+| mission21 | questionLine | first | Q 1 of 2 | Q 1 of 2 | PASS |
+| mission21 | questionPrompt | settle | Click the next vertex to settle | Click the next vertex to settle | PASS |
+| mission21 | questionHighlight | prompt | 1 | 1 | PASS |
+| mission21 | sourceState | source current | 1 | 1 | PASS |
+| mission21 | vertexBState | normal | 0 | 0 | PASS |
+| mission21 | vertexEState | normal | 0 | 0 | PASS |
+| mission21 | initialEdgesNormal | all edges | true | true | PASS |
+| mission21 | title | level file | Find the Route | Find the Route | PASS |
+| mission21 | objective | prompt | Click the next vertex to settle | Click the next vertex to settle | PASS |
+| mission21 | canvasBounds | x 40..820 y 120..640 | true | true | PASS |
+| mission21 | w0 | edge weight | 7 | 7 | PASS |
+| mission21 | w1 | edge weight | 9 | 9 | PASS |
+| mission21 | w2 | edge weight | 14 | 14 | PASS |
+| mission21 | w3 | edge weight | 10 | 10 | PASS |
+| mission21 | w4 | edge weight | 15 | 15 | PASS |
+| mission21 | w5 | edge weight | 11 | 11 | PASS |
+| mission21 | w6 | edge weight | 2 | 2 | PASS |
+| mission21 | w7 | edge weight | 6 | 6 | PASS |
+| mission21 | w8 | edge weight | 9 | 9 | PASS |
+| mission21 | wrongFirstMistakes | B before A | 1 | 1 | PASS |
+| mission21 | wrongFirstHeat | penalty one | 1 | 1 | PASS |
+| mission21 | wrongFirstStatus | playing | 0 | 0 | PASS |
+| mission21 | wrongFirstSource | still current | 1 | 1 | PASS |
+| mission21 | wrongFirstMessage | retry | Wrong: settle the cheapest tentative vertex | Wrong: settle the cheapest tentative vertex | PASS |
+| mission21 | restartStatus | playing | 0 | 0 | PASS |
+| mission21 | restartMistakes | none | 0 | 0 | PASS |
+| mission21 | restartHeat | none | 0 | 0 | PASS |
+| mission21 | restartSource | current | 1 | 1 | PASS |
+| mission21 | restartDistB | infinite | B: INF | B: INF | PASS |
+| mission21 | restartQuestion | first | Q 1 of 2 | Q 1 of 2 | PASS |
+| mission21 | cAfterAMistakes | C nine is not minimum | 1 | 1 | PASS |
+| mission21 | cAfterAHeat | one penalty | 1 | 1 | PASS |
+| mission21 | cAfterAStatus | playing | 0 | 0 | PASS |
+| mission21 | afterAState | visited | 3 | 3 | PASS |
+| mission21 | afterBFrontier | relaxed seven | 2 | 2 | PASS |
+| mission21 | afterCFrontier | relaxed nine | 2 | 2 | PASS |
+| mission21 | afterFFrontier | relaxed fourteen | 2 | 2 | PASS |
+| mission21 | afterADistA | settled | A: 0* | A: 0* | PASS |
+| mission21 | afterADistB | seven | B: 7 | B: 7 | PASS |
+| mission21 | afterADistC | nine | C: 9 | C: 9 | PASS |
+| mission21 | afterADistF | fourteen | F: 14 | F: 14 | PASS |
+| mission21 | afterADistE | still infinite | E: INF | E: INF | PASS |
+| mission21 | afterAQueue | A settled | A | A | PASS |
+| mission21 | afterAMistakes | correct | 0 | 0 | PASS |
+| mission21 | afterBState | visited | 3 | 3 | PASS |
+| mission21 | afterBDistD | B plus B-D | D: 22 | D: 22 | PASS |
+| mission21 | afterBQueue | second | B | B | PASS |
+| mission21 | afterCState | visited | 3 | 3 | PASS |
+| mission21 | afterCDistD | C plus C-D | D: 20 | D: 20 | PASS |
+| mission21 | afterCDistF | C plus C-F | F: 11 | F: 11 | PASS |
+| mission21 | afterCQueue | third | C | C | PASS |
+| mission21 | afterFState | visited | 3 | 3 | PASS |
+| mission21 | afterFDistE | F plus F-E | E: 20 | E: 20 | PASS |
+| mission21 | afterEFrontier | relaxed twenty | 2 | 2 | PASS |
+| mission21 | afterFQueue | fourth | F | F | PASS |
+| mission21 | wrongCMistakes | C already settled | 1 | 1 | PASS |
+| mission21 | wrongCHeat | one penalty | 1 | 1 | PASS |
+| mission21 | afterDState | visited | 3 | 3 | PASS |
+| mission21 | afterDQuestion | still settling E | Q 1 of 2 | Q 1 of 2 | PASS |
+| mission21 | afterDStatus | playing | 0 | 0 | PASS |
+| mission21 | afterEState | visited | 3 | 3 | PASS |
+| mission21 | afterEQuestion | path phase | Q 2 of 2 | Q 2 of 2 | PASS |
+| mission21 | afterEPrompt | path question | Click the shortest path edges | Click the shortest path edges | PASS |
+| mission21 | afterEMistakes | one wrong click | 1 | 1 | PASS |
+| mission21 | edge6State | accepted | 4 | 4 | PASS |
+| mission21 | heatCF | two | 3 | 3 | PASS |
+| mission21 | edge1State | accepted | 4 | 4 | PASS |
+| mission21 | heatAC | two plus nine | 12 | 12 | PASS |
+| mission21 | edge8State | accepted | 4 | 4 | PASS |
+| mission21 | completeHeat | two plus nine plus nine | 21 | 21 | PASS |
+| mission21 | completeStatus | success | 1 | 1 | PASS |
+| mission21 | completeStars | one mistake | 2 | 2 | PASS |
+| mission21 | completeReference | expected text | 20 | 20 | PASS |
+| mission21 | pathLine0 | first clicked | C-F | C-F | PASS |
+| mission21 | pathLine1 | second clicked | A-C | A-C | PASS |
+| mission21 | pathLine2 | third clicked | E-F | E-F | PASS |
+| mission21 | tieOrderStatus | D before E | 1 | 1 | PASS |
+| mission21 | tieOrderStars | no mistakes | 3 | 3 | PASS |
+| mission21 | tieOrderHeat | path heat | 20 | 20 | PASS |
+| mission21 | tieOrderMistakes | none | 0 | 0 | PASS |
+| mission21 | swappedOrderStatus | E before D | 1 | 1 | PASS |
+| mission21 | swappedOrderStars | no mistakes | 3 | 3 | PASS |
+| mission21 | swappedOrderHeat | path heat | 20 | 20 | PASS |
+| mission21 | runStepStatus | same | 1 | 1 | PASS |
+| mission21 | runStepStars | same | 3 | 3 | PASS |
+| mission21 | runStepHeat | same | 20 | 20 | PASS |
+| mission21 | runStepMistakes | same | 0 | 0 | PASS |
+| mission21 | loadLevel | 2.1 | true | true | PASS |
+| mission21 | badReference | expected 99 | false | false | PASS |
+| mission21 | badReferenceMessage | reference mismatch | true | true | PASS |
+| mission21 | validatorPath | fresh dijkstra | true | true | PASS |
+| mission21 | modelCost | A-C-F-E | 20 | 20 | PASS |
+| mission12 | factory12 | 1.2 | true | true | PASS |
+| mission12 | factory12Message | 1.2 | ok | ok | PASS |
+| mission12 | factory21 | 2.1 | true | true | PASS |
+| mission12 | initialStatus | playing | 0 | 0 | PASS |
+| mission12 | initialStage | stage one | 0 | 0 | PASS |
+| mission12 | stageCount | four stages | 4 | 4 | PASS |
+| mission12 | mistakeBudget | level file | 4 | 4 | PASS |
+| mission12 | initialMistakes | none | 0 | 0 | PASS |
+| mission12 | initialHeat | selection | 0 | 0 | PASS |
+| mission12 | initialCapacity | selection | 0 | 0 | PASS |
+| mission12 | sectionCount | four panels | 4 | 4 | PASS |
+| mission12 | queueTitle | stage one | QUEUE | QUEUE | PASS |
+| mission12 | questionLine | stage one | Q 1 of 4 | Q 1 of 4 | PASS |
+| mission12 | questionPrompt | bfs | Click the next district to leave the queue | Click the next district to leave the queue | PASS |
+| mission12 | questionHighlight | prompt | 1 | 1 | PASS |
+| mission12 | queueFirst | source | A | A | PASS |
+| mission12 | sourceCurrent | source | 1 | 1 | PASS |
+| mission12 | graphVertices | six | 6 | 6 | PASS |
+| mission12 | graphEdges | six | 6 | 6 | PASS |
+| mission12 | canvasBounds | x 40..820 y 120..640 | true | true | PASS |
+| mission12 | bfsFiveStage | still stage one | 0 | 0 | PASS |
+| mission12 | bfsFiveMistakes | correct | 0 | 0 | PASS |
+| mission12 | bfsFiveQueue | five settled | E* | E* | PASS |
+| mission12 | bfsAdvance | stage two | 1 | 1 | PASS |
+| mission12 | stackTitle | stage two | STACK | STACK | PASS |
+| mission12 | stage2Question | second | Q 2 of 4 | Q 2 of 4 | PASS |
+| mission12 | stage2Prompt | dfs | Click the next district in DFS order | Click the next district in DFS order | PASS |
+| mission12 | stage2Status | playing | 0 | 0 | PASS |
+| mission12 | dfsFiveStage | still stage two | 1 | 1 | PASS |
+| mission12 | dfsAdvance | stage three | 2 | 2 | PASS |
+| mission12 | componentsTitle | stage three | COMPONENTS | COMPONENTS | PASS |
+| mission12 | choiceCount | six buttons | 6 | 6 | PASS |
+| mission12 | choice0 | start two | 2 | 2 | PASS |
+| mission12 | choice2 | answer four | 4 | 4 | PASS |
+| mission12 | choice5 | end seven | 7 | 7 | PASS |
+| mission12 | choiceEnabled | button two | true | true | PASS |
+| mission12 | stage3Vertices | seven | 7 | 7 | PASS |
+| mission12 | stage3Edges | three | 3 | 3 | PASS |
+| mission12 | componentA | first group | A -> 0 | A -> 0 | PASS |
+| mission12 | componentF | isolated | F -> 2 | F -> 2 | PASS |
+| mission12 | choiceAdvance | stage four | 3 | 3 | PASS |
+| mission12 | edgesTitle | stage four | EDGES | EDGES | PASS |
+| mission12 | stage4Vertices | five | 5 | 5 | PASS |
+| mission12 | stage4Edges | five | 5 | 5 | PASS |
+| mission12 | stage4Question | fourth | Q 4 of 4 | Q 4 of 4 | PASS |
+| mission12 | stage4ChoiceCount | no choices | 0 | 0 | PASS |
+| mission12 | finalStatus | success | 1 | 1 | PASS |
+| mission12 | finalStars | no mistakes | 3 | 3 | PASS |
+| mission12 | finalMistakes | none | 0 | 0 | PASS |
+| mission12 | finalReference | witness edge | 2 | 2 | PASS |
+| mission12 | finalExplanation | four stages | true | true | PASS |
+| mission12 | wrongVertexMistakes | B first | 1 | 1 | PASS |
+| mission12 | wrongVertexStage | unchanged | 0 | 0 | PASS |
+| mission12 | wrongVertexStatus | playing | 0 | 0 | PASS |
+| mission12 | wrongVertexMessage | retry | Wrong vertex, try again | Wrong vertex, try again | PASS |
+| mission12 | wrongChoiceMistakes | second | 2 | 2 | PASS |
+| mission12 | wrongChoiceStage | still three | 2 | 2 | PASS |
+| mission12 | wrongEdgeMistakes | third | 3 | 3 | PASS |
+| mission12 | wrongEdgeStatus | playing | 0 | 0 | PASS |
+| mission12 | threeMistakesStatus | success | 1 | 1 | PASS |
+| mission12 | threeMistakesStars | one star | 1 | 1 | PASS |
+| mission12 | threeMistakesCount | carried over | 3 | 3 | PASS |
+| mission12 | budgetMistakes | four | 4 | 4 | PASS |
+| mission12 | budgetStatus | failed | 2 | 2 | PASS |
+| mission12 | restartStatus | playing | 0 | 0 | PASS |
+| mission12 | restartMistakes | none | 0 | 0 | PASS |
+| mission12 | restartStage | first | 0 | 0 | PASS |
+| mission12 | runStepStatus | same | 1 | 1 | PASS |
+| mission12 | runStepStars | same | 3 | 3 | PASS |
+| mission12 | runStepMistakes | same | 0 | 0 | PASS |
+| mission12 | runStepReference | same | true | true | PASS |
+| mission12 | loadLevel | 1.2 | true | true | PASS |
+| mission12 | badReference | stage three expected 99 | false | false | PASS |
+| mission12 | badReferenceMessage | reference mismatch | true | true | PASS |
+| mission12 | badWitness | stage four expected 99 | false | false | PASS |
+| mission12 | badWitnessMessage | reference mismatch | true | true | PASS |
+| mission22 | load | level file | true | true | PASS |
+| mission22 | stageCount | two stages | 2 | 2 | PASS |
+| mission22 | levelText | title and mission | true | true | PASS |
+| mission22 | stageText | prompts and expected text | true | true | PASS |
+| mission22 | canvasBounds | x 40..820 y 120..640 | true | true | PASS |
+| mission22 | expected0 | stage 1 value | 5 | 5 | PASS |
+| mission22 | expected1 | stage 2 value | 3 | 3 | PASS |
+| mission22 | explicitHeat | non-negative heat | true | true | PASS |
+| mission22 | signedWeight | negative weight present | true | true | PASS |
+| mission22 | heatDiffers | heat not always abs weight | true | true | PASS |
+| mission22 | factoryCreate | 2.2 | true | true | PASS |
+| mission22 | factoryMessage | 2.2 | ok | ok | PASS |
+| mission22 | initialStatus | playing | 0 | 0 | PASS |
+| mission22 | initialStars | none | 0 | 0 | PASS |
+| mission22 | initialMistakes | none | 0 | 0 | PASS |
+| mission22 | initialHeat | none | 0 | 0 | PASS |
+| mission22 | initialCapacity | (3*5+1)/2+2 | 10 | 10 | PASS |
+| mission22 | stageCount | two stages | 2 | 2 | PASS |
+| mission22 | sectionCount | four panels | 4 | 4 | PASS |
+| mission22 | distTitle | panel 0 | DISTANCES | DISTANCES | PASS |
+| mission22 | passTitle | panel 1 | PASS | PASS | PASS |
+| mission22 | pathTitle | panel 2 | PATH | PATH | PASS |
+| mission22 | questionTitle | panel 3 | QUESTION | QUESTION | PASS |
+| mission22 | distA | source | A: > 0 | A: > 0 | PASS |
+| mission22 | distB | unreached | B: INF | B: INF | PASS |
+| mission22 | passLine | first pass | Pass 1 of 5 | Pass 1 of 5 | PASS |
+| mission22 | pathEmpty | no clicks | none | none | PASS |
+| mission22 | questionLine | stage one | Q 1 of 2 | Q 1 of 2 | PASS |
+| mission22 | questionHighlight | prompt | 1 | 1 | PASS |
+| mission22 | choiceCount | next pass | 1 | 1 | PASS |
+| mission22 | choiceText | next pass | Next pass | Next pass | PASS |
+| mission22 | wrongMistakes | edge from INF | 1 | 1 | PASS |
+| mission22 | wrongHeat | penalty | 1 | 1 | PASS |
+| mission22 | wrongMessage | retry | Wrong: that edge does not relax now | Wrong: that edge does not relax now | PASS |
+| mission22 | restartMistakes | none | 0 | 0 | PASS |
+| mission22 | restartHeat | none | 0 | 0 | PASS |
+| mission22 | restartDistB | infinite | B: INF | B: INF | PASS |
+| mission22 | relaxedC | four | C: V 2 | C: V 2 | PASS |
+| mission22 | relaxedE | one | E: V 1 | E: V 1 | PASS |
+| mission22 | relaxedF | four | F: V 4 | F: V 4 | PASS |
+| mission22 | relaxedMistakes | none | 0 | 0 | PASS |
+| mission22 | pathQuestion | phase two | Q 1 of 2 | Q 1 of 2 | PASS |
+| mission22 | pathChoiceCount | no choices | 0 | 0 | PASS |
+| mission22 | afterPathStage | stage two | 1 | 1 | PASS |
+| mission22 | stage2Choice0 | reachable | Reachable | Reachable | PASS |
+| mission22 | stage2Choice1 | not reachable | Not reachable | Not reachable | PASS |
+| mission22 | stage2Heat | carried route heat | 5 | 5 | PASS |
+| mission22 | stage2Mistakes | none | 0 | 0 | PASS |
+| mission22 | wrongChoiceMistakes | one | 1 | 1 | PASS |
+| mission22 | wrongChoiceHeat | penalty | 6 | 6 | PASS |
+| mission22 | wrongVertexMistakes | two | 2 | 2 | PASS |
+| mission22 | finalStatus | success | 1 | 1 | PASS |
+| mission22 | finalStars | two mistakes route | 1 | 1 | PASS |
+| mission22 | finalMistakes | two | 2 | 2 | PASS |
+| mission22 | finalHeat | five plus two | 7 | 7 | PASS |
+| mission22 | finalReference | witness count | 3 | 3 | PASS |
+| mission22 | finalExplanation | non empty | true | true | PASS |
+| mission22 | finalMessage | ok | ok | ok | PASS |
+| mission22 | cleanStatus | success | 1 | 1 | PASS |
+| mission22 | cleanStars | no mistakes | 3 | 3 | PASS |
+| mission22 | cleanHeat | route heat | 5 | 5 | PASS |
+| mission22 | mistakesFive | five | 5 | 5 | PASS |
+| mission22 | heatFive | penalty each | 5 | 5 | PASS |
+| mission22 | statusFive | still playing | 0 | 0 | PASS |
+| mission22 | heatFailStatus | heat reached capacity | 2 | 2 | PASS |
+| mission22 | failRestartStatus | playing | 0 | 0 | PASS |
+| mission22 | failRestartHeat | none | 0 | 0 | PASS |
+| mission22 | runStepStatus | same | 1 | 1 | PASS |
+| mission22 | runStepStars | same | 3 | 3 | PASS |
+| mission22 | runStepHeat | same | 0 | 0 | PASS |
+| mission22 | runStepMistakes | same | 0 | 0 | PASS |
+| mission22 | badReference | expected 99 | false | false | PASS |
+| mission22 | badReferenceMessage | reference mismatch | true | true | PASS |
+| mission22 | badList | mutated witness | false | false | PASS |
+| mission22 | badListMessage | reference mismatch | true | true | PASS |
+| mission22 | modelPath | validator ok | true | true | PASS |
+| mission22 | validatorBadDist | bad dist | false | false | PASS |
+| mission22 | validatorBadParent | bad parent edge | false | false | PASS |
+| mission41 | load | level file | true | true | PASS |
+| mission41 | stageCount | two stages | 2 | 2 | PASS |
+| mission41 | levelText | title and mission | true | true | PASS |
+| mission41 | stageText | prompts and expected text | true | true | PASS |
+| mission41 | canvasBounds | x 40..820 y 120..640 | true | true | PASS |
+| mission41 | expected0 | stage 1 value | 6 | 6 | PASS |
+| mission41 | expected1 | stage 2 value | 1 | 1 | PASS |
+| mission41 | factoryCreate | 4.1 | true | true | PASS |
+| mission41 | factoryMessage | 4.1 | ok | ok | PASS |
+| mission41 | initialStatus | playing | 0 | 0 | PASS |
+| mission41 | initialStars | none | 0 | 0 | PASS |
+| mission41 | initialMistakes | none | 0 | 0 | PASS |
+| mission41 | initialHeat | selection | 0 | 0 | PASS |
+| mission41 | initialCapacity | selection | 0 | 0 | PASS |
+| mission41 | sectionCount | four panels | 4 | 4 | PASS |
+| mission41 | inDegreeTitle | panel 0 | IN-DEGREE | IN-DEGREE | PASS |
+| mission41 | queueTitle | panel 1 | QUEUE | QUEUE | PASS |
+| mission41 | orderTitle | panel 2 | ORDER | ORDER | PASS |
+| mission41 | questionTitle | panel 3 | QUESTION | QUESTION | PASS |
+| mission41 | inDegreeA | zero | A: 0 | A: 0 | PASS |
+| mission41 | inDegreeB | one | B: 1 | B: 1 | PASS |
+| mission41 | queueFirst | A ready | A | A | PASS |
+| mission41 | orderEmpty | none | none | none | PASS |
+| mission41 | choiceCount | no choices | 0 | 0 | PASS |
+| mission41 | wrongMistakes | D has in-degree 2 | 1 | 1 | PASS |
+| mission41 | wrongMessage | retry | Wrong: in-degree is not 0 | Wrong: in-degree is not 0 | PASS |
+| mission41 | restartMistakes | none | 0 | 0 | PASS |
+| mission41 | restartStage | first | 0 | 0 | PASS |
+| mission41 | fivePlacedStage | still stage one | 0 | 0 | PASS |
+| mission41 | fivePlacedOrder | F fifth | E | E | PASS |
+| mission41 | afterOrderStage | stage two | 1 | 1 | PASS |
+| mission41 | stage2Queue | only F | F | F | PASS |
+| mission41 | choiceCount2 | two choices | 2 | 2 | PASS |
+| mission41 | choice0 | impossible | Impossible | Impossible | PASS |
+| mission41 | choice1 | keep going | Keep going | Keep going | PASS |
+| mission41 | wrongChoiceMistakes | one | 1 | 1 | PASS |
+| mission41 | finalStatus | success | 1 | 1 | PASS |
+| mission41 | finalStars | one mistake | 2 | 2 | PASS |
+| mission41 | finalReference | cycle placed count | 1 | 1 | PASS |
+| mission41 | finalExplanation | non empty | true | true | PASS |
+| mission41 | finalMessage | ok | ok | ok | PASS |
+| mission41 | cleanStatus | success | 1 | 1 | PASS |
+| mission41 | cleanStars | no mistakes | 3 | 3 | PASS |
+| mission41 | budgetMistakes | four | 4 | 4 | PASS |
+| mission41 | budgetStatus | failed | 2 | 2 | PASS |
+| mission41 | failRestartMistakes | none | 0 | 0 | PASS |
+| mission41 | failRestartStatus | playing | 0 | 0 | PASS |
+| mission41 | runStepStatus | same | 1 | 1 | PASS |
+| mission41 | runStepStars | same | 3 | 3 | PASS |
+| mission41 | runStepMistakes | same | 0 | 0 | PASS |
+| mission41 | badReference | expected 99 | false | false | PASS |
+| mission41 | badReferenceMessage | reference mismatch | true | true | PASS |
+| mission41 | badList | mutated leftover | false | false | PASS |
+| mission41 | badListMessage | reference mismatch | true | true | PASS |
+| mission41 | modelOrder | validator ok | true | true | PASS |
+| mission41 | validatorBadOrder | repeated vertex | false | false | PASS |
+| mission41 | validatorBadLeftover | wrong leftover | false | false | PASS |
+| mission42 | load | level file | true | true | PASS |
+| mission42 | stageCount | two stages | 2 | 2 | PASS |
+| mission42 | levelText | title and mission | true | true | PASS |
+| mission42 | stageText | prompts and expected text | true | true | PASS |
+| mission42 | canvasBounds | x 40..820 y 120..640 | true | true | PASS |
+| mission42 | expected0 | stage 1 value | 6 | 6 | PASS |
+| mission42 | expected1 | stage 2 value | 2 | 2 | PASS |
+| mission42 | factoryCreate | 4.2 | true | true | PASS |
+| mission42 | factoryMessage | 4.2 | ok | ok | PASS |
+| mission42 | initialStatus | playing | 0 | 0 | PASS |
+| mission42 | initialStars | none | 0 | 0 | PASS |
+| mission42 | initialMistakes | none | 0 | 0 | PASS |
+| mission42 | initialHeat | selection | 0 | 0 | PASS |
+| mission42 | sectionCount | four panels | 4 | 4 | PASS |
+| mission42 | groupsTitle | panel 0 | GROUPS | GROUPS | PASS |
+| mission42 | frontierTitle | panel 1 | FRONTIER | FRONTIER | PASS |
+| mission42 | conflictTitle | panel 2 | CONFLICT | CONFLICT | PASS |
+| mission42 | questionTitle | panel 3 | QUESTION | QUESTION | PASS |
+| mission42 | groupA | text tag | A: none | A: none | PASS |
+| mission42 | conflictNone | no conflict | none | none | PASS |
+| mission42 | questionHighlight | prompt | 1 | 1 | PASS |
+| mission42 | wrongMistakes | same group edge | 1 | 1 | PASS |
+| mission42 | wrongMessage | retry | Wrong: same group edge | Wrong: same group edge | PASS |
+| mission42 | wrongGroupB | reverted | B: none | B: none | PASS |
+| mission42 | restartMistakes | none | 0 | 0 | PASS |
+| mission42 | restartGroupA | none | A: none | A: none | PASS |
+| mission42 | afterGroupsStage | stage two | 1 | 1 | PASS |
+| mission42 | stage2ChoiceCount | no choices yet | 0 | 0 | PASS |
+| mission42 | wrongEdgeMistakes | one | 1 | 1 | PASS |
+| mission42 | phaseChoiceCount | two choices | 2 | 2 | PASS |
+| mission42 | stage2Choice0 | bipartite | Bipartite | Bipartite | PASS |
+| mission42 | stage2Choice1 | not bipartite | Not bipartite | Not bipartite | PASS |
+| mission42 | conflictEdgeName | C-D | C-D | C-D | PASS |
+| mission42 | wrongChoiceMistakes | two | 2 | 2 | PASS |
+| mission42 | finalStatus | success | 1 | 1 | PASS |
+| mission42 | finalStars | two mistakes | 1 | 1 | PASS |
+| mission42 | finalReference | conflict edge | 2 | 2 | PASS |
+| mission42 | finalExplanation | non empty | true | true | PASS |
+| mission42 | finalMessage | ok | ok | ok | PASS |
+| mission42 | cleanStatus | success | 1 | 1 | PASS |
+| mission42 | cleanStars | no mistakes | 3 | 3 | PASS |
+| mission42 | budgetMistakes | four | 4 | 4 | PASS |
+| mission42 | budgetStatus | failed | 2 | 2 | PASS |
+| mission42 | failRestartMistakes | none | 0 | 0 | PASS |
+| mission42 | failRestartStatus | playing | 0 | 0 | PASS |
+| mission42 | runStepStatus | same | 2 | 2 | PASS |
+| mission42 | runStepStars | same | 0 | 0 | PASS |
+| mission42 | runStepMistakes | same | 4 | 4 | PASS |
+| mission42 | badReference | expected 99 | false | false | PASS |
+| mission42 | badReferenceMessage | reference mismatch | true | true | PASS |
+| mission42 | badList | mutated odd cycle | false | false | PASS |
+| mission42 | badListMessage | reference mismatch | true | true | PASS |
+| mission42 | modelColors | validator ok | true | true | PASS |
+| mission42 | validatorBadColors | same colour edge | false | false | PASS |
+| mission42 | modelOdd | validator ok | true | true | PASS |
+| mission42 | validatorBadOdd | even cycle | false | false | PASS |
 | missionB | factory31 | 3.1 | true | true | PASS |
 | missionB | factory31Msg | 3.1 | ok | ok | PASS |
 | missionB | run31Status | success | 1 | 1 | PASS |
@@ -848,4 +1229,4 @@
 | animation | equivalenceStatus | success | true | true | PASS |
 | animation | equivalencePlaying | false | false | false | PASS |
 
-Total: 845, Passed: 845, Failed: 0
+Total: 1226, Passed: 1226, Failed: 0

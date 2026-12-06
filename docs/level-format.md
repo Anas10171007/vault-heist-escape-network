@@ -8,7 +8,7 @@ One file per act: data/levels/act1.json ... act5.json. Each file is {"levels": [
 | act, level | yes | numbers used to find the level |
 | title, mission | yes | text shown to the player |
 | scoreMode | yes | "route" or "selection" |
-| mistakeBudget | no (3) | mistakes allowed before failing |
+| mistakeBudget | no (3) | selection mode: mistakes allowed before failing; route mode: each mistake adds mistakePenalty heat instead, and failure is by heat capacity |
 | mistakePenalty | no (1) | heat added per mistake in route mode |
 | stages | yes | 1 to 4 stages |
 
