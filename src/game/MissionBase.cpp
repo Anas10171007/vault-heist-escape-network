@@ -103,6 +103,7 @@ void MissionBase::view(LevelView& out) const {
     out.stars = starsValue;
     out.referenceAnswer = referenceValue;
     out.explanation = explanationValue;
+    out.complexity = complexityText();
     out.message = messageValue;
     fillPanels(out);
 }
@@ -162,6 +163,24 @@ bool MissionBase::validateResult(std::string& message) {
 }
 
 std::string MissionBase::explanationText() const {
+    return "";
+}
+
+std::string MissionBase::hint() {
+    if (statusValue != MissionStatus::PLAYING) {
+        return "Mission already finished";
+    }
+    addMistake();
+    const std::string text = hintText();
+    setMessage(text);
+    return text;
+}
+
+std::string MissionBase::hintText() const {
+    return "Step to see the next model move";
+}
+
+std::string MissionBase::complexityText() const {
     return "";
 }
 

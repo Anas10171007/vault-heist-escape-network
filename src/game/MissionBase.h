@@ -24,6 +24,7 @@ public:
     void run() override;
     void restart() override;
     int status() const override;
+    std::string hint() override;
     void view(LevelView& out) const override;
 
     void onVertexClick(int v) override;
@@ -36,6 +37,8 @@ protected:
     virtual void fillPanels(LevelView& out) const;
     virtual bool validateResult(std::string& message);
     virtual std::string explanationText() const;
+    virtual std::string hintText() const;
+    virtual std::string complexityText() const;
 
     Trace& trace();
     void setVertexState(int v, int state);

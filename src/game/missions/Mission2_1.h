@@ -20,6 +20,8 @@ protected:
     void fillPanels(LevelView& out) const override;
     bool validateResult(std::string& message) override;
     std::string explanationText() const override;
+    std::string hintText() const override;
+    std::string complexityText() const override;
 
 private:
     void computePathEdges();

@@ -605,6 +605,40 @@ bool Mission2_2::validateResult(std::string& message) {
     return true;
 }
 
+std::string Mission2_2::hintText() const {
+    if (stageIndex() == 0) {
+        if (phase == 0) {
+            for (int e = 0; e < graph().edgeCount(); ++e) {
+                int from = -1;
+                int to = -1;
+                int candidate = 0;
+                if (relaxable(e, from, to, candidate)) {
+                    return "Click edge " + edgeName(e);
+                }
+            }
+            return "Choose Next pass";
+        }
+        for (int i = 0; i < expectedPathCount && i < Limits::MAX_E; ++i) {
+            const int e = pathEdges[i];
+            if (e >= 0 && e < graph().edgeCount() && !clickedPath[e]) {
+                return "Click path edge " + edgeName(e);
+            }
+        }
+        return "Route complete";
+    }
+    if (phase == 0) {
+        return "Choose Reachable";
+    }
+    if (witnessCount > 0) {
+        return "Click " + graph().vertex(witness[0]).label;
+    }
+    return "Cycle identified";
+}
+
+std::string Mission2_2::complexityText() const {
+    return "O(VE) adjacency lists";
+}
+
 std::string Mission2_2::explanationText() const {
     return "Bellman Ford relaxes every edge V minus 1 times. A later relaxation means a negative cycle is reachable";
 }

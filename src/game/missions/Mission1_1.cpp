@@ -236,6 +236,27 @@ bool Mission1_1::validateResult(std::string& message) {
     return true;
 }
 
+std::string Mission1_1::hintText() const {
+    if (question == 0 || question == 3) {
+        const int answer = question == 0 ? degreeAnswer() : edgeAnswer();
+        return "Choose option " + std::to_string(numericCorrectIndex(answer));
+    }
+    if (question == 1) {
+        return "Click " + vertexLabel(neighbourAnswer());
+    }
+    if (question == 2) {
+        int a = 0;
+        int b = 0;
+        streetPair(a, b);
+        return edgeBetween(a, b) ? "Choose option 0" : "Choose option 1";
+    }
+    return "Click the correct answer";
+}
+
+std::string Mission1_1::complexityText() const {
+    return "O(V + E) adjacency lists";
+}
+
 std::string Mission1_1::explanationText() const {
     return "Degree counts the streets at a district. The adjacency list, the matrix and the edge list describe the same graph.";
 }

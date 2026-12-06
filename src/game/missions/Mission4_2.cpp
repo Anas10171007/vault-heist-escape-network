@@ -366,6 +366,28 @@ bool Mission4_2::validateResult(std::string& message) {
     return true;
 }
 
+std::string Mission4_2::hintText() const {
+    if (stageIndex() == 1) {
+        if (conflictEdge < 0) {
+            return "Click the conflicting edge";
+        }
+        return "Choose Not bipartite";
+    }
+    for (int pass = 1; pass >= 0; --pass) {
+        for (int v = 0; v < graph().vertexCount(); ++v) {
+            if (reference.color[v] == pass && group[v] != pass) {
+                return "Click " + graph().vertex(v).label +
+                       (pass == 0 ? " for group A" : " for group B");
+            }
+        }
+    }
+    return "Assignment complete";
+}
+
+std::string Mission4_2::complexityText() const {
+    return "O(V + E) adjacency lists";
+}
+
 std::string Mission4_2::explanationText() const {
     return "Bipartite colours split every edge across two groups. An odd cycle forces one edge to join equal groups";
 }

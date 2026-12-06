@@ -60,6 +60,7 @@ struct LevelView {
     int stars;
     std::string referenceAnswer;
     std::string explanation;
+    std::string complexity;
     std::string title;
     std::string objective;
     void clear();
@@ -76,4 +77,7 @@ public:
     virtual void restart() = 0;
     virtual void view(LevelView& out) const = 0;
     virtual int status() const = 0;
+    virtual std::string hint() {
+        return "Step to see the next model move";
+    }
 };

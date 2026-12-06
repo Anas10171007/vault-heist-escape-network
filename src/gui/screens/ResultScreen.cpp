@@ -544,6 +544,11 @@ void ResultScreen::draw(sf::RenderWindow& window, const GameState& state) {
                     rowX, rowY, Theme::ACCENT_TEAL, Theme::TEXT, bodySize);
             rowY += Theme::RESULT_ROW_STEP;
         }
+        if (!result.complexity.empty() && rowY < cy + ch - pad) {
+            drawRow(window, font, "COST ", result.complexity.c_str(), rowX,
+                    rowY, Theme::ACCENT_TEAL, Theme::DIM_TEXT, bodySize);
+            rowY += Theme::RESULT_ROW_STEP;
+        }
         if (!result.explanation.empty() && rowY < cy + ch - pad) {
             const int insetX = cx + pad;
             const int insetW = cw - pad * 2;

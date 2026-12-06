@@ -313,6 +313,25 @@ bool Mission2_1::validateResult(std::string& message) {
     return true;
 }
 
+std::string Mission2_1::hintText() const {
+    if (phase == 0) {
+        const int v = nextGuidedVertex();
+        if (v >= 0) {
+            return "Click " + graph().vertex(v).label;
+        }
+        return "Click the shortest path edges";
+    }
+    const int e = nextGuidedEdge();
+    if (e >= 0) {
+        return "Click edge " + edgeName(e);
+    }
+    return "Route complete";
+}
+
+std::string Mission2_1::complexityText() const {
+    return "O((V + E) log V) binary heap";
+}
+
 std::string Mission2_1::explanationText() const {
     return "Dijkstra settles the cheapest tentative vertex and relaxes its edges. Following parents from the target gives the shortest path";
 }

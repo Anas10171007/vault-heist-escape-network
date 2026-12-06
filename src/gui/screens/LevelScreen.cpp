@@ -32,6 +32,7 @@ struct ButtonLayout {
     Button menu;
     Button minus;
     Button plus;
+    Button hint;
     Button choices[LevelView::MAX_CHOICES];
     int choiceCount;
     Button retry;
@@ -261,6 +262,7 @@ static void buildLayout(const LevelView& view, int backTarget, ButtonLayout& out
               backTarget == ScreenId::QUIT ? "Exit" : "Menu", true);
     setButton(out.minus, 400, 660, 32, 32, "-", true);
     setButton(out.plus, 552, 660, 32, 32, "+", true);
+    setButton(out.hint, 40, 606, 100, 30, "Hint", true);
     out.choiceCount = view.choiceCount;
     if (out.choiceCount > LevelView::MAX_CHOICES) {
         out.choiceCount = LevelView::MAX_CHOICES;
@@ -344,6 +346,10 @@ void LevelScreen::handleEvent(const sf::Event& event, GameState& state) {
             controller->faster();
         } else if (key->code == sf::Keyboard::Key::Down) {
             controller->slower();
+        } else if (key->code == sf::Keyboard::Key::H && missionPtr != nullptr) {
+            controller->pause();
+            missionPtr->hint();
+            refreshView();
         }
         return;
     }
@@ -390,6 +396,14 @@ void LevelScreen::handleEvent(const sf::Event& event, GameState& state) {
         }
         if (hit(layout.plus, mouseX, mouseY)) {
             controller->faster();
+            return;
+        }
+        if (hit(layout.hint, mouseX, mouseY)) {
+            controller->pause();
+            if (missionPtr != nullptr) {
+                missionPtr->hint();
+            }
+            refreshView();
             return;
         }
         for (int i = 0; i < layout.choiceCount; ++i) {
@@ -654,6 +668,7 @@ void LevelScreen::drawBottom(sf::RenderWindow& window,
     drawButton(window, *fontPtr, layout.minus,
                hit(layout.minus, mouseX, mouseY));
     drawButton(window, *fontPtr, layout.plus, hit(layout.plus, mouseX, mouseY));
+    drawButton(window, *fontPtr, layout.hint, hit(layout.hint, mouseX, mouseY));
     drawText(window, *fontPtr, "SPEED " + speedText(controller->speed()),
              Theme::MIN_READ_SIZE, 440, 668, Theme::TEXT);
     for (int i = 0; i < layout.choiceCount; ++i) {

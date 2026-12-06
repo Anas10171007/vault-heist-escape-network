@@ -355,6 +355,21 @@ bool Mission4_1::validateResult(std::string& message) {
     return true;
 }
 
+std::string Mission4_1::hintText() const {
+    if (phase == 1) {
+        return "Choose Impossible";
+    }
+    const int v = nextZeroVertex();
+    if (v >= 0) {
+        return "Click " + graph().vertex(v).label;
+    }
+    return "No vertex has in-degree 0";
+}
+
+std::string Mission4_1::complexityText() const {
+    return "O(V + E) adjacency lists";
+}
+
 std::string Mission4_1::explanationText() const {
     return "Kahn places vertices with in-degree 0. If none remain before all are placed, the graph has a directed cycle";
 }

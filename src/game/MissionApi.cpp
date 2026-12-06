@@ -26,6 +26,7 @@ void LevelView::clear() {
     stars = 0;
     referenceAnswer = "";
     explanation = "";
+    complexity = "";
     title = "";
     objective = "";
 }

@@ -309,6 +309,28 @@ bool Mission1_2::validateResult(std::string& message) {
     return true;
 }
 
+std::string Mission1_2::hintText() const {
+    const int stage = stageIndex();
+    if (stage == 0 && cursor < bfsResult.orderCount) {
+        return "Click " + graph().vertex(bfsResult.order[cursor]).label;
+    }
+    if (stage == 1 && cursor < dfsResult.orderCount) {
+        return "Click " + graph().vertex(dfsResult.order[cursor]).label;
+    }
+    if (stage == 2) {
+        const int start = compResult.count - 2 > 1 ? compResult.count - 2 : 1;
+        return "Choose option " + std::to_string(compResult.count - start);
+    }
+    if (stage == 3 && cycleResult.witnessEdge >= 0) {
+        return "Click edge " + edgeName(cycleResult.witnessEdge);
+    }
+    return "Step to see the next model move";
+}
+
+std::string Mission1_2::complexityText() const {
+    return "O(V + E) adjacency lists";
+}
+
 std::string Mission1_2::explanationText() const {
     return "BFS uses a queue and DFS uses a stack. Components group reachable vertices. A cycle closes when an edge reaches a seen vertex";
 }
