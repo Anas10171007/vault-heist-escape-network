@@ -217,13 +217,9 @@ void Mission5_1::tryAdvance() {
 }
 
 void Mission5_1::fillChoices(LevelView& out) const {
+    // Auto-advances when all bridges / cut vertices are marked; no extra button.
     out.choiceCount = 0;
-    if (status() != MissionStatus::PLAYING) {
-        return;
-    }
-    out.choiceCount = 1;
-    out.choices[0].text = "Check";
-    out.choices[0].enabled = true;
+    (void)out;
 }
 
 void Mission5_1::fillPanels(LevelView& out) const {

@@ -558,7 +558,16 @@ static void runM42Tests(TestRunner& runner) {
     runner.checkInt(suite, "questionHighlight", "prompt", 1,
                     initial.sections[3].highlightLine);
 
+    // A in A, C in B: 1st click on B soft-blocks A, 2nd click B also conflicts.
     mission->onVertexClick(0);
+    mission->onVertexClick(2);
+    mission->onVertexClick(2);
+    mission->onVertexClick(1);
+    LevelView soft;
+    mission->view(soft);
+    runner.checkInt(suite, "softMistakes", "none yet", 0, soft.mistakes);
+    runner.checkStr(suite, "softGroupB", "still none", "B: none",
+                    soft.sections[0].lines[1].c_str());
     mission->onVertexClick(1);
     LevelView wrong;
     mission->view(wrong);
@@ -643,10 +652,16 @@ static void runM42Tests(TestRunner& runner) {
     delete clean;
 
     MissionBase* failed = MissionFactory::create(4, 2, message);
+    // Burn the budget on wrong stage-2 edges after a clean colouring.
+    for (int i = 0; i < 3; ++i) {
+        failed->onVertexClick(bVertices[i]);
+        failed->onVertexClick(bVertices[i]);
+    }
+    for (int i = 0; i < 3; ++i) {
+        failed->onVertexClick(aVertices[i]);
+    }
     for (int i = 0; i < 4; ++i) {
-        failed->onVertexClick(0);
-        failed->onVertexClick(1);
-        failed->onVertexClick(1);
+        failed->onEdgeClick(0);
     }
     LevelView failedView;
     failed->view(failedView);
@@ -685,6 +700,47 @@ static void runM42Tests(TestRunner& runner) {
     runner.checkInt(suite, "runMistakes", "none", 0, ranView.mistakes);
     delete stepped;
     delete ran;
+
+    // Partial group-A colouring then Run must not fail (old cycle Step did).
+    MissionBase* partial = MissionFactory::create(4, 2, message);
+    partial->onVertexClick(0);
+    partial->onVertexClick(2);
+    partial->onVertexClick(4);
+    LevelView mid;
+    partial->view(mid);
+    runner.checkInt(suite, "partialMistakes", "none", 0, mid.mistakes);
+    runner.checkStr(suite, "partialGroupA", "A", "A: A",
+                    mid.sections[0].lines[0].c_str());
+    runner.checkStr(suite, "partialGroupC", "A", "C: A",
+                    mid.sections[0].lines[2].c_str());
+    partial->run();
+    LevelView partialDone;
+    partial->view(partialDone);
+    runner.checkInt(suite, "partialRunStatus", "success",
+                    MissionStatus::SUCCESS, partialDone.status);
+    runner.checkInt(suite, "partialRunMistakes", "none", 0,
+                    partialDone.mistakes);
+    runner.checkInt(suite, "partialRunStars", "three", 3, partialDone.stars);
+    delete partial;
+
+    // After A-side is coloured: 1st click blocks A, 2nd click lands on B.
+    MissionBase* twoClick = MissionFactory::create(4, 2, message);
+    twoClick->onVertexClick(0);
+    twoClick->onVertexClick(2);
+    twoClick->onVertexClick(4);
+    twoClick->onVertexClick(1);
+    LevelView oneClick;
+    twoClick->view(oneClick);
+    runner.checkInt(suite, "oneClickMistakes", "none", 0, oneClick.mistakes);
+    runner.checkStr(suite, "oneClickGroupB", "still none", "B: none",
+                    oneClick.sections[0].lines[1].c_str());
+    twoClick->onVertexClick(1);
+    LevelView twoClickView;
+    twoClick->view(twoClickView);
+    runner.checkInt(suite, "twoClickMistakes", "none", 0, twoClickView.mistakes);
+    runner.checkStr(suite, "twoClickGroupB", "B", "B: B",
+                    twoClickView.sections[0].lines[1].c_str());
+    delete twoClick;
 
     LevelDef def;
     LevelManager::load(4, 2, def, message);

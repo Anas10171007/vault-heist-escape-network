@@ -328,6 +328,19 @@ static void run2_1Tests(TestRunner& runner) {
     delete swapped;
 
     MissionBase* stepped = MissionFactory::create(2, 1, message);
+    // Six settles put us in path phase; next Step must take A-C (not E-F).
+    for (int i = 0; i < 6; ++i) {
+        stepped->step();
+    }
+    LevelView beforePath;
+    stepped->view(beforePath);
+    runner.checkStr("mission21", "stepPathPhase", "q2", "Q 2 of 2",
+                    beforePath.sections[3].lines[0].c_str());
+    stepped->step();
+    LevelView firstPath;
+    stepped->view(firstPath);
+    runner.checkStr("mission21", "stepPathForward", "A-C first", "A-C",
+                    firstPath.sections[2].lines[0].c_str());
     stepAll(stepped);
     MissionBase* ran = MissionFactory::create(2, 1, message);
     ran->run();
@@ -343,6 +356,12 @@ static void run2_1Tests(TestRunner& runner) {
                     ranView.heat);
     runner.checkInt("mission21", "runStepMistakes", "same",
                     steppedView.mistakes, ranView.mistakes);
+    runner.checkStr("mission21", "stepPathOrder0", "A-C", "A-C",
+                    steppedView.sections[2].lines[0].c_str());
+    runner.checkStr("mission21", "stepPathOrder1", "C-F", "C-F",
+                    steppedView.sections[2].lines[1].c_str());
+    runner.checkStr("mission21", "stepPathOrder2", "E-F", "E-F",
+                    steppedView.sections[2].lines[2].c_str());
     delete stepped;
     delete ran;
 

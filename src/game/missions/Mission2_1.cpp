@@ -78,7 +78,7 @@ void Mission2_1::step() {
         const int v = nextGuidedVertex();
         if (v < 0) {
             phase = 1;
-            setMessage("Click the shortest path edges");
+            setMessage("Click the shortest path edges from A to E");
             return;
         }
         settleVertex(v);
@@ -132,6 +132,7 @@ void Mission2_1::buildStage(int stage) {
 }
 
 void Mission2_1::computePathEdges() {
+    // Parents walk target -> source; reverse so Step/Run follow A -> ... -> E.
     int v = targetVertex;
     for (int guard = 0;
          guard < Limits::MAX_V && v >= 0 && v < graph().vertexCount();
@@ -144,6 +145,12 @@ void Mission2_1::computePathEdges() {
         pathEdges[pathCount] = e;
         ++pathCount;
         v = reference.parent[v];
+    }
+    for (int i = 0; i < pathCount / 2; ++i) {
+        const int other = pathCount - 1 - i;
+        const int swap = pathEdges[i];
+        pathEdges[i] = pathEdges[other];
+        pathEdges[other] = swap;
     }
 }
 
@@ -214,7 +221,7 @@ void Mission2_1::settleVertex(int v) {
     setMessage("Settled " + graph().vertex(v).label);
     if (allSettled()) {
         phase = 1;
-        setMessage("Click the shortest path edges");
+        setMessage("Click the shortest path edges from A to E");
     }
 }
 

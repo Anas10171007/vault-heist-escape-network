@@ -74,7 +74,7 @@
           "expected": {"value": 5, "text": "5", "list": [0, 2, 5, 7]}
         },
         {
-          "prompt": "Is a negative cycle reachable, and which vertices lie on it",
+          "prompt": "If cycle reachable, click a cycle vertex",
           "source": 0,
           "graph": {
             "vertices": [

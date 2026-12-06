@@ -887,7 +887,7 @@
 | mission21 | afterBFrontier | relaxed seven | 2 | 2 | PASS |
 | mission21 | afterCFrontier | relaxed nine | 2 | 2 | PASS |
 | mission21 | afterFFrontier | relaxed fourteen | 2 | 2 | PASS |
-| mission21 | afterADistA | settled | A: 0* | A: 0* | PASS |
+| mission21 | afterADistA | settled | A: 0V | A: 0V | PASS |
 | mission21 | afterADistB | seven | B: 7 | B: 7 | PASS |
 | mission21 | afterADistC | nine | C: 9 | C: 9 | PASS |
 | mission21 | afterADistF | fourteen | F: 14 | F: 14 | PASS |
@@ -933,10 +933,15 @@
 | mission21 | swappedOrderStatus | E before D | 1 | 1 | PASS |
 | mission21 | swappedOrderStars | no mistakes | 3 | 3 | PASS |
 | mission21 | swappedOrderHeat | path heat | 20 | 20 | PASS |
+| mission21 | stepPathPhase | q2 | Q 2 of 2 | Q 2 of 2 | PASS |
+| mission21 | stepPathForward | A-C first | A-C | A-C | PASS |
 | mission21 | runStepStatus | same | 1 | 1 | PASS |
 | mission21 | runStepStars | same | 3 | 3 | PASS |
 | mission21 | runStepHeat | same | 20 | 20 | PASS |
 | mission21 | runStepMistakes | same | 0 | 0 | PASS |
+| mission21 | stepPathOrder0 | A-C | A-C | A-C | PASS |
+| mission21 | stepPathOrder1 | C-F | C-F | C-F | PASS |
+| mission21 | stepPathOrder2 | E-F | E-F | E-F | PASS |
 | mission21 | loadLevel | 2.1 | true | true | PASS |
 | mission21 | badReference | expected 99 | false | false | PASS |
 | mission21 | badReferenceMessage | reference mismatch | true | true | PASS |
@@ -964,7 +969,7 @@
 | mission12 | canvasBounds | x 40..820 y 120..640 | true | true | PASS |
 | mission12 | bfsFiveStage | still stage one | 0 | 0 | PASS |
 | mission12 | bfsFiveMistakes | correct | 0 | 0 | PASS |
-| mission12 | bfsFiveQueue | five settled | E* | E* | PASS |
+| mission12 | bfsFiveQueue | five settled | EV | EV | PASS |
 | mission12 | bfsAdvance | stage two | 1 | 1 | PASS |
 | mission12 | stackTitle | stage two | STACK | STACK | PASS |
 | mission12 | stage2Question | second | Q 2 of 4 | Q 2 of 4 | PASS |
@@ -1177,6 +1182,8 @@
 | mission42 | groupA | text tag | A: none | A: none | PASS |
 | mission42 | conflictNone | no conflict | none | none | PASS |
 | mission42 | questionHighlight | prompt | 1 | 1 | PASS |
+| mission42 | softMistakes | none yet | 0 | 0 | PASS |
+| mission42 | softGroupB | still none | B: none | B: none | PASS |
 | mission42 | wrongMistakes | same group edge | 1 | 1 | PASS |
 | mission42 | wrongMessage | retry | Wrong: same group edge | Wrong: same group edge | PASS |
 | mission42 | wrongGroupB | reverted | B: none | B: none | PASS |
@@ -1209,6 +1216,16 @@
 | mission42 | stepMistakes | none | 0 | 0 | PASS |
 | mission42 | runSuccess | guided run succeeds | 1 | 1 | PASS |
 | mission42 | runMistakes | none | 0 | 0 | PASS |
+| mission42 | partialMistakes | none | 0 | 0 | PASS |
+| mission42 | partialGroupA | A | A: A | A: A | PASS |
+| mission42 | partialGroupC | A | C: A | C: A | PASS |
+| mission42 | partialRunStatus | success | 1 | 1 | PASS |
+| mission42 | partialRunMistakes | none | 0 | 0 | PASS |
+| mission42 | partialRunStars | three | 3 | 3 | PASS |
+| mission42 | oneClickMistakes | none | 0 | 0 | PASS |
+| mission42 | oneClickGroupB | still none | B: none | B: none | PASS |
+| mission42 | twoClickMistakes | none | 0 | 0 | PASS |
+| mission42 | twoClickGroupB | B | B: B | B: B | PASS |
 | mission42 | badReference | expected 99 | false | false | PASS |
 | mission42 | badReferenceMessage | reference mismatch | true | true | PASS |
 | mission42 | badList | mutated odd cycle | false | false | PASS |
@@ -1852,8 +1869,114 @@
 | random | shortestPaths | seed 200 paths | true | true | PASS |
 | random | mstTopo | seed 200 mst+topo | true | true | PASS |
 | random | bipartiteComponents | seed 200 bipartite+components | true | true | PASS |
+| auditEdge | bfsEmptyError | V=0 source=0 | 1 | 1 | PASS |
+| auditEdge | bfsEmptyOrder | V=0 | 0 | 0 | PASS |
+| auditEdge | bfsEmptyDist | V=0 | -1 | -1 | PASS |
+| auditEdge | bfsIgnoresWeight | weights -5,1,1 | 0 | 0 | PASS |
+| auditEdge | bfsWeightOrder1 | hand order | 1 | 1 | PASS |
+| auditEdge | bfsWeightOrder2 | hand order | 2 | 2 | PASS |
+| auditEdge | bfsWeightDist | one edge per layer | 1 | 1 | PASS |
+| auditEdge | bfsWeightParentEdge | first edge | 0 | 0 | PASS |
+| auditEdge | bfsParallelDist | parallel first parent | 1 | 1 | PASS |
+| auditEdge | bfsParallelEdge | parent edge id | 0 | 0 | PASS |
+| auditEdge | dfsEmptyIter | V=0 | 1 | 1 | PASS |
+| auditEdge | dfsEmptyRec | V=0 | 1 | 1 | PASS |
+| auditEdge | dfsDisconnectedCount | component of 3 | 3 | 3 | PASS |
+| auditEdge | dfsDisconnectedFar | isolated | -1 | -1 | PASS |
+| auditEdge | dfsSameOrder | iterative recursive | 1 | 1 | PASS |
+| auditEdge | dfsDirectedOrder | source 1 only | 1 | 1 | PASS |
+| auditEdge | dfsDirectedUnreachable | no reverse arc | -1 | -1 | PASS |
+| auditEdge | dfsDirectedSame | iterative recursive | 1 | 1 | PASS |
+| auditEdge | componentsEmptyError | V=0 | 0 | 0 | PASS |
+| auditEdge | componentsEmptyCount | V=0 | 0 | 0 | PASS |
+| auditEdge | componentsEmptyComp | V=0 | -1 | -1 | PASS |
+| auditEdge | componentsSingleCount | V=1 | 1 | 1 | PASS |
+| auditEdge | componentsSingleId | V=1 | 0 | 0 | PASS |
+| auditEdge | componentsParallelCount | parallel plus isolate | 2 | 2 | PASS |
+| auditEdge | componentsParallelComp | isolate id | 1 | 1 | PASS |
+| auditEdge | cycleEmpty | V=0 | 0 | 0 | PASS |
+| auditEdge | cycleEmptyWitness | V=0 | -1 | -1 | PASS |
+| auditEdge | cycleSingle | V=1 | 0 | 0 | PASS |
+| auditEdge | cycleDisconnected | triangle plus isolate | 1 | 1 | PASS |
+| auditEdge | cycleDisconnectedWitness | closing edge | 2 | 2 | PASS |
+| auditEdge | dijkstraEmptyError | V=0 | 1 | 1 | PASS |
+| auditEdge | dijkstraEmptyDist | V=0 | 1000000000 | 1000000000 | PASS |
+| auditEdge | dijkstraEmptyTrace | V=0 | 0 | 0 | PASS |
+| auditEdge | dijkstraUnreachableNegative | negative elsewhere | 2 | 2 | PASS |
+| auditEdge | dijkstraNoRelaxAfterError | trace empty | 0 | 0 | PASS |
+| auditEdge | dijkstraParallelDist | cheapest arc | 2 | 2 | PASS |
+| auditEdge | dijkstraParallelEdge | second edge | 1 | 1 | PASS |
+| auditEdge | dijkstraParallelSettled | two vertices | 2 | 2 | PASS |
+| auditEdge | bfEmptyError | V=0 | 1 | 1 | PASS |
+| auditEdge | bfSingleError | V=1 | 0 | 0 | PASS |
+| auditEdge | bfSingleDist | source | 0 | 0 | PASS |
+| auditEdge | bfSingleCycle | no edges | 0 | 0 | PASS |
+| auditEdge | bfSinglePath | path length | 1 | 1 | PASS |
+| auditEdge | bfSinglePathVertex | source | 0 | 0 | PASS |
+| auditEdge | bfUndirectedNegative | two-way relaxation | 1 | 1 | PASS |
+| auditEdge | bfUndirectedVertex | vertex on cycle | 1 | 1 | PASS |
+| auditEdge | kahnEmptyError | V=0 | 0 | 0 | PASS |
+| auditEdge | kahnEmptyOrder | V=0 | 0 | 0 | PASS |
+| auditEdge | kahnEmptyCycle | V=0 | 0 | 0 | PASS |
+| auditEdge | kahnEmptyLeft | V=0 | 0 | 0 | PASS |
+| auditEdge | kahnSingleOrder | V=1 | 1 | 1 | PASS |
+| auditEdge | kahnSingleVertex | V=1 | 0 | 0 | PASS |
+| auditEdge | kahnIsolatedCount | isolated vertex | 3 | 3 | PASS |
+| auditEdge | kahnIsolatedOrder1 | first | 0 | 0 | PASS |
+| auditEdge | kahnIsolatedOrder2 | isolated second | 2 | 2 | PASS |
+| auditEdge | kahnIsolatedOrder3 | last | 1 | 1 | PASS |
+| auditEdge | bipEmptyError | V=0 | 0 | 0 | PASS |
+| auditEdge | bipEmptyFlag | V=0 | 1 | 1 | PASS |
+| auditEdge | bipEmptyConflict | V=0 | -1 | -1 | PASS |
+| auditEdge | bipEmptyOdd | V=0 | 0 | 0 | PASS |
+| auditEdge | bipSingleColor | V=1 | 0 | 0 | PASS |
+| auditEdge | bipSingleFlag | V=1 | 1 | 1 | PASS |
+| auditEdge | bipFiveFlag | 5-cycle | 0 | 0 | PASS |
+| auditEdge | bipFiveConflict | 5-cycle | 1 | 1 | PASS |
+| auditEdge | bipFiveOddLen | 5-cycle | 5 | 5 | PASS |
+| auditEdge | kruskalEmptyError | V=0 | 0 | 0 | PASS |
+| auditEdge | kruskalEmptyEdges | V=0 | 0 | 0 | PASS |
+| auditEdge | kruskalEmptyTotal | V=0 | 0 | 0 | PASS |
+| auditEdge | kruskalEmptyConnected | V=0 | 0 | 0 | PASS |
+| auditEdge | kruskalNegativeTotal | -5+2 | -3 | -3 | PASS |
+| auditEdge | kruskalNegativeEdges | two chords | 2 | 2 | PASS |
+| auditEdge | kruskalNegativeConnected | tree | 1 | 1 | PASS |
+| auditEdge | kruskalParallelTotal | cheapest arc | 2 | 2 | PASS |
+| auditEdge | kruskalParallelEdge | second edge | 1 | 1 | PASS |
+| auditEdge | primEmptyError | V=0 start=0 | 1 | 1 | PASS |
+| auditEdge | primNegativeTotal | -5+2 | -3 | -3 | PASS |
+| auditEdge | primNegativeEdges | two chords | 2 | 2 | PASS |
+| auditEdge | primParallelTotal | cheapest arc | 2 | 2 | PASS |
+| auditEdge | primParallelEdge | second edge | 1 | 1 | PASS |
+| auditEdge | bridgesEmptyCount | V=0 | 0 | 0 | PASS |
+| auditEdge | bridgesEmptyArtic | V=0 | 0 | 0 | PASS |
+| auditEdge | bridgesSingleDisc | V=1 | 0 | 0 | PASS |
+| auditEdge | bridgesSingleLow | V=1 | 0 | 0 | PASS |
+| auditEdge | bridgesBothCount | path plus triangle | 2 | 2 | PASS |
+| auditEdge | bridgesBothFirst | edge 0 | 0 | 0 | PASS |
+| auditEdge | bridgesBothArtic | middle of path | 1 | 1 | PASS |
+| auditEdge | flowEmptyError | V=0 | 1 | 1 | PASS |
+| auditEdge | flowEmptyValue | V=0 | 0 | 0 | PASS |
+| auditEdge | flowEmptyCut | V=0 | 0 | 0 | PASS |
+| auditEdge | flowSingleSame | source=sink | 1 | 1 | PASS |
+| auditEdge | flowParallelValue | 2+2 into cap4 | 4 | 4 | PASS |
+| auditEdge | flowParallelArc0 | first arc | 2 | 2 | PASS |
+| auditEdge | flowParallelArc1 | second arc | 2 | 2 | PASS |
+| auditEdge | flowParallelArc2 | sink arc | 4 | 4 | PASS |
+| auditEdge | flowParallelCut | min cut size | 1 | 1 | PASS |
 | missionB | factory31 | 3.1 | true | true | PASS |
 | missionB | factory31Msg | 3.1 | ok | ok | PASS |
+| missionB | start31Choices | Accept/Reject | 2 | 2 | PASS |
+| missionB | start31Accept | Accept | Accept | Accept | PASS |
+| missionB | start31Reject | Reject | Reject | Reject | PASS |
+| missionB | start31Current | A-C | 1 | 1 | PASS |
+| missionB | start31Order0 | first | e1 A-C w1 > | e1 A-C w1 > | PASS |
+| missionB | wrong31Mistakes | one | 1 | 1 | PASS |
+| missionB | wrong31StillCurrent | still A-C | 1 | 1 | PASS |
+| missionB | hand31Status | success | 1 | 1 | PASS |
+| missionB | hand31Stars | three | 3 | 3 | PASS |
+| missionB | hand31Mistakes | none | 0 | 0 | PASS |
+| missionB | hand31ChosenWeight | 11 | weight 11 | weight 11 | PASS |
 | missionB | run31Status | success | 1 | 1 | PASS |
 | missionB | run31Stars | three | 3 | 3 | PASS |
 | missionB | factory32 | 3.2 | true | true | PASS |
@@ -1865,40 +1988,20 @@
 | missionB | factory52 | 5.2 | true | true | PASS |
 | missionB | run52Status | success | 1 | 1 | PASS |
 | missionB | run52Stars | three | 3 | 3 | PASS |
-| animation | defaultSpeed | 2 | true | true | PASS |
-| animation | defaultPaused | false | false | false | PASS |
-| animation | pausedSteps | none | 0 | 0 | PASS |
-| animation | playingAfterPlay | true | true | true | PASS |
-| animation | twoSteps | two | 2 | 2 | PASS |
-| animation | carryFirst | none | 0 | 0 | PASS |
-| animation | carrySecond | one | 1 | 1 | PASS |
-| animation | speedEight | 8 | true | true | PASS |
-| animation | eightSteps | eight | 8 | 8 | PASS |
-| animation | finishSteps | three | 3 | 3 | PASS |
-| animation | finishPaused | false | false | false | PASS |
-| animation | stepOncePaused | one | 1 | 1 | PASS |
-| animation | stepOnceStillPaused | false | false | false | PASS |
-| animation | stepOnceAfterFinish | one | 1 | 1 | PASS |
-| animation | stepOnceAfterFinishStatus | success | true | true | PASS |
-| animation | restartCount | one | 1 | 1 | PASS |
-| animation | restartPaused | false | false | false | PASS |
-| animation | restartSteps | none | 0 | 0 | PASS |
-| animation | restartStatus | playing | true | true | PASS |
-| animation | fasterFour | 4 | true | true | PASS |
-| animation | fasterEight | 8 | true | true | PASS |
-| animation | fasterClamped | 8 | true | true | PASS |
-| animation | slowerFour | 4 | true | true | PASS |
-| animation | slowerTwo | 2 | true | true | PASS |
-| animation | slowerOne | 1 | true | true | PASS |
-| animation | slowerHalf | 0.5 | true | true | PASS |
-| animation | slowerClamped | 0.5 | true | true | PASS |
-| animation | toggleOn | true | true | true | PASS |
-| animation | toggleOff | false | false | false | PASS |
-| animation | nullSafe | false | false | false | PASS |
-| animation | nullSpeed | 2 | true | true | PASS |
-| animation | equivalenceSteps | five | 5 | 5 | PASS |
-| animation | equivalencePlayedSteps | five | 5 | 5 | PASS |
-| animation | equivalenceStatus | success | true | true | PASS |
-| animation | equivalencePlaying | false | false | false | PASS |
+| runAudit | create | 1.1 | true | true | PASS |
+| runAudit | status | 1.1 | 1 | 1 | PASS |
+| runAudit | mistakes | 1.1 | 0 | 0 | PASS |
+| runAudit | stars | 1.1 | 3 | 3 | PASS |
+| runAudit | create | 1.2 | true | true | PASS |
+| runAudit | status | 1.2 | 1 | 1 | PASS |
+| runAudit | mistakes | 1.2 | 0 | 0 | PASS |
+| runAudit | stars | 1.2 | 3 | 3 | PASS |
+| runAudit | create | 2.1 | true | true | PASS |
+| runAudit | status | 2.1 | 1 | 1 | PASS |
+| runAudit | mistakes | 2.1 | 0 | 0 | PASS |
+| runAudit | stars | 2.1 | 3 | 3 | PASS |
+| runAudit | create | 2.2 | true | true | PASS |
+| runAudit | status | 2.2 | 1 | 1 | PASS |
 
-Total: 1898, Passed: 1898, Failed: 0
+Total: 2000, Passed: 2000, Failed: 0
+Overflow: 61 cases dropped

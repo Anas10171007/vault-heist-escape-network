@@ -255,7 +255,8 @@ static int wrapText(const sf::Font& font, const std::string& text, int size,
     return count;
 }
 
-static void buildLayout(const LevelView& view, int backTarget, ButtonLayout& out) {
+static void buildLayout(const LevelView& view, int backTarget,
+                        const sf::Font& font, ButtonLayout& out) {
     setButton(out.run, 40, 660, 76, 32, "Run", true);
     setButton(out.step, 124, 660, 76, 32, "Step", true);
     setButton(out.restart, 208, 660, 100, 32, "Restart", true);
@@ -268,9 +269,34 @@ static void buildLayout(const LevelView& view, int backTarget, ButtonLayout& out
     if (out.choiceCount > LevelView::MAX_CHOICES) {
         out.choiceCount = LevelView::MAX_CHOICES;
     }
+    // Size choice buttons to their labels so long verdicts do not overlap.
+    const int choiceH = 32;
+    const int padX = 16;
+    const int gap = 12;
+    const int rightLimit = Theme::WINDOW_WIDTH - 16;
+    const int minW = 100;
+    int rowY = 660;
+    int x = 592;
     for (int i = 0; i < LevelView::MAX_CHOICES; ++i) {
-        setButton(out.choices[i], 600 + i * 104, 660, 100, 32,
-                  view.choices[i].text, view.choices[i].enabled);
+        if (i >= out.choiceCount || view.choices[i].text.empty()) {
+            setButton(out.choices[i], 0, 0, 0, 0, "", false);
+            continue;
+        }
+        const int tw = textWidth(font, view.choices[i].text, Theme::MIN_READ_SIZE);
+        int w = tw + padX * 2;
+        if (w < minW) {
+            w = minW;
+        }
+        if (x + w > rightLimit) {
+            rowY = 620;
+            x = 160;
+            if (x + w > rightLimit) {
+                w = rightLimit - x;
+            }
+        }
+        setButton(out.choices[i], x, rowY, w, choiceH, view.choices[i].text,
+                  view.choices[i].enabled);
+        x += w + gap;
     }
     setButton(out.retry, 290, 486, 120, 32, "Retry", true);
     setButton(out.leave, 430, 486, 120, 32, "Leave", true);
@@ -361,7 +387,7 @@ void LevelScreen::handleEvent(const sf::Event& event, GameState& state) {
         mouseX = mouse->position.x;
         mouseY = mouse->position.y;
         ButtonLayout layout;
-        buildLayout(*view, backTarget, layout);
+        buildLayout(*view, backTarget, *fontPtr, layout);
         if (view->status != MissionStatus::PLAYING) {
             if (hit(layout.retry, mouseX, mouseY)) {
                 controller->restart();
@@ -597,6 +623,7 @@ void LevelScreen::drawPanel(sf::RenderWindow& window,
     drawBorder(window, 840, 120, 420, 520, Theme::ACCENT_MAGENTA);
     const int left = 848;
     const int width = 404;
+    const int textWidthMax = width - 8;
     const int contentBottom = 628;
     const int barColors[4] = {
         Theme::ACCENT_TEAL, Theme::ACCENT_MAGENTA,
@@ -625,19 +652,7 @@ void LevelScreen::drawPanel(sf::RenderWindow& window,
         if (lineCount > PanelSection::MAX_LINES) {
             lineCount = PanelSection::MAX_LINES;
         }
-        for (int i = 0; i < lineCount; ++i) {
-            if (y + 16 > contentBottom) {
-                full = true;
-                break;
-            }
-            const bool lastLine = i + 1 >= lineCount &&
-                                  s + 1 >= sectionCount;
-            if (!lastLine && y + 36 > contentBottom) {
-                drawText(window, *fontPtr, "...", Theme::MIN_READ_SIZE, left, y,
-                         Theme::DIM_TEXT);
-                full = true;
-                break;
-            }
+        for (int i = 0; i < lineCount && !full; ++i) {
             std::string line = view.sections[s].lines[i];
             const bool highlight = i == view.sections[s].highlightLine;
             if (highlight) {
@@ -645,9 +660,28 @@ void LevelScreen::drawPanel(sf::RenderWindow& window,
             } else {
                 line = "  " + line;
             }
-            drawText(window, *fontPtr, line, Theme::MIN_READ_SIZE, left, y,
-                     highlight ? Theme::TEXT : Theme::DIM_TEXT);
-            y += 20;
+            std::string parts[6];
+            const int partCount =
+                wrapText(*fontPtr, line, Theme::MIN_READ_SIZE, textWidthMax,
+                         parts, 6);
+            for (int p = 0; p < partCount; ++p) {
+                if (y + 16 > contentBottom) {
+                    full = true;
+                    break;
+                }
+                const bool lastPart = (p + 1 >= partCount) &&
+                                      (i + 1 >= lineCount) &&
+                                      (s + 1 >= sectionCount);
+                if (!lastPart && y + 36 > contentBottom) {
+                    drawText(window, *fontPtr, "...", Theme::MIN_READ_SIZE,
+                             left, y, Theme::DIM_TEXT);
+                    full = true;
+                    break;
+                }
+                drawText(window, *fontPtr, parts[p], Theme::MIN_READ_SIZE,
+                         left, y, highlight ? Theme::TEXT : Theme::DIM_TEXT);
+                y += 20;
+            }
         }
         if (!full) {
             y += 6;
@@ -662,7 +696,7 @@ void LevelScreen::drawBottom(sf::RenderWindow& window,
     drawBorder(window, 0, 650, Theme::WINDOW_WIDTH, 70,
                Theme::MAZE_OUTLINE);
     ButtonLayout layout;
-    buildLayout(view, backTarget, layout);
+    buildLayout(view, backTarget, *fontPtr, layout);
     drawButton(window, *fontPtr, layout.run, hit(layout.run, mouseX, mouseY));
     drawButton(window, *fontPtr, layout.step, hit(layout.step, mouseX, mouseY));
     drawButton(window, *fontPtr, layout.restart,
@@ -733,7 +767,7 @@ void LevelScreen::drawOverlay(sf::RenderWindow& window,
                  y + i * 20, Theme::DIM_TEXT);
     }
     ButtonLayout layout;
-    buildLayout(view, backTarget, layout);
+    buildLayout(view, backTarget, *fontPtr, layout);
     drawButton(window, *fontPtr, layout.retry,
                hit(layout.retry, mouseX, mouseY));
     drawButton(window, *fontPtr, layout.leave,

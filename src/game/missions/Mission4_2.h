@@ -32,6 +32,7 @@ private:
     bool conflictsWithGroup(int v, int color) const;
     bool anyConflict() const;
     void clickVertexOnce(int v);
+    void forceAssign(int v, int color);
     void advanceTo(int v, int color);
     void advanceStage();
     void finishStage();
@@ -42,6 +43,7 @@ private:
 
     BipartiteResult reference;
     int group[Limits::MAX_V];
+    int cyclePos[Limits::MAX_V]; // dial: none -> A -> B -> none (advances even on soft reject)
     int assignedCount;
     int conflictEdge;
     int choice;

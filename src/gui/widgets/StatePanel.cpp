@@ -51,6 +51,65 @@ static std::string fitWidth(const sf::Font& font, const std::string& text,
     return kept + dots;
 }
 
+// Word-wrap a logical line into up to maxParts physical rows.
+static int wrapLine(const sf::Font& font, const std::string& text,
+                    unsigned int size, int maxWidth, std::string* parts,
+                    int maxParts) {
+    if (maxParts <= 0) {
+        return 0;
+    }
+    if (text.empty()) {
+        parts[0] = "";
+        return 1;
+    }
+    if (textWidth(font, text, size) <= maxWidth) {
+        parts[0] = text;
+        return 1;
+    }
+    int count = 0;
+    int start = 0;
+    const int length = static_cast<int>(text.size());
+    while (start < length && count < maxParts) {
+        while (start < length && text[static_cast<size_t>(start)] == ' ') {
+            ++start;
+        }
+        if (start >= length) {
+            break;
+        }
+        int end = start;
+        int lastSpace = -1;
+        while (end < length) {
+            const int next = end + 1;
+            const std::string piece =
+                text.substr(static_cast<size_t>(start),
+                            static_cast<size_t>(next - start));
+            if (textWidth(font, piece, size) > maxWidth) {
+                break;
+            }
+            if (text[static_cast<size_t>(end)] == ' ') {
+                lastSpace = end;
+            }
+            end = next;
+        }
+        if (end == start) {
+            // Single token longer than the row: hard-split with fitWidth.
+            parts[count] = fitWidth(font, text.substr(static_cast<size_t>(start)),
+                                    size, maxWidth);
+            ++count;
+            break;
+        }
+        int cut = end;
+        if (end < length && lastSpace > start) {
+            cut = lastSpace;
+        }
+        parts[count] = text.substr(static_cast<size_t>(start),
+                                   static_cast<size_t>(cut - start));
+        ++count;
+        start = cut;
+    }
+    return count;
+}
+
 static void paintText(sf::RenderTarget& target, const sf::Font& font,
                       const std::string& text, unsigned int size,
                       int x, int y, int rgb) {
@@ -166,10 +225,16 @@ void StatePanel::draw(sf::RenderTarget& target, const sf::Font& font,
                 text = std::string(">") + text;
                 rgb = Theme::TEXT;
             }
-            const bool more = (i + 1 < lines) || (s + 1 < shown);
-            if (!drawRow(target, font, text, bodySize, rgb,
-                         innerLeft, cursor, innerBottom, innerWidth, more)) {
-                return;
+            std::string parts[6];
+            const int partCount =
+                wrapLine(font, text, bodySize, innerWidth, parts, 6);
+            for (int p = 0; p < partCount; ++p) {
+                const bool more = (p + 1 < partCount) || (i + 1 < lines) ||
+                                  (s + 1 < shown);
+                if (!drawRow(target, font, parts[p], bodySize, rgb,
+                             innerLeft, cursor, innerBottom, innerWidth, more)) {
+                    return;
+                }
             }
         }
 

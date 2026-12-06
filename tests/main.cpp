@@ -20,6 +20,7 @@ int main(int argc, char** argv) {
     runRandomTests(runner);
     runAuditEdgeTests(runner);
     runMissionBTests(runner);
+    runMissionRunAuditTests(runner);
     runAnimationTests(runner);
     if (argc > 1 && std::strcmp(argv[1], "--prove-fail") == 0) {
         runner.checkInt("demo", "prove-fail", "intentional", 1, 2);

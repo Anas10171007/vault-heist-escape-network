@@ -7,8 +7,12 @@
 #include <string>
 
 Mission4_2::Mission4_2()
-    : reference{}, group{}, assignedCount(0), conflictEdge(-1), choice(-1),
-      totalMistakes(0), phase(0) {
+    : reference{}, group{}, cyclePos{}, assignedCount(0), conflictEdge(-1),
+      choice(-1), totalMistakes(0), phase(0) {
+    for (int v = 0; v < Limits::MAX_V; ++v) {
+        group[v] = -1;
+        cyclePos[v] = -1;
+    }
 }
 
 bool Mission4_2::init(const LevelDef& defIn, std::string& message) {
@@ -102,10 +106,20 @@ void Mission4_2::clickVertexOnce(int v) {
     if (v < 0 || v >= graph().vertexCount()) {
         return;
     }
-    const int previous = group[v];
-    const int next = previous == -1 ? 0 : (previous == 0 ? 1 : -1);
+    // Strict dial: 1st click tries A, 2nd tries B, 3rd clears. The dial always
+    // advances so a blocked A step still lets the next click reach B.
+    const int next = cyclePos[v] == -1 ? 0 : (cyclePos[v] == 0 ? 1 : -1);
+    cyclePos[v] = next;
     if (next >= 0 && conflictsWithGroup(v, next)) {
-        markWrong("Wrong: same group edge");
+        if (next == 0) {
+            setMessage("Group A blocked — click again for B");
+        } else {
+            markWrong("Wrong: same group edge");
+        }
+        return;
+    }
+    const int previous = group[v];
+    if (previous == next) {
         return;
     }
     group[v] = next;
@@ -128,11 +142,47 @@ void Mission4_2::clickVertexOnce(int v) {
     }
 }
 
-void Mission4_2::advanceTo(int v, int color) {
-    for (int guard = 0; guard < 2 && status() == MissionStatus::PLAYING &&
-                        group[v] != color; ++guard) {
-        clickVertexOnce(v);
+void Mission4_2::forceAssign(int v, int color) {
+    if (status() != MissionStatus::PLAYING) {
+        return;
     }
+    if (v < 0 || v >= graph().vertexCount()) {
+        return;
+    }
+    if (color < -1 || color > 1) {
+        return;
+    }
+    if (group[v] == color) {
+        cyclePos[v] = color;
+        return;
+    }
+    const int previous = group[v];
+    group[v] = color;
+    cyclePos[v] = color;
+    if (previous < 0 && color >= 0) {
+        ++assignedCount;
+    } else if (previous >= 0 && color < 0) {
+        --assignedCount;
+    }
+    setVertexState(v, color == 0 ? VisState::FRONTIER
+                                 : (color == 1 ? VisState::VISITED
+                                               : VisState::NORMAL));
+    if (color < 0) {
+        setMessage("Unassigned " + graph().vertex(v).label);
+    } else {
+        setMessage(graph().vertex(v).label +
+                   (color == 0 ? " in group A" : " in group B"));
+    }
+    if (assignedCount == graph().vertexCount() && !anyConflict()) {
+        advanceStage();
+    }
+}
+
+void Mission4_2::advanceTo(int v, int color) {
+    // Step/Run must set the model colour directly. Cycling none->A->B through
+    // clickVertexOnce fails when neighbours are already coloured A: the
+    // intermediate A click is rejected as a conflict and Run burns the budget.
+    forceAssign(v, color);
 }
 
 void Mission4_2::advanceStage() {
@@ -156,13 +206,14 @@ void Mission4_2::buildStage(int stage) {
     Algo::bipartite(graph(), reference, quietTrace);
     for (int v = 0; v < Limits::MAX_V; ++v) {
         group[v] = -1;
+        cyclePos[v] = -1;
     }
     assignedCount = 0;
     conflictEdge = -1;
     choice = -1;
     phase = 0;
     (void)stage;
-    setMessage(stage == 0 ? "Assign every vertex to A or B"
+    setMessage(stage == 0 ? "One click: group A. Two clicks: group B"
                           : "Click the conflicting edge");
 }
 
@@ -337,7 +388,17 @@ void Mission4_2::fillPanels(LevelView& out) const {
     PanelSection& question = out.sections[3];
     question.title = "QUESTION";
     appendLine(question, "Q " + std::to_string(stageIndex() + 1) + " of 2");
-    appendLine(question, out.objective);
+    // Short lines so the panel does not clip the prompt with "...".
+    if (stageIndex() == 0) {
+        appendLine(question, "One click: group A");
+        appendLine(question, "Two clicks: group B");
+    } else if (phase == 0) {
+        appendLine(question, "Click the conflict edge");
+        appendLine(question, "then choose the verdict");
+    } else {
+        appendLine(question, "Choose the verdict");
+        appendLine(question, "Not bipartite if odd cycle");
+    }
     question.highlightLine = 1;
 }
 

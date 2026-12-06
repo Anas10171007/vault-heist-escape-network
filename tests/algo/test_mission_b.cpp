@@ -14,6 +14,44 @@ void runMissionBTests(TestRunner& runner) {
     runner.checkBool("missionB", "factory31", "3.1", true, m31 != nullptr);
     runner.checkStr("missionB", "factory31Msg", "3.1", "ok", message.c_str());
     if (m31 != nullptr) {
+        LevelView start;
+        m31->view(start);
+        runner.checkInt("missionB", "start31Choices", "Accept/Reject", 2,
+                        start.choiceCount);
+        runner.checkStr("missionB", "start31Accept", "Accept", "Accept",
+                        start.choices[0].text.c_str());
+        runner.checkStr("missionB", "start31Reject", "Reject", "Reject",
+                        start.choices[1].text.c_str());
+        // Lightest edge A-C (e1) is current; order is w1,w2,w3,w4,w5,w8.
+        runner.checkInt("missionB", "start31Current", "A-C", VisState::CURRENT,
+                        start.estate[1]);
+        runner.checkStr("missionB", "start31Order0", "first", "e1 A-C w1 >",
+                        start.sections[0].lines[0].c_str());
+
+        // Wrong: reject the needed A-C edge.
+        m31->onChoice(1);
+        LevelView wrong;
+        m31->view(wrong);
+        runner.checkInt("missionB", "wrong31Mistakes", "one", 1, wrong.mistakes);
+        runner.checkInt("missionB", "wrong31StillCurrent", "still A-C",
+                        VisState::CURRENT, wrong.estate[1]);
+
+        // Correct Kruskal walk: A A A R A R
+        m31->restart();
+        const int choices[6] = {0, 0, 0, 1, 0, 1};
+        for (int i = 0; i < 6; ++i) {
+            m31->onChoice(choices[i]);
+        }
+        LevelView hand;
+        m31->view(hand);
+        runner.checkInt("missionB", "hand31Status", "success",
+                        MissionStatus::SUCCESS, hand.status);
+        runner.checkInt("missionB", "hand31Stars", "three", 3, hand.stars);
+        runner.checkInt("missionB", "hand31Mistakes", "none", 0, hand.mistakes);
+        runner.checkStr("missionB", "hand31ChosenWeight", "11", "weight 11",
+                        hand.sections[2].lines[0].c_str());
+
+        m31->restart();
         m31->run();
         LevelView view;
         m31->view(view);

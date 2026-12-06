@@ -117,13 +117,13 @@ void Mission5_2::onEdgeClick(int e) {
     for (int i = 0; i < pathLength; ++i) {
         if (arcEdge(pathArcs[i]) == e) {
             pathSelected[i] = true;
-            setEdgeState(e, VisState::FRONTIER);
+            setEdgeState(e, VisState::ACCEPTED);
         }
     }
     if (pathComplete()) {
         applyAugment();
     } else {
-        setMessage("Keep selecting the residual path");
+        setMessage("Keep clicking the remaining gold path edges");
     }
 }
 
@@ -213,6 +213,10 @@ void Mission5_2::buildStage(int stage) {
 
 void Mission5_2::rebuildPath() {
     clearPathSelection();
+    // Clear old ACCEPT/FRONTIER paint so only the next path is highlighted.
+    for (int e = 0; e < graph().edgeCount(); ++e) {
+        setEdgeState(e, VisState::NORMAL);
+    }
     pathLength = 0;
     for (int v = 0; v < Limits::MAX_V; ++v) {
         parentArc[v] = -1;
@@ -267,8 +271,10 @@ void Mission5_2::rebuildPath() {
     for (int i = 0; i < length; ++i) {
         pathArcs[i] = stack[length - 1 - i];
         pathSelected[i] = false;
-        setEdgeState(arcEdge(pathArcs[i]), VisState::FRONTIER);
+        // CURRENT (gold) = still need to click; clearer than frontier blue.
+        setEdgeState(arcEdge(pathArcs[i]), VisState::CURRENT);
     }
+    setMessage("Click every gold edge on the residual path");
 }
 
 bool Mission5_2::edgeOnPath(int e) const {
@@ -332,7 +338,10 @@ void Mission5_2::enterCutPhase() {
     for (int e = 0; e < graph().edgeCount(); ++e) {
         setEdgeState(e, VisState::NORMAL);
     }
-    setMessage("Mark every min-cut edge");
+    for (int i = 0; i < reference.cutCount; ++i) {
+        setEdgeState(reference.cutEdges[i], VisState::CURRENT);
+    }
+    setMessage("Click every gold min-cut edge");
 }
 
 bool Mission5_2::isCutEdge(int e) const {

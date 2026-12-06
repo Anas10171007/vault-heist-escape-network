@@ -16,4 +16,5 @@ void runFeaturesTests(TestRunner& runner);
 void runRandomTests(TestRunner& runner);
 void runAuditEdgeTests(TestRunner& runner);
 void runMissionBTests(TestRunner& runner);
+void runMissionRunAuditTests(TestRunner& runner);
 void runAnimationTests(TestRunner& runner);
